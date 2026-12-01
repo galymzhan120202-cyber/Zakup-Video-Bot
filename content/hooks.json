@@ -1,88 +1,281 @@
 {
-  "version": 1,
-  "note": "Creative candidates, not measured performance claims. Only active hooks have complete paired scripts.",
-  "active": [
+  "version": 2,
+  "languages": [
+    "kk",
+    "ru"
+  ],
+  "hooksPerTemplate": 12,
+  "families": [
     {
-      "topicId": "order-kk",
-      "language": "kk",
-      "opening": "Материал керек. Қайдан бастайсыз?",
-      "payoff": "Керек тауарды тауып, дүкендердің ұсыныстары мен бағаларын салыстырыңыз."
+      "id": "putty",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/putty.json"
     },
     {
-      "topicId": "order-ru",
-      "language": "ru",
-      "opening": "Нужны материалы. С чего начать?",
-      "payoff": "Найдите нужный товар. Сравните предложения магазинов и цены."
+      "id": "plaster",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/plaster.json"
     },
     {
-      "topicId": "delivery-kk",
-      "language": "kk",
-      "opening": "Материал табылды. Ал жеткізу ше?",
-      "payoff": "Мекенжайды нақты көрсетіңіз. Жеткізуге қатысты маңызды мәліметтерді тапсырысқа жазыңыз."
+      "id": "grout",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/grout.json"
     },
     {
-      "topicId": "delivery-ru",
-      "language": "ru",
-      "opening": "Материалы нашли. А как привезти?",
-      "payoff": "Укажите точный адрес. Добавьте важные подробности, которые помогут при доставке."
+      "id": "glue",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/glue.json"
     },
     {
-      "topicId": "compare-kk",
-      "language": "kk",
-      "opening": "Бағасы арзан. Бір данаға ма?",
-      "payoff": "Бір ұсыныс данаға, екіншісі қаптамаға берілуі мүмкін. Бағаны бірдей өлшеммен салыстырыңыз."
+      "id": "profiles",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/profiles.json"
     },
     {
-      "topicId": "compare-ru",
-      "language": "ru",
-      "opening": "Цена ниже. Но за штуку?",
-      "payoff": "Одно предложение может быть за штуку, другое за упаковку. Сравнивайте цены за одинаковую единицу."
+      "id": "facade-insulation",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/facade-insulation.json"
     },
     {
-      "topicId": "shops-kk",
-      "language": "kk",
-      "opening": "Бір тауар. Қай дүкеннен аласыз?",
-      "payoff": "Тауар бетінде қолжетімді дүкен ұсыныстарын қараңыз. Сізге қолайлы нұсқаны таңдаңыз."
+      "id": "mineral-wool",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/mineral-wool.json"
     },
     {
-      "topicId": "shops-ru",
-      "language": "ru",
-      "opening": "Один товар. Какой магазин?",
-      "payoff": "На странице товара посмотрите доступные предложения магазинов и выберите подходящее."
+      "id": "paint",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/paint.json"
+    },
+    {
+      "id": "waterproofing",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/waterproofing.json"
+    },
+    {
+      "id": "floor-leveler",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/floor-leveler.json"
+    },
+    {
+      "id": "xps",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/xps.json"
+    },
+    {
+      "id": "drywall",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/drywall.json"
+    },
+    {
+      "id": "primer",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/primer.json"
+    },
+    {
+      "id": "sound-insulation",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/sound-insulation.json"
+    },
+    {
+      "id": "drywall-tape",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/drywall-tape.json"
+    },
+    {
+      "id": "block-glue",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/block-glue.json"
+    },
+    {
+      "id": "osb",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/osb.json"
+    },
+    {
+      "id": "insulation-glue",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/insulation-glue.json"
+    },
+    {
+      "id": "concrete-additives",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/concrete-additives.json"
+    },
+    {
+      "id": "sand-concrete",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/sand-concrete.json"
+    },
+    {
+      "id": "repair-mixes",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/repair-mixes.json"
+    },
+    {
+      "id": "cement",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/cement.json"
+    },
+    {
+      "id": "glass-wool",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/glass-wool.json"
+    },
+    {
+      "id": "screed",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/screed.json"
+    },
+    {
+      "id": "general-glue",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/general-glue.json"
+    },
+    {
+      "id": "roof-membrane",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/roof-membrane.json"
+    },
+    {
+      "id": "vapor-barrier",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/vapor-barrier.json"
+    },
+    {
+      "id": "painting-tools",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/painting-tools.json"
+    },
+    {
+      "id": "sand",
+      "audience": "buyer",
+      "kind": "category",
+      "file": "content/hooks/sand.json"
+    },
+    {
+      "id": "order",
+      "audience": "buyer",
+      "kind": "service",
+      "file": "content/hooks/order.json"
+    },
+    {
+      "id": "delivery",
+      "audience": "buyer",
+      "kind": "service",
+      "file": "content/hooks/delivery.json"
+    },
+    {
+      "id": "compare",
+      "audience": "buyer",
+      "kind": "service",
+      "file": "content/hooks/compare.json"
+    },
+    {
+      "id": "shops",
+      "audience": "buyer",
+      "kind": "service",
+      "file": "content/hooks/shops.json"
+    },
+    {
+      "id": "seller-join",
+      "audience": "seller",
+      "kind": "acquisition",
+      "file": "content/hooks/seller-join.json"
+    },
+    {
+      "id": "seller-discovery",
+      "audience": "seller",
+      "kind": "acquisition",
+      "file": "content/hooks/seller-discovery.json"
+    },
+    {
+      "id": "seller-offers",
+      "audience": "seller",
+      "kind": "acquisition",
+      "file": "content/hooks/seller-offers.json"
+    },
+    {
+      "id": "seller-orders",
+      "audience": "seller",
+      "kind": "acquisition",
+      "file": "content/hooks/seller-orders.json"
+    },
+    {
+      "id": "seller-application",
+      "audience": "seller",
+      "kind": "acquisition",
+      "file": "content/hooks/seller-application.json"
+    },
+    {
+      "id": "seller-channel",
+      "audience": "seller",
+      "kind": "acquisition",
+      "file": "content/hooks/seller-channel.json"
+    },
+    {
+      "id": "driver-join",
+      "audience": "driver",
+      "kind": "acquisition",
+      "file": "content/hooks/driver-join.json"
+    },
+    {
+      "id": "driver-vehicle",
+      "audience": "driver",
+      "kind": "acquisition",
+      "file": "content/hooks/driver-vehicle.json"
+    },
+    {
+      "id": "driver-documents",
+      "audience": "driver",
+      "kind": "acquisition",
+      "file": "content/hooks/driver-documents.json"
+    },
+    {
+      "id": "driver-mobile",
+      "audience": "driver",
+      "kind": "acquisition",
+      "file": "content/hooks/driver-mobile.json"
+    },
+    {
+      "id": "driver-terms",
+      "audience": "driver",
+      "kind": "acquisition",
+      "file": "content/hooks/driver-terms.json"
+    },
+    {
+      "id": "driver-delivery",
+      "audience": "driver",
+      "kind": "acquisition",
+      "file": "content/hooks/driver-delivery.json"
     }
   ],
-  "candidates": [
-    {
-      "kk": "Себет дайын. Санын тағы тексердіңіз бе?",
-      "ru": "Корзина готова. А количество проверили?"
-    },
-    {
-      "kk": "Жеткізу мекенжайы түсінікті ме?",
-      "ru": "Курьер точно поймёт ваш адрес?"
-    },
-    {
-      "kk": "Атауы ұқсас. Өлшемі бірдей ме?",
-      "ru": "Название похоже. А размеры одинаковые?"
-    },
-    {
-      "kk": "Материал табылды. Дүкен ұсынысы қандай?",
-      "ru": "Товар нашли. Предложение магазина посмотрели?"
-    },
-    {
-      "kk": "Жеткізу бар. Түсіруге кім көмектеседі?",
-      "ru": "До объекта довезут. А кто разгрузит?"
-    },
-    {
-      "kk": "Тапсырысқа не кіргенін тексеріңіз.",
-      "ru": "Что вошло в заказ? Проверьте перед оплатой."
-    },
-    {
-      "kk": "Іздеуде табылмады ма? Санатты ашыңыз.",
-      "ru": "Не нашли через поиск? Попробуйте категорию."
-    },
-    {
-      "kk": "Алдымен сипаттама. Содан кейін баға.",
-      "ru": "Сначала характеристики, потом сравнение цен."
-    }
-  ]
+  "note": "Hook variants are untested creative candidates. Count distinct openings separately from assignments to product templates. No guaranteed income, sales, lowest-price or automatic approval claims."
 }

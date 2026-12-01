@@ -42,5 +42,5 @@ jobs:
           TAG: content-library-${{ github.run_id }}
         run: |
           gh release create "$TAG" deliverables/* \
-            --title "Zakup content library — 488 script templates" \
-            --notes "211 product briefs and 29 material categories plus 4 service topics, each in Kazakh and Russian. 488 base script templates, three hooks each, 488 editable SVG covers, original public product photos and 1464 platform captions. Website, App Store and Google Play included. Production materials only: no audio generation, no video rendering, no social publishing."
+            --title "Zakup content library — 512 templates for buyers, stores and drivers" \
+            --notes "512 bilingual script templates for buyers, stores and drivers. Twelve short, payoff-matched hooks per template; distinct openings counted separately from product reuse. Includes 24 new partner-acquisition scripts, role-specific CTAs, public onboarding links, UTM labels, 512 covers, 1536 captions and a blank measurement plan. Website, App Store and Google Play included. Content preparation only; no TTS, video rendering or publishing."
