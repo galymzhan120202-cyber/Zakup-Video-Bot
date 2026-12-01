@@ -30,7 +30,7 @@ export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false}={}){
   if(!exists){
    if(cacheOnly)throw new Error('Prepare narration first: '+topic.id);
    if(requests>=8)throw new Error('Voice request cap reached');
-   const wait=Math.max(0,21000-(Date.now()-lastRequestAt));
+   const wait=Math.max(0,61000-(Date.now()-lastRequestAt));
    if(wait)await new Promise(r=>setTimeout(r,wait));
    lastRequestAt=Date.now();
    requests++;
@@ -39,7 +39,13 @@ export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false}={}){
     method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(120000),
     body:JSON.stringify({model,input:[{type:'user_input',content:[{type:'text',text:s.narration,annotations:[{type:'speech_metadata',style:topic.language==='kk'?'Natural, clear Kazakh. Warm and measured delivery.':'Natural, clear Russian. Warm and measured delivery.'}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}})
    });
-   if(!response.ok)throw new Error('Gemini TTS HTTP '+response.status+'; no automatic retry');
+   if(!response.ok){
+    const body=await response.json().catch(()=>({}));
+    const details=body.error?.details||[];
+    const quota=details.flatMap(d=>d.violations||[]).map(v=>({metric:v.quotaMetric,id:v.quotaId,limit:v.quotaValue}));
+    const retryDelay=details.find(d=>d.retryDelay)?.retryDelay;
+    throw new Error('Gemini TTS HTTP '+response.status+'; no automatic retry; '+JSON.stringify({status:body.error?.status,quota,retryDelay}));
+   }
    const bytes=extractAudio(await response.json());await fs.writeFile(file,bytes,{flag:'wx'});
   }
   const duration=await voiceDuration(file);
