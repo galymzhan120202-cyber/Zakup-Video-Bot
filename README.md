@@ -2,6 +2,16 @@
 
 Қазақша және орысша контентке арналған видео жасаушы бот. Instagram Reels, TikTok және YouTube Shorts үшін 1080×1920 MP4 шығарады. **Қазіргі кезең — контент дайындау. Аккаунттар қосылмайды, әлеуметтік желіге жариялау орындалмайды.**
 
+## Дайын видео жинағы
+
+**[Барлық контентті бір ZIP-пен жүктеу](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/videos-46708752441/zakup-content-kit.zip)** · [Роликтерді бөлек жүктеу](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/tag/videos-46708752441)
+
+8 дайын MP4: қазақша 4 және орысша 4, әрқайсысы 28 секунд, 1080×1920, 30 FPS. Музыка, субтитр, мұқаба және сипаттамалары бар. **Бұл жинақта диктор дауысы жоқ.**
+
+[Тексеру нәтижелері](docs/VALIDATION.md) · [Оқуға дайын сценарийлер](content/READY-SCRIPTS.md)
+
+![Тапсырыс ролигінің кадрлары](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/videos-46708752441/order-kk-storyboard.png)
+
 ## Дайын материалдар
 
 - 4 тақырып × 2 тіл = **8 толық сценарий**, алғашқы 5 секундқа арналған hook-пен.
