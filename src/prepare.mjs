@@ -10,7 +10,7 @@ export async function prepare(){
  const chords=[[130.8128,164.8138,195.9977],[110,130.8128,164.8138],[87.3071,110,130.8128],[97.9989,123.4708,146.8324]];
  for(let n=0;n<rate*seconds;n++){
   const t=n/rate,p=t%2,envelope=Math.sin(Math.PI*p/2)**2;
-  let signal=0;for(const freq of chords[Math.floor(t/2)])signal+=Math.sin(2*Math.PI*freq*t)*.035*envelope;
+  let signal=0;for(const freq of chords[Math.floor(t/2)])signal+=Math.sin(2*Math.PI*freq*t)*.16*envelope;
   pcm.writeInt16LE(Math.round(signal*32767),n*2);
  }
  await fs.writeFile(path.join(dir,'zakup-bed.wav'),wavPCM(pcm,rate));
