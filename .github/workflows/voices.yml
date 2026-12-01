@@ -1,0 +1,42 @@
+name: Prepare narrated audio
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        type: string
+        default: cement-kk
+        description: Topic ID or all (up to 14 stories)
+permissions:
+  contents: read
+concurrency:
+  group: zakup-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .cache/voice
+          key: voice-v2-${{ inputs.topic }}-${{ github.run_id }}
+          restore-keys: voice-v2-
+      - run: node scripts/prepare-voices.mjs
+        env:
+          TOPIC: ${{ inputs.topic }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: narrated-audio
+          path: .cache/voice/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30

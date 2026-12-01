@@ -9,8 +9,8 @@ import {parse} from '../src/cli.mjs';
 import {extractAudio} from '../src/voice.mjs';
 import {wavPCM} from '../src/prepare.mjs';
 const catalog=JSON.parse(await fs.readFile(path.join(ROOT,'content/stories.json'),'utf8'));
-test('eight bilingual scripts are valid and paired',()=>{
- assert.equal(validateCatalog(catalog).topics.length,8);
+test('fourteen bilingual scripts are valid and paired',()=>{
+ assert.equal(validateCatalog(catalog).topics.length,14);
  for(const t of catalog.topics){assert.ok(catalog.topics.some(x=>x.id===t.id.replace(/-(kk|ru)$/,'-'+(t.language==='kk'?'ru':'kk'))));assert.ok(t.scenes[0].duration<=5);}
 });
 test('duplicates, unknown illustrations and excessive duration are rejected',()=>{
