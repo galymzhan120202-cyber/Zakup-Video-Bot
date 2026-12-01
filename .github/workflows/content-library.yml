@@ -1,0 +1,46 @@
+name: Prepare expanded content library
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zakup-content-library
+  cancel-in-progress: false
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/voice
+          key: voice-v2-count-only
+          restore-keys: voice-v2-
+      - name: Prepare scripts, covers, public images and exact counts
+        run: node scripts/build-content-library.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zakup-expanded-content-library
+          path: prepared-content/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Package editable source materials
+        run: |
+          mkdir -p deliverables
+          cp prepared-content/COUNTS.json deliverables/COUNTS.json
+          cp prepared-content/INDEX.md deliverables/INDEX.md
+          (cd prepared-content && zip -q -r ../deliverables/zakup-content-library.zip .)
+      - name: Save content library in Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: content-library-${{ github.run_id }}
+        run: |
+          gh release create "$TAG" deliverables/* \
+            --title "Zakup content library — 488 script templates" \
+            --notes "211 product briefs and 29 material categories plus 4 service topics, each in Kazakh and Russian. 488 base script templates, three hooks each, 488 editable SVG covers, original public product photos and 1464 platform captions. Website, App Store and Google Play included. Production materials only: no audio generation, no video rendering, no social publishing."
