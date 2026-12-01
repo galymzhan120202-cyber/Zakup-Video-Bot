@@ -4,6 +4,8 @@ Zakup стиліндегі қазақша және орысша контентт
 
 ## Кеңейтілген контент қоры
 
+**[488 үлгіден тұратын толық ZIP жинағын жүктеу](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/content-library-46717149641/zakup-content-library.zip)**
+
 [Контент қорын дайындау нәтижесі](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/workflows/content-library.yml) · [GitHub Releases](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases) · [Есеп пен құрылым](content/library/README.md)
 
 | Материал | Есеп |

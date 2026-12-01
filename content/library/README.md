@@ -1,5 +1,7 @@
 # Кеңейтілген контент қоры
 
+**[Дайын ZIP жинағы](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/content-library-46717149641/zakup-content-library.zip)** · [Тексерілген санақ](COUNTS.json)
+
 211 тауар × 2 тіл = 422 тауар сценарийі. 29 санат × 2 тіл = 58 түсіндіру сценарийі. 4 Zakup сервисі × 2 тіл = 8 сценарий. Барлығы 488 негізгі үлгі; әрқайсысына 3 hook нұсқасы болғанда 1464 құрастыру нұсқасы.
 
 Деректер: [products.json](products.json), [categories.json](categories.json). Құрастыру: [build-content-library.mjs](../../scripts/build-content-library.mjs). GitHub-та **Prepare expanded content library** workflow-ы ZIP жинағын Releases-ке сақтайды.
