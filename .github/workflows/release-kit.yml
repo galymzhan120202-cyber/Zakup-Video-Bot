@@ -1,0 +1,74 @@
+name: Release narrated content kit
+on:
+  workflow_dispatch:
+    inputs:
+      voice_run_id:
+        description: Successful Prepare narrated audio run for all topics
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: zakup-narrated-release
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        topic: [order-kk, order-ru, delivery-kk, delivery-ru, compare-kk, compare-ru, shops-kk, shops-ru, cement-kk, cement-ru, putty-kk, putty-ru, glue-kk, glue-ru]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: narrated-audio
+          path: .cache/voice/
+          run-id: ${{ inputs.voice_run_id }}
+          github-token: ${{ github.token }}
+      - run: node src/cli.mjs render --topic "$TOPIC" --voice cached
+        env:
+          TOPIC: ${{ matrix.topic }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.topic }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
+  release:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: video-*
+          path: bundle/videos
+          merge-multiple: true
+      - name: Package complete kit and sources
+        run: |
+          mkdir -p bundle/bot deliverables
+          git archive HEAD | tar -x -C bundle/bot
+          python3 scripts/verify-kit.py bundle/videos
+          for dir in bundle/videos/*; do
+            topic="$(basename "$dir")"
+            cp "$dir/video.mp4" "deliverables/$topic.mp4"
+            cp "$dir/storyboard.png" "deliverables/$topic-storyboard.png"
+          done
+          (cd bundle && zip -q -r ../deliverables/zakup-narrated-content-kit.zip .)
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: narrated-${{ github.run_id }}
+        run: |
+          gh release create "$TAG" deliverables/* \
+            --title "Zakup — 14 narrated videos and creative kit" \
+            --notes "14 Kazakh/Russian videos. 1080x1920, 30fps, Gemini narration, music, subtitles, real Zakup assets. Every caption includes website, App Store and Google Play. ZIP includes videos, scripts, captions, thumbnails, storyboards and bot source. No social accounts connected; nothing posted."

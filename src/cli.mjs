@@ -14,9 +14,9 @@ export function parse(argv){
   if(!['--topic','--voice','--output'].includes(key)||!args[0]||args[0].startsWith('--'))throw new Error('Unknown or incomplete option '+key);
   options[key.slice(2)]=args.shift();
  }
- if(!['none','gemini'].includes(options.voice))throw new Error('Voice must be none or gemini');
+ if(!['none','gemini','cached'].includes(options.voice))throw new Error('Voice must be none, gemini or cached');
  if(options.voice==='gemini'&&options.topic==='all')throw new Error('Generate one voiced topic per run to bound API use');
- if(options.voice==='gemini'&&command!=='render')throw new Error('Voice is only available with render');
+ if(options.voice!=='none'&&command!=='render')throw new Error('Voice is only available with render');
  return {command,options};
 }
 export async function main(argv=process.argv.slice(2)){
@@ -34,7 +34,7 @@ export async function main(argv=process.argv.slice(2)){
    console.log('OK '+topic.id);continue;
   }
   let narrationPath=null;
-  if(options.voice==='gemini'){const result=await voiceTopic(topic);topic=result.topic;narrationPath=result.narrationPath;validateCatalog({...project.catalog,topics:[topic]});}
+  if(options.voice!=='none'){const result=await voiceTopic(topic,{cacheOnly:options.voice==='cached'});topic=result.topic;narrationPath=result.narrationPath;validateCatalog({...project.catalog,topics:[topic]});}
   const out=path.resolve(options.output,topic.id);
   const result=await renderVideo({...project,theme},topic,{outputDir:out,width:options.draft?540:1080,fps:options.draft?24:30,draft:options.draft,previewOnly:command==='preview',narrationPath,captions:true,onProgress:p=>{if(p===1)console.log('Encoded '+topic.id);}});
   const links=['instagram','tiktok','youtube'].filter(k=>project.channels[k]).map(k=>k+': '+project.channels[k]).join('\n');
