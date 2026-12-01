@@ -63,7 +63,7 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
  const cues=captions?captionCues(timeline).map(v=>({...v,layout:fitText(ctx,v.text,{width:760,height:120,size:46,min:34})})):[];
  function draw(frame){
   const s=timeline.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame);if(!s)throw new Error('Frame outside timeline');
-  const local=(frame-s.startFrame)/timeline.fps,enter=1-(1-clamp(local/.45))**3,l=layouts[s.index],isCta=s.kind==='cta';
+  const local=(frame-s.startFrame)/timeline.fps,enter=.65+.35*(1-(1-clamp(local/.45))**3),l=layouts[s.index],isCta=s.kind==='cta';
   ctx.resetTransform();ctx.clearRect(0,0,width,height);ctx.scale(width/W,height/H);
   rect(ctx,0,0,W,H,0,c.background);
   rect(ctx,0,0,W,250,0,c.ink);
