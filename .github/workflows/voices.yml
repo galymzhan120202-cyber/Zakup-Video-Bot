@@ -22,7 +22,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: .cache/voice
           key: voice-v2-${{ inputs.topic }}-${{ github.run_id }}
@@ -32,6 +32,11 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .cache/voice
+          key: voice-v2-${{ inputs.topic }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

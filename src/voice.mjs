@@ -16,8 +16,9 @@ export function extractAudio(result){
  if(!/audio\/(L16|pcm)/i.test(mime)||!rate||bytes.length%2)throw new Error('Unsupported Gemini audio format');
  return wavPCM(bytes,rate);
 }
-export async function voiceTopic(topic,{fetcher=fetch}={}){
- const key=process.env.GEMINI_API_KEY;if(!key)throw new Error('Set GEMINI_API_KEY in Actions Secrets for narrated renders');
+let lastRequestAt=0;
+export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false}={}){
+ const key=process.env.GEMINI_API_KEY;if(!key&&!cacheOnly)throw new Error('Set GEMINI_API_KEY in Actions Secrets for narrated renders');
  const model=process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-tts',voice=process.env.GEMINI_VOICE||'Kore';
  if(!/^[a-z0-9.-]+$/.test(model)||!/^[-\w]+$/.test(voice))throw new Error('Invalid TTS configuration');
  const dir=path.join(ROOT,'.cache/voice');await fs.mkdir(dir,{recursive:true});
@@ -27,9 +28,13 @@ export async function voiceTopic(topic,{fetcher=fetch}={}){
   const hash=digest(JSON.stringify([model,voice,topic.language,s.narration])),file=path.join(dir,hash+'.wav');
   let exists=await fs.access(file).then(()=>true,()=>false);
   if(!exists){
+   if(cacheOnly)throw new Error('Prepare narration first: '+topic.id);
    if(requests>=8)throw new Error('Voice request cap reached');
-   if(requests)await new Promise(r=>setTimeout(r,61000));
+   const wait=Math.max(0,21000-(Date.now()-lastRequestAt));
+   if(wait)await new Promise(r=>setTimeout(r,wait));
+   lastRequestAt=Date.now();
    requests++;
+   console.log('TTS '+topic.id+' scene '+(parts.length+1));
    const response=await fetcher('https://generativelanguage.googleapis.com/v1beta/interactions',{
     method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(120000),
     body:JSON.stringify({model,input:[{type:'user_input',content:[{type:'text',text:s.narration,annotations:[{type:'speech_metadata',style:topic.language==='kk'?'Natural, clear Kazakh. Warm and measured delivery.':'Natural, clear Russian. Warm and measured delivery.'}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}})
