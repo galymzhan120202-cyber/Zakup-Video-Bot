@@ -10,6 +10,8 @@ try{
  for(const language of ['kk','ru']){
   const page=await browser.newPage();
   await page.setViewport(manifest.viewport);
+  page.on('requestfailed',r=>manifest.errors.push({language,url:r.url().split('?')[0],networkError:r.failure()?.errorText}));
+  page.on('response',r=>{if(r.status()>=400&&r.url().includes('/api/'))manifest.errors.push({language,url:r.url().split('?')[0],status:r.status()});});
   await page.evaluateOnNewDocument(language=>localStorage.setItem('zk_lang',language),language);
   async function navigate(url){
    const response=await page.goto(url,{waitUntil:'networkidle2',timeout:60000});
