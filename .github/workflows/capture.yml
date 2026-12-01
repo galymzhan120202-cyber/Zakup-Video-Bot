@@ -1,0 +1,28 @@
+name: Capture real Zakup design
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install capture tools on the GitHub runner
+        run: npm install --prefix /tmp/zakup-capture --ignore-scripts puppeteer@24.43.1
+      - name: Capture public screens without signing in
+        env:
+          PUPPETEER_MODULE: /tmp/zakup-capture/node_modules/puppeteer/lib/esm/puppeteer/puppeteer.js
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/capture-site.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-design-capture
+          path: capture/
+          if-no-files-found: error
+          retention-days: 14
