@@ -1,0 +1,15 @@
+sequence,topic,language,category,status
+1,order-kk,kk,service,ready-for-manual-review
+2,cement-kk,kk,material,ready-for-manual-review
+3,delivery-kk,kk,service,ready-for-manual-review
+4,putty-kk,kk,material,ready-for-manual-review
+5,compare-kk,kk,service,ready-for-manual-review
+6,glue-kk,kk,material,ready-for-manual-review
+7,shops-kk,kk,service,ready-for-manual-review
+8,order-ru,ru,service,ready-for-manual-review
+9,cement-ru,ru,material,ready-for-manual-review
+10,delivery-ru,ru,service,ready-for-manual-review
+11,putty-ru,ru,material,ready-for-manual-review
+12,compare-ru,ru,service,ready-for-manual-review
+13,glue-ru,ru,material,ready-for-manual-review
+14,shops-ru,ru,service,ready-for-manual-review

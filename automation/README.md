@@ -1,7 +1,8 @@
-# GitHub Actions
+# GitHub-та дайындау
 
-Рұқсат жаңартылды. Белсенді файлдар `.github/workflows/checks.yml` және `.github/workflows/render.yml` ішінде.
+1. **Check video bot** — тесттер, барлық макет және storyboard.
+2. **Prepare narrated audio**, topic=all — жаңа GEMINI_API_KEY арқылы жеті тақырыптың екі тілдегі дауысын дайындайды. Дайын WAV кэштен алынады; аралық сұрау кемінде 21 секунд. Бір API қатесінен кейін сұрау автоматты қайталанбайды. Бөлшек кэш те сақталады.
+3. **Release narrated content kit** — дайын дауыс workflow-ының ID-ын енгізіңіз. Дыбысты artifact-тен алып, қосымша API шақырусыз 14 Full HD ролик жасайды. Бүтін жинақ тек барлық ролик тексерілгенде Release-ке шығады.
+4. Бір роликті қайта жасау: **Make Zakup videos** → topic, voice=gemini, quality=full. Дайын дыбыс кэште болса, қайта қолданады.
 
-Actions → Make Zakup videos → Run workflow → `topic=all`, `voice=none`, `quality=full`, `save_release=true` таңдаңыз. Барлық 8 ролик музыка және субтитрмен жасалады. Диктор дауысы үшін Gemini Secret қажет.
-
-Zakup серверіне қосылмайды; әлеуметтік желілерге жарияламайды.
+Тек GitHub runner-лер пайдаланылады. Серверге deploy немесе SSH жоқ. Аккаунт қоспайды, әлеуметтік желіге жарияламайды.

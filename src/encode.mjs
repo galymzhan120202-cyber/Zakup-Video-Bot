@@ -126,6 +126,7 @@ export async function renderVideo(project, topic, {outputDir, width = 1080, fps 
   }
   // A run always owns a new directory. Never overwrite a previous render.
   await fs.mkdir(outputDir, {recursive: false});
+  if(narrationPath)await fs.copyFile(narrationPath,path.join(outputDir,'narration.wav'));
   const outputPath = path.join(outputDir, 'video.mp4');
   const partialPath=path.join(outputDir,'video.partial.mp4');
   await fs.writeFile(path.join(outputDir, 'storyboard.png'), contactSheet(renderer, timeline));
