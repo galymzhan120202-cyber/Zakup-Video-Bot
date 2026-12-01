@@ -23,6 +23,7 @@ export function validateCatalog(catalog){
    if(!['hook','feature','cta'].includes(s.kind)||!['catalog','compare','cart','delivery','location','cta'].includes(s.visual))throw new Error('Invalid scene');
    for(const key of ['label','headline','body','narration'])text(s[key],key,key==='narration'?300:160);
    if(!Number.isFinite(s.duration)||s.duration<2||s.duration>20)throw new Error('Invalid duration');
+   if(s.asset!==undefined&&!['cement','putty','glue'].includes(s.asset))throw new Error('Unknown product asset');
    if(s.captionTiming)validateCaptionTiming(s.captionTiming,s.narration,s.speechDuration||s.duration);
   }
   if(t.scenes.reduce((n,s)=>n+s.duration,0)>90)throw new Error('Video exceeds 90 seconds');
@@ -45,7 +46,15 @@ export async function loadProject(){
  const channels=validateChannels(JSON.parse(await fs.readFile(path.join(ROOT,'config/channels.json'),'utf8')));
  const base=path.join(ROOT,'config');
  for(const c of Object.values(theme.colors))if(!/^#[a-f0-9]{6}$/i.test(c))throw new Error('Invalid brand color');
- return {catalog,theme,channels,fontPath:path.resolve(base,theme.font.file),musicPath:path.resolve(base,theme.music.file),visualAssets:new Map([['logo',await loadImage(path.resolve(base,theme.logo))]])};
+ const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
+ const visualAssets=new Map([['logo',await loadImage(path.resolve(base,theme.logo))]]);
+ for(const a of manifest.assets){
+  const bytes=await fs.readFile(path.join(ROOT,a.file));
+  if(digest(bytes)!==a.sha256)throw new Error('Visual checksum mismatch: '+a.id);
+  visualAssets.set(a.id,await loadImage(bytes));
+ }
+ for(const t of catalog.topics)for(const s of t.scenes)if(s.asset&&!visualAssets.has(s.asset))throw new Error('Missing visual asset: '+s.asset);
+ return {catalog,theme,channels,fontPath:path.resolve(base,theme.font.file),musicPath:path.resolve(base,theme.music.file),visualAssets};
 }
 export function createTimeline(topic,fps=30){
  if(!Number.isInteger(fps)||fps<8||fps>60)throw new Error('FPS must be 8–60');
@@ -67,6 +76,7 @@ export function fingerprint(topic,theme){
  return digest(JSON.stringify({topic:clean,theme}));
 }
 export function metadata(topic,theme,timeline,extra={}){
- const description=topic.description+'\n\nСайт: '+theme.website+'\n\n'+topic.tags.map(x=>'#'+x.replace(/\s/g,'')).join(' ');
- return {topicId:topic.id,title:topic.title,description,language:topic.language,tags:topic.tags,categoryId:'22',madeForKids:false,sources:topic.sourceRefs,fingerprint:fingerprint(topic,theme),durationSeconds:timeline.duration,fps:timeline.fps,scenes:timeline.scenes.map(({start,end,narration})=>({start,end,narration})),...extra};
+ const appLinks='\nApp Store: '+theme.apps.ios+'\nGoogle Play: '+theme.apps.android;
+ const description=topic.description+'\n\n'+(topic.language==='kk'?'Сайт: ':'Сайт: ')+theme.website+appLinks+'\n\n'+topic.tags.map(x=>'#'+x.replace(/\s/g,'')).join(' ');
+ return {topicId:topic.id,title:topic.title,description,language:topic.language,tags:topic.tags,categoryId:'22',madeForKids:false,sources:topic.sourceRefs,links:{website:theme.website,...theme.apps},fingerprint:fingerprint(topic,theme),durationSeconds:timeline.duration,fps:timeline.fps,scenes:timeline.scenes.map(({start,end,narration})=>({start,end,narration})),...extra};
 }

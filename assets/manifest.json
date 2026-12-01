@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-12-01",
+  "assets": [
+    {
+      "id": "putty",
+      "name": "TTS Выравнивающая и финишная шпатлевка 2в1 25 кг",
+      "url": "https://prozakup.com.kz/tovar/tts-vyravnivayuschaya-i-finishnaya-shpatlevka-2v1-25-kg-bumazhnyy-mesh-91d6b55e/",
+      "image": [
+        "https://prozakup.com.kz/media/zakup/products/tts/tts_05.jpg"
+      ],
+      "description": "Универсальная гипсовая шпатлевка для выравнивания и финишной отделки стен и потолков. Для внутренних работ.",
+      "file": "assets/products/putty.jpg",
+      "sha256": "e7b26e73bb73f369fc7371c0fd16ed3d0525e6d97d483c9de3e6b1b1637f0a81",
+      "kind": "product",
+      "source": "https://prozakup.com.kz/tovar/tts-vyravnivayuschaya-i-finishnaya-shpatlevka-2v1-25-kg-bumazhnyy-mesh-91d6b55e/"
+    },
+    {
+      "id": "glue",
+      "name": "TTS Клей для кафеля жаростойкий усиленный 25 кг",
+      "url": "https://prozakup.com.kz/tovar/tts-kley-dlya-kafelya-zharostoykiy-usilennyy-25-kg-5b43f9c5/",
+      "image": [
+        "https://prozakup.com.kz/media/zakup/products/tts/tts_17.jpg"
+      ],
+      "description": "Клей для кафеля. Для внутренних и наружных работ. Состав: цемент, кварцевый песок, мраморный наполнитель, функциональные добавки.",
+      "file": "assets/products/glue.jpg",
+      "sha256": "e47017b2d9d7c3ed7cc3eb4f03016313bc660d4c59866c95c81268bb0bfdd64f",
+      "kind": "product",
+      "source": "https://prozakup.com.kz/tovar/tts-kley-dlya-kafelya-zharostoykiy-usilennyy-25-kg-5b43f9c5/"
+    },
+    {
+      "id": "cement",
+      "name": "Цемент «Семей», М450, 50 кг",
+      "url": "https://prozakup.com.kz/tovar/tsement-semey-ves-50-kg-marka-m450-2ac2ed16/",
+      "image": [
+        "https://prozakup.com.kz/media/zakup/products/sitisnab/226579181_tsement-semej-ves.jpg"
+      ],
+      "description": "М-450 Цемент Семей. Фасовка 50 кг / мешок.",
+      "file": "assets/products/cement.jpg",
+      "sha256": "b749a90d7ca8d3c50b48485c8c5b4542b83e866cfd3f2908eac127e78f323fa0",
+      "kind": "product",
+      "source": "https://prozakup.com.kz/tovar/tsement-semey-ves-50-kg-marka-m450-2ac2ed16/"
+    },
+    {
+      "id": "home-kk",
+      "file": "assets/site/home-kk.png",
+      "language": "kk",
+      "url": "https://prozakup.com.kz/",
+      "scrollY": 0,
+      "sha256": "9c85538704db4051f898fd885dd13de249f095175f3af60ca36881a11ee22d09",
+      "capturedAt": "2026-12-01T18:16:06.818Z",
+      "kind": "website"
+    },
+    {
+      "id": "delivery-kk",
+      "file": "assets/site/delivery-kk.png",
+      "language": "kk",
+      "url": "https://prozakup.com.kz/delivery/",
+      "scrollY": 0,
+      "sha256": "3e03147dbade5a7dbd1839c2a046a4e34e33c4381fa437ffc15fab50a8d7b324",
+      "capturedAt": "2026-12-01T18:16:06.818Z",
+      "kind": "website"
+    },
+    {
+      "id": "delivery-calc-kk",
+      "file": "assets/site/delivery-calc-kk.png",
+      "language": "kk",
+      "url": "https://prozakup.com.kz/delivery/",
+      "scrollY": 218,
+      "sha256": "b00593d8cd73e165e235d6f2b1e9f7978ad1efd805577e420d8a1379f2a1d0a0",
+      "capturedAt": "2026-12-01T18:16:06.818Z",
+      "kind": "website"
+    },
+    {
+      "id": "home-ru",
+      "file": "assets/site/home-ru.png",
+      "language": "ru",
+      "url": "https://prozakup.com.kz/",
+      "scrollY": 0,
+      "sha256": "9d75988d681d7768896c4c64cefdecd634f69140caf6a48585ed0b1f6e7b6e7f",
+      "capturedAt": "2026-12-01T18:16:06.818Z",
+      "kind": "website"
+    },
+    {
+      "id": "delivery-ru",
+      "file": "assets/site/delivery-ru.png",
+      "language": "ru",
+      "url": "https://prozakup.com.kz/delivery/",
+      "scrollY": 0,
+      "sha256": "f8fc4cc8a4a082f1a18ee92d3564ea90fee00da788ee51dd3305d4e16741cfd3",
+      "capturedAt": "2026-12-01T18:16:06.818Z",
+      "kind": "website"
+    },
+    {
+      "id": "delivery-calc-ru",
+      "file": "assets/site/delivery-calc-ru.png",
+      "language": "ru",
+      "url": "https://prozakup.com.kz/delivery/",
+      "scrollY": 218,
+      "sha256": "dcee6eb3772d7555e868508a3e1dbe3beb40653ad018dc5576f7dcb9b12a19b1",
+      "capturedAt": "2026-12-01T18:16:06.818Z",
+      "kind": "website"
+    }
+  ]
+}

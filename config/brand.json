@@ -3,8 +3,8 @@
   "brand": "Zakup",
   "website": "https://prozakup.com.kz/",
   "font": {
-    "file": "../assets/fonts/InterVariable.ttf",
-    "family": "ZakupInter"
+    "file": "../assets/fonts/Manrope.ttf",
+    "family": "ZakupManrope"
   },
   "logo": "../assets/brand/zakup-mark.png",
   "colors": {
@@ -14,7 +14,9 @@
     "muted": "#5E6A65",
     "line": "#DCE2DF",
     "white": "#FFFFFF",
-    "accent": "#CDA34C"
+    "accent": "#CDA34C",
+    "mintInk": "#00694F",
+    "tint": "#E3F7F0"
   },
   "music": {
     "file": "../assets/audio/zakup-bed.wav",
@@ -23,15 +25,19 @@
   "cta": {
     "kk": {
       "label": "ZAKUP",
-      "headline": "Тапсырысты\nZakup-та бастаңыз",
-      "body": "prozakup.com.kz",
-      "action": "Каталогты ашыңыз"
+      "headline": "Zakup-қа\nжазылыңыз",
+      "body": "Құрылысқа пайдалы кеңестер.",
+      "action": "Жазылыңыз  +"
     },
     "ru": {
       "label": "ZAKUP",
-      "headline": "Начните заказ\nна Zakup",
-      "body": "prozakup.com.kz",
-      "action": "Откройте каталог"
+      "headline": "Подпишитесь\nна Zakup",
+      "body": "Полезное о стройматериалах.",
+      "action": "Подписаться  +"
     }
+  },
+  "apps": {
+    "ios": "https://apps.apple.com/us/app/id6771825532",
+    "android": "https://play.google.com/store/apps/details?id=kz.zakup.app"
   }
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {validateCatalog,validateChannels,loadProject,createTimeline,captionCues,subtitles,fingerprint,ROOT} from '../src/model.mjs';
+import {validateCatalog,validateChannels,loadProject,createTimeline,captionCues,subtitles,fingerprint,metadata,ROOT} from '../src/model.mjs';
 import {renderVideo,verifyVideo} from '../src/encode.mjs';
 import {parse} from '../src/cli.mjs';
 import {extractAudio} from '../src/voice.mjs';
@@ -63,4 +63,23 @@ test('real MP4 decodes video/audio and cannot overwrite an existing render',asyn
   assert.ok((await fs.stat(path.join(out,'storyboard.png'))).size>1000);
   await assert.rejects(renderVideo(project,topic,{outputDir:out,width:180,fps:8,noMusic:true}));
  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('all release descriptions contain the website and both official app links',async()=>{
+ const {catalog,theme}=await loadProject();
+ for(const topic of catalog.topics){
+  const info=metadata(topic,theme,createTimeline(topic));
+  assert.ok(info.description.includes('https://prozakup.com.kz/'));
+  assert.ok(info.description.includes('https://apps.apple.com/us/app/id6771825532'));
+  assert.ok(info.description.includes('https://play.google.com/store/apps/details?id=kz.zakup.app'));
+ }
+});
+test('material topics reference verified product assets',async()=>{
+ const project=await loadProject();
+ for(const t of project.catalog.topics.filter(t=>t.category==='material')){
+  assert.ok(t.sourceRefs.every(u=>u.startsWith('https://prozakup.com.kz/tovar/')));
+  for(const s of t.scenes)assert.ok(project.visualAssets.has(s.asset));
+ }
+ const bad=structuredClone(catalog);bad.topics[0].scenes[0].asset='invented';
+ assert.throws(()=>validateCatalog(bad),/Unknown product asset/);
 });

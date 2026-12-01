@@ -1,11 +1,10 @@
 import {createCanvas,GlobalFonts} from '@napi-rs/canvas';
 import {captionCues} from './model.mjs';
-const fonts=new Set(),W=1080,H=1920;
-const clamp=n=>Math.max(0,Math.min(1,n));
+const fonts=new Set(),W=1080,H=1920,F='ZakupManrope';
+const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>1-(1-clamp(n))**3;
 const rect=(c,x,y,w,h,r,fill)=>{c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();};
-const line=(c,points,color,width=8)=>{c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke();};
-const dot=(c,x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();};
-export function fitText(ctx,text,{width,height,size,min=30,weight=700,family='ZakupInter'}){
+const line=(c,points,color,width=6)=>{c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke();};
+export function fitText(ctx,text,{width,height,size,min=30,weight=700,family=F}){
  for(let s=size;s>=min;s-=2){
   ctx.font=weight+' '+s+'px '+family;
   let rows=[],bad=false;
@@ -18,76 +17,118 @@ export function fitText(ctx,text,{width,height,size,min=30,weight=700,family='Za
    }
    rows.push(row);
   }
-  if(!bad&&rows.length*s*1.18<=height)return {rows,size:s,height:rows.length*s*1.18,weight,family};
+  if(!bad&&rows.length*s*1.16<=height)return {rows,size:s,height:rows.length*s*1.16,weight,family};
  }
  throw new Error('Text overflows safe area: '+text);
 }
-function paint(c,l,x,y,color){c.font=l.weight+' '+l.size+'px '+l.family;c.textAlign='left';c.textBaseline='top';c.fillStyle=color;l.rows.forEach((t,i)=>c.fillText(t,x,y+i*l.size*1.18));}
-function label(c,t,x,y,size,color,weight=700){paint(c,{rows:[t],size,weight,family:'ZakupInter'},x,y,color);}
-function icon(c,type,theme,t){
- const {ink,primary,line:stroke,accent,white}=theme.colors;
- c.save();c.translate(310,1000+Math.sin(t*1.4)*5);
- if(type==='delivery'){
-  rect(c,-90,10,350,205,22,ink);rect(c,270,80,175,135,22,primary);
-  rect(c,294,98,116,70,12,white);line(c,[[-130,65],[-60,65]],primary,12);line(c,[[-165,110],[-60,110]],primary,12);
-  dot(c,0,230,47,ink);dot(c,340,230,47,ink);dot(c,0,230,20,accent);dot(c,340,230,20,accent);
- }else if(type==='cart'){
-  line(c,[[-85,5],[-30,5],[25,190],[325,190],[370,55],[0,55]],ink,14);
-  rect(c,38,76,108,85,10,primary);rect(c,167,76,108,85,10,accent);
-  dot(c,75,247,28,ink);dot(c,293,247,28,ink);
- }else if(type==='compare'){
-  for(let i=0;i<3;i++){
-   const x=-115+i*190;rect(c,x,0,165,280,20,i===1?ink:stroke);
-   rect(c,x+25,28,115,100,14,i===1?primary:white);
-   line(c,[[x+30,168],[x+132,168]],i===1?white:ink,8);
-   line(c,[[x+30,198],[x+105,198]],i===1?primary:ink,8);
-   dot(c,x+82,242,12,i===1?accent:primary);
-  }
- }else if(type==='location'){
-  c.fillStyle=primary;c.beginPath();c.moveTo(154,310);c.bezierCurveTo(40,155,15,130,15,65);c.arc(154,65,139,Math.PI,Math.PI*2);c.bezierCurveTo(293,130,267,155,154,310);c.fill();
-  dot(c,154,65,55,ink);dot(c,154,65,25,white);line(c,[[60,330],[248,330]],stroke,12);
- }else{
-  for(let i=0;i<6;i++){const x=-105+(i%3)*190,y=Math.floor(i/3)*158;rect(c,x,y,165,135,18,i===1?ink:stroke);rect(c,x+35,y+30,95,76,12,i===1?primary:i%2?accent:white);}
- }
- c.restore();
+function paint(c,l,x,y,color){c.font=l.weight+' '+l.size+'px '+l.family;c.textAlign='left';c.textBaseline='top';c.fillStyle=color;l.rows.forEach((t,i)=>c.fillText(t,x,y+i*l.size*1.16));}
+function label(c,t,x,y,size,color,weight=700){paint(c,{rows:[t],size,weight,family:F},x,y,color);}
+function contain(c,img,x,y,w,h,scaleLimit=Infinity){
+ const r=Math.min(w/img.width,h/img.height,scaleLimit);
+ c.drawImage(img,x+(w-img.width*r)/2,y+(h-img.height*r)/2,img.width*r,img.height*r);
+}
+function wordmark(c,assets,x,y,light=true,size=46){
+ const logo=assets.get('logo'),r=size/46;
+ if(logo)contain(c,logo,x,y-14*r,80*r,80*r);
+ const left=x+100*r;
+ label(c,'ZAKUP',left,y,size,light?'#FFFFFF':'#0B0F0E',800);
+ const width=c.measureText('ZAKUP').width;
+ label(c,'.KZ',left+width,y,size,'#00C896',800);
 }
 export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,captions=true,assets=new Map()}={}){
  if(!Number.isInteger(width)||width<180||width>2160||width%18||height!==width*16/9)throw new Error('Invalid 9:16 dimensions');
- if(!fonts.has(fontPath)){if(!GlobalFonts.registerFromPath(fontPath,'ZakupInter'))throw new Error('Font registration failed');fonts.add(fontPath);}
- const canvas=createCanvas(width,height),ctx=canvas.getContext('2d'),c=theme.colors;
+ if(!fonts.has(fontPath)){if(!GlobalFonts.registerFromPath(fontPath,F))throw new Error('Font registration failed');fonts.add(fontPath);}
+ const canvas=createCanvas(width,height),ctx=canvas.getContext('2d'),c=theme.colors,kk=theme.language==='kk';
  const layouts=timeline.scenes.map(s=>({
-  label:fitText(ctx,s.label,{width:816,height:55,size:30,min:24}),
-  title:fitText(ctx,s.headline,{width:816,height:310,size:88,min:62,weight:800}),
-  body:fitText(ctx,s.body,{width:800,height:160,size:40,min:32,weight:500})
+  label:fitText(ctx,s.label,{width:820,height:48,size:28,min:24}),
+  title:fitText(ctx,s.headline,{width:820,height:310,size:s.kind==='cta'?108:100,min:66,weight:800}),
+  body:fitText(ctx,s.body,{width:810,height:132,size:39,min:34,weight:500}),
  }));
- const cues=captions?captionCues(timeline).map(v=>({...v,layout:fitText(ctx,v.text,{width:760,height:120,size:46,min:34})})):[];
+ const cues=captions?captionCues(timeline).map(v=>({...v,layout:fitText(ctx,v.text,{width:760,height:132,size:46,min:34})})):[];
+ const asset=id=>{const img=assets.get(id);if(!img)throw new Error('Missing visual asset: '+id);return img;};
+ function productCard(s,local){
+  rect(ctx,80,790,850,602,16,c.white);
+  const id=s.asset,cement=id==='cement',img=asset(id),z=1+.025*clamp(local/Math.max(1,s.duration));
+  ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,570,12);ctx.clip();
+  if(cement){
+   label(ctx,'50',120,825,160,c.ink,800);label(ctx,kk?'кг / қап':'кг / мешок',124,1010,32,c.muted);
+   contain(ctx,img,630,845,220,330,1.8);
+   rect(ctx,120,1126,470,88,10,c.primary);label(ctx,'СЕМЕЙ · М450',146,1152,34,c.ink,800);
+  }else{
+   contain(ctx,img,106-5*z,810-8*z,420*z,500*z,1.1);
+   label(ctx,'25 кг',565,842,76,c.ink,800);
+   const facts=id==='putty'?(kk?['2 в 1','Ішкі жұмыс']:['2 в 1','Внутри']):(kk?['Плиткаға','Ішкі / сыртқы']:['Для плитки','Внутри / снаружи']);
+   facts.forEach((t,i)=>{const l=fitText(ctx,t,{width:330,height:100,size:38,min:30});paint(ctx,l,558,974+i*126,i?c.muted:c.mintInk);});
+  }
+  label(ctx,kk?'Zakup каталогындағы тауар':'Товар из каталога Zakup',120,1310,27,c.muted,500);
+  ctx.restore();
+ }
+ function websiteCard(s,local){
+  const id=(s.visual==='delivery'||s.visual==='location'?'delivery':'home')+'-'+theme.language;
+  const img=asset(id);
+  rect(ctx,80,760,850,650,16,c.white);
+  // An actual public screen with readable native proportions; only the viewport is cropped.
+  ctx.save();ctx.beginPath();ctx.roundRect(80,760,850,650,16);ctx.clip();
+  const cropY=id.startsWith('home')?380:360;
+  const cropH=Math.min(1000,img.height-cropY);
+  ctx.drawImage(img,0,cropY+Math.min(28,local*4),img.width,cropH,80,760,850,650);
+  ctx.restore();
+  rect(ctx,104,1362,802,48,8,c.primary);
+  label(ctx,kk?'Сайттан көрініс · prozakup.com.kz':'На сайте · prozakup.com.kz',124,1372,24,c.ink);
+ }
+ function selectionCard(s,local){
+  rect(ctx,80,790,850,602,16,c.white);
+  const names=kk?['Тауар','Қаптама','Жеткізу']:['Товар','Упаковка','Доставка'];
+  const ids=['putty','glue'];
+  ids.forEach((id,i)=>{
+   const x=114+i*290;
+   contain(ctx,asset(id),x,834,260,350,1);
+  });
+  const enter=ease(local/.7);
+  ctx.save();ctx.globalAlpha=enter;ctx.translate(18*(1-enter),0);
+  names.forEach((t,i)=>{rect(ctx,698,868+i*125,190,90,10,i===1?c.primary:c.tint);const l=fitText(ctx,t,{width:160,height:65,size:30,min:26});paint(ctx,l,714,889+i*125,c.ink);});
+  ctx.restore();
+  label(ctx,kk?'Таңдау алдында салыстырыңыз':'Сравните перед покупкой',118,1296,34,c.ink,700);
+ }
+ function ctaCard(s,local){
+  rect(ctx,80,792,850,610,16,c.ink);
+  wordmark(ctx,assets,122,850,true,64);
+  label(ctx,'prozakup.com.kz',124,980,57,c.white,800);
+  rect(ctx,122,1088,766,116,12,c.primary);
+  const l=fitText(ctx,s.action,{width:690,height:70,size:47,min:36,weight:800});paint(ctx,l,152,1116,c.ink);
+  rect(ctx,122,1240,366,82,10,'#25312C');rect(ctx,510,1240,378,82,10,'#25312C');
+  label(ctx,'App Store',158,1264,34,c.white);
+  label(ctx,'Google Play',540,1264,34,c.white);
+  label(ctx,kk?'Сілтемелер сипаттамада':'Ссылки в описании',124,1350,25,'#A7B8B0',500);
+ }
  function draw(frame){
   const s=timeline.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame);if(!s)throw new Error('Frame outside timeline');
-  const local=(frame-s.startFrame)/timeline.fps,enter=.65+.35*(1-(1-clamp(local/.45))**3),l=layouts[s.index],isCta=s.kind==='cta';
+  const local=(frame-s.startFrame)/timeline.fps,enter=ease(local/.34),l=layouts[s.index],dark=s.kind==='hook',cta=s.kind==='cta';
+  const bg=dark?c.ink:cta?c.primary:c.background,fg=dark?c.white:c.ink;
   ctx.resetTransform();ctx.clearRect(0,0,width,height);ctx.scale(width/W,height/H);
-  rect(ctx,0,0,W,H,0,c.background);
-  rect(ctx,0,0,W,250,0,c.ink);
-  const logo=assets.get('logo');if(logo){const ratio=Math.min(112/logo.width,112/logo.height);ctx.drawImage(logo,96,88,logo.width*ratio,logo.height*ratio);}
-  label(ctx,'Zakup',238,106,62,c.white,800);
-  label(ctx,theme.language==='ru'?'СТРОЙМАТЕРИАЛЫ':'ҚҰРЫЛЫС МАТЕРИАЛДАРЫ',96,202,21,c.primary);
-  const step=(816-12*(timeline.scenes.length-1))/timeline.scenes.length;
-  timeline.scenes.forEach((v,i)=>{const x=96+i*(step+12);rect(ctx,x,278,step,6,3,c.line);const p=clamp((frame-v.startFrame)/(v.endFrame-v.startFrame));if(p)rect(ctx,x,278,step*p,6,3,c.primary);});
-  ctx.save();ctx.globalAlpha=enter;ctx.translate(0,28*(1-enter));
-  paint(ctx,l.label,96,335,c.muted);paint(ctx,l.title,96,412,c.ink);
-  paint(ctx,l.body,96,760,c.muted);
-  rect(ctx,96,950,816,460,32,isCta?c.ink:c.white);
-  if(isCta){
-   label(ctx,'prozakup.com.kz',145,1028,57,c.white,800);
-   rect(ctx,144,1154,720,135,18,c.primary);
-   const a=fitText(ctx,s.action||s.body,{width:646,height:92,size:43,min:32});
-   paint(ctx,a,177,1177,c.ink);
-   line(ctx,[[750,1345],[815,1345],[797,1327]],c.accent,7);
-  }else icon(ctx,s.visual,theme,local);
+  rect(ctx,0,0,W,H,0,bg);
+  if(!dark)rect(ctx,0,0,W,212,0,c.ink);
+  wordmark(ctx,assets,80,110);
+  label(ctx,'KK'===theme.language.toUpperCase()?'ҚАЗ':'РУС',818,124,24,c.white);
+  rect(ctx,80,244,850,5,2,dark?'#25312C':c.line);
+  rect(ctx,80,244,850*clamp(frame/(timeline.frames-1)),5,2,dark?c.primary:c.ink);
+  paint(ctx,l.label,80,290,dark?c.primary:cta?c.ink:c.mintInk);
+  ctx.save();ctx.globalAlpha=.7+.3*enter;ctx.translate(0,20*(1-enter));
+  paint(ctx,l.title,80,365,fg);paint(ctx,l.body,80,674,dark?'#ABB9B2':c.muted);
+  if(cta)ctaCard(s,local);
+  else if(s.asset)productCard(s,local);
+  else if(['catalog','delivery','location'].includes(s.visual))websiteCard(s,local);
+  else selectionCard(s,local);
   ctx.restore();
-  const now=frame/timeline.fps,cue=cues.find(v=>now>=v.start&&now<v.end);
-  if(cue){rect(ctx,96,1485,816,158,20,c.ink);paint(ctx,cue.layout,124,1510,c.white);}
-  label(ctx,'prozakup.com.kz',96,1710,31,c.ink);
-  label(ctx,String(s.index+1).padStart(2,'0')+' / '+String(timeline.scenes.length).padStart(2,'0'),760,1713,25,c.muted);
+  const cue=cues.find(v=>frame/timeline.fps>=v.start&&frame/timeline.fps<v.end);
+  if(cue){
+   rect(ctx,80,1460,850,178,12,dark?'#1E2924':c.ink);
+   rect(ctx,80,1460,6,178,3,c.primary);
+   paint(ctx,cue.layout,110,1484,c.white);
+  }
+  label(ctx,'prozakup.com.kz',80,1690,34,fg,800);
+  label(ctx,'App Store · Google Play',80,1740,25,dark?'#ABB9B2':c.ink,500);
+  label(ctx,String(s.index+1).padStart(2,'0')+' / '+String(timeline.scenes.length).padStart(2,'0'),806,1698,23,dark?'#ABB9B2':c.muted);
   return canvas;
  }
  return {canvas,ctx,width,height,draw};

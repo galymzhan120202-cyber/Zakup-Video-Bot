@@ -6,7 +6,7 @@ on:
         description: Story (all is allowed only without Gemini)
         type: choice
         default: all
-        options: [all, order-kk, order-ru, delivery-kk, delivery-ru, compare-kk, compare-ru, shops-kk, shops-ru]
+        options: [all, order-kk, order-ru, delivery-kk, delivery-ru, compare-kk, compare-ru, shops-kk, shops-ru, cement-kk, cement-ru, putty-kk, putty-ru, glue-kk, glue-ru]
       voice:
         description: none = music and subtitles; gemini = narration
         type: choice
@@ -38,6 +38,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/voice
+          key: voice-v2-never-direct-match
+          restore-keys: voice-v2-
       - name: Render selected stories
         env:
           TOPIC: ${{ inputs.topic }}

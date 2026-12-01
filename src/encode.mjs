@@ -62,7 +62,7 @@ export function encoderArgs({width, height, fps, duration, musicPath, musicVolum
   if (audio.length > 1) filters.push(`${audio.join('')}amix=inputs=${audio.length}:duration=longest:normalize=0,alimiter=limit=0.95:level=false[audio]`);
   else filters.push(`${audio[0]}anull[audio]`);
   args.push('-filter_complex', filters.join(';'), '-map', '0:v:0', '-map', '[audio]', '-t', String(duration),
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+    '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
     '-ar', '48000', '-movflags', '+faststart', '-metadata', 'comment=Zakup video', outputPath);
   return args;
 }
@@ -139,7 +139,7 @@ export async function renderVideo(project, topic, {outputDir, width = 1080, fps 
     musicAttribution = records.find(record => record.file === path.basename(musicPath)) ?? null;
   }
   const info = metadata(topic, project.theme, timeline, {
-    width, height, narration: narrationPath ? 'provided-audio' : 'text-and-music',
+    width, height, narration: narrationPath ? 'gemini-tts' : 'text-and-music',
     subtitles: captions ? 'Short phrase captions; local audio-pause timing when available, estimated syllable timing otherwise. Not word-level forced alignment.' : 'Narration script with phrase timings; visible video text is typeset separately.',
     musicAttribution, draft, sourceDate: project.catalog.sourceDate,
     status: previewOnly ? 'storyboard' : 'rendering', createdAt: new Date().toISOString(),

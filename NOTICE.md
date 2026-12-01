@@ -7,3 +7,5 @@
 - Icons are drawn in code. No stock images or third-party product photos are used.
 - Product facts checked against the Zakup product brief; public destination https://prozakup.com.kz/. No private server source, customer data, database export or credentials are included.
 - Gemini TTS REST integration follows the [official speech generation guide](https://ai.google.dev/gemini-api/docs/speech-generation), checked 2026-12-01. Live synthesis requires the owner's key and listening review.
+
+Manrope from google/fonts/ofl/manrope is licensed under SIL Open Font License 1.1; see assets/fonts/Manrope-OFL.txt. Site screenshots, logo and product images originate from prozakup.com.kz, used for the owner's Zakup campaign. Product images are reference packaging; current price/stock are intentionally omitted. assets/manifest.json records sources and SHA-256. The small original cement photo is displayed at bounded scale, not artificially claimed as high-resolution.
