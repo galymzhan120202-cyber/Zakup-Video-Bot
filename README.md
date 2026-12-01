@@ -15,7 +15,7 @@
 
 ## Алғашқы іске қосу
 
-**Actions файлдары әзірге `automation/` ішінде.** Оларды `.github/workflows/` қалтасына ауыстыру керек: қазіргі GitHub кіру кілтінде workflow жазу рұқсаты жоқ. [Екі файлды іске қосу нұсқаулығы](automation/README.md). Код синтаксисі тексерілген; толық MP4 және графикалық тесттер Actions қосылған соң орындалады.
+GitHub Actions файлдары `.github/workflows/` ішінде. **Check video bot** тесттер мен барлық макетті тексереді; **Make Zakup videos** MP4 жасайды. [Оқуға дайын сценарийлер](content/READY-SCRIPTS.md).
 
 ## GitHub ішінде видео жасау
 
