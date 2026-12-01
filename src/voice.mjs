@@ -41,10 +41,11 @@ export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false}={}){
    });
    if(!response.ok){
     const body=await response.json().catch(()=>({}));
-    const details=body.error?.details||[];
+    const error=body.error||body;
+    const details=error.details||[];
     const quota=details.flatMap(d=>d.violations||[]).map(v=>({metric:v.quotaMetric,id:v.quotaId,limit:v.quotaValue}));
     const retryDelay=details.find(d=>d.retryDelay)?.retryDelay;
-    throw new Error('Gemini TTS HTTP '+response.status+'; no automatic retry; '+JSON.stringify({status:body.error?.status,quota,retryDelay}));
+    throw new Error('Gemini TTS HTTP '+response.status+'; no automatic retry; '+JSON.stringify({code:error.code,status:error.status,message:String(error.message||'').replaceAll(key,'[REDACTED]').replace(/AIza[\\w-]+/g,'[REDACTED]').slice(0,800),quota,retryDelay}));
    }
    const bytes=extractAudio(await response.json());await fs.writeFile(file,bytes,{flag:'wx'});
   }

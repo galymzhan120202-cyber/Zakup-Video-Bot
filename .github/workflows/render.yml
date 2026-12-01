@@ -8,10 +8,10 @@ on:
         default: all
         options: [all, order-kk, order-ru, delivery-kk, delivery-ru, compare-kk, compare-ru, shops-kk, shops-ru, cement-kk, cement-ru, putty-kk, putty-ru, glue-kk, glue-ru]
       voice:
-        description: none = music and subtitles; gemini = narration
+        description: none = music; gemini = API; available = cached voice where ready
         type: choice
         default: none
-        options: [none, gemini]
+        options: [none, gemini, cached, available]
       quality:
         description: full = 1080x1920; draft = 540x960
         type: choice
@@ -73,6 +73,14 @@ jobs:
             cp "$dir/storyboard.png" "deliverables/$topic-storyboard.png"
             (cd "$dir" && zip -q -r "../../deliverables/$topic-kit.zip" .)
           done
+      - name: Package source and all creative files
+        if: inputs.save_release
+        run: |
+          mkdir -p bundle/bot bundle/videos bundle/audio-cache
+          git archive HEAD | tar -x -C bundle/bot
+          cp -r output/* bundle/videos/
+          if [ -d .cache/voice ]; then cp -r .cache/voice/. bundle/audio-cache/; fi
+          (cd bundle && zip -q -r ../deliverables/zakup-content-kit.zip .)
       - name: Save samples in GitHub Releases
         if: inputs.save_release
         env:
@@ -83,4 +91,4 @@ jobs:
         run: |
           gh release create "$TAG" deliverables/* \
             --title "Zakup video kit — $TAG" \
-            --notes "Voice: $VOICE. Quality: $QUALITY. Kits include MP4, storyboard, thumbnail, captions and narration text. No accounts connected or social posts sent."
+            --notes "Voice: $VOICE. Quality: $QUALITY. Kits include MP4, storyboard, thumbnail, captions and narration text. In available mode, only cached topics have narration; check metadata.json in each kit. No accounts connected or social posts sent."
