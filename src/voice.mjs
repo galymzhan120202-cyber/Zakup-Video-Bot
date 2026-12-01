@@ -1,0 +1,53 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {digest,ROOT} from './model.mjs';
+import {runEncoder,voiceDuration} from './encode.mjs';
+import {wavPCM} from './prepare.mjs';
+import {makeCaptionTiming,speechRegions} from './caption-timing.mjs';
+
+export function extractAudio(result){
+ const parts=(result.steps||[]).filter(s=>s.type==='model_output').flatMap(s=>s.content||[]).filter(p=>p.type==='audio');
+ const p=parts.at(-1)||result.output_audio;
+ if(!p?.data)throw new Error('Gemini did not return audio');
+ const bytes=Buffer.from(p.data,'base64');
+ if(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WAVE')return bytes;
+ const mime=p.mime_type||p.mimeType||'';
+ const rate=Number(/rate=(\d+)/.exec(mime)?.[1]);
+ if(!/audio\/(L16|pcm)/i.test(mime)||!rate||bytes.length%2)throw new Error('Unsupported Gemini audio format');
+ return wavPCM(bytes,rate);
+}
+export async function voiceTopic(topic,{fetcher=fetch}={}){
+ const key=process.env.GEMINI_API_KEY;if(!key)throw new Error('Set GEMINI_API_KEY in Actions Secrets for narrated renders');
+ const model=process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-tts',voice=process.env.GEMINI_VOICE||'Kore';
+ if(!/^[a-z0-9.-]+$/.test(model)||!/^[-\w]+$/.test(voice))throw new Error('Invalid TTS configuration');
+ const dir=path.join(ROOT,'.cache/voice');await fs.mkdir(dir,{recursive:true});
+ const output=structuredClone(topic),parts=[];
+ let requests=0;
+ for(const s of output.scenes){
+  const hash=digest(JSON.stringify([model,voice,topic.language,s.narration])),file=path.join(dir,hash+'.wav');
+  let exists=await fs.access(file).then(()=>true,()=>false);
+  if(!exists){
+   if(requests>=8)throw new Error('Voice request cap reached');
+   if(requests)await new Promise(r=>setTimeout(r,61000));
+   requests++;
+   const response=await fetcher('https://generativelanguage.googleapis.com/v1beta/interactions',{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(120000),
+    body:JSON.stringify({model,input:[{type:'user_input',content:[{type:'text',text:s.narration,annotations:[{type:'speech_metadata',style:topic.language==='kk'?'Natural, clear Kazakh. Warm and measured delivery.':'Natural, clear Russian. Warm and measured delivery.'}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}})
+   });
+   if(!response.ok)throw new Error('Gemini TTS HTTP '+response.status+'; no automatic retry');
+   const bytes=extractAudio(await response.json());await fs.writeFile(file,bytes,{flag:'wx'});
+  }
+  const duration=await voiceDuration(file);
+  if(duration>19.5||duration<.3)throw new Error('Review narration duration for '+topic.id);
+  s.duration=Math.max(3,Math.ceil((duration+.4)*30)/30);s.speechDuration=duration;
+  s.captionTiming=makeCaptionTiming(s.narration,duration,speechRegions(await fs.readFile(file),duration));
+  parts.push({file,duration:s.duration});
+ }
+ const audio=path.join(dir,digest(JSON.stringify(parts))+'.wav');
+ const args=['-y'];for(const p of parts)args.push('-i',p.file);
+ const filters=parts.map((p,i)=>'['+i+':a]aresample=24000,apad,atrim=duration='+p.duration+',asetpts=PTS-STARTPTS[a'+i+']');
+ filters.push(parts.map((_,i)=>'[a'+i+']').join('')+'concat=n='+parts.length+':v=0:a=1[out]');
+ const result=await runEncoder([...args,'-filter_complex',filters.join(';'),'-map','[out]','-c:a','pcm_s16le',audio]);
+ if(result.code)throw new Error('Could not assemble narration');
+ return {topic:output,narrationPath:audio};
+}

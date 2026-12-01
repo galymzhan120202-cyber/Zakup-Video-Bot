@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-01",
+  "sources": [
+    {
+      "id": "zakup-product",
+      "source": "Zakup product brief (zakup-web/PRODUCT.md), read-only review",
+      "publicUrl": "https://prozakup.com.kz/",
+      "facts": [
+        "Construction material marketplace",
+        "Catalog and product search",
+        "Compare available offers from stores",
+        "Cart and order checkout",
+        "Delivery and loader selection during checkout"
+      ],
+      "excluded": [
+        "Invented discounts",
+        "Invented prices or stock",
+        "Guaranteed delivery times",
+        "Claims that every product has multiple offers"
+      ]
+    }
+  ],
+  "note": "No live catalog records, customer data, credentials or internal source code are included. Recheck product features before publication; scenarios have not yet received owner editorial approval."
+}

@@ -1,0 +1,81 @@
+name: Make Zakup videos
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Story (all is allowed only without Gemini)
+        type: choice
+        default: all
+        options: [all, order-kk, order-ru, delivery-kk, delivery-ru, compare-kk, compare-ru, shops-kk, shops-ru]
+      voice:
+        description: none = music and subtitles; gemini = narration
+        type: choice
+        default: none
+        options: [none, gemini]
+      quality:
+        description: full = 1080x1920; draft = 540x960
+        type: choice
+        default: full
+        options: [full, draft]
+      save_release:
+        description: Save MP4 and ZIP kits in a GitHub Release
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: zakup-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Render selected stories
+        env:
+          TOPIC: ${{ inputs.topic }}
+          VOICE: ${{ inputs.voice }}
+          QUALITY: ${{ inputs.quality }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Kore' }}
+        shell: bash
+        run: |
+          args=(render --topic "$TOPIC" --voice "$VOICE")
+          if [ "$QUALITY" = draft ]; then args+=(--draft); fi
+          node src/cli.mjs "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zakup-videos-${{ inputs.topic }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Package videos and creative materials
+        if: inputs.save_release
+        shell: bash
+        run: |
+          mkdir -p deliverables
+          for dir in output/*; do
+            topic="$(basename "$dir")"
+            cp "$dir/video.mp4" "deliverables/$topic.mp4"
+            cp "$dir/storyboard.png" "deliverables/$topic-storyboard.png"
+            (cd "$dir" && zip -q -r "../../deliverables/$topic-kit.zip" .)
+          done
+      - name: Save samples in GitHub Releases
+        if: inputs.save_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: videos-${{ github.run_id }}
+          VOICE: ${{ inputs.voice }}
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          gh release create "$TAG" deliverables/* \
+            --title "Zakup video kit — $TAG" \
+            --notes "Voice: $VOICE. Quality: $QUALITY. Kits include MP4, storyboard, thumbnail, captions and narration text. No accounts connected or social posts sent."

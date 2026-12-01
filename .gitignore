@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+output/
+.cache/
+.state/
+assets/audio/*.wav
+client_secrets.json
+*token*.json

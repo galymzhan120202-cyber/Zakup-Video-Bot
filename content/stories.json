@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "source": "Zakup product documentation and authored shopping guidance",
+  "sourceDate": "2026-12-01",
+  "topics": [
+    {
+      "id": "order-kk",
+      "language": "kk",
+      "title": "Материал керек. Қайдан бастайсыз?",
+      "description": "Құрылыс материалын Zakup-та таңдаңыз. Zakup каталогы, дүкен ұсыныстары және тапсырыс беру.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "құрылысматериалдары",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "КАТАЛОГ",
+          "headline": "Материал керек.\nҚайдан бастайсыз?",
+          "body": "Каталогтан бастап, ұсыныстарды салыстырыңыз.",
+          "narration": "Материал керек. Қайдан бастайсыз? Zakup каталогын ашыңыз.",
+          "visual": "catalog",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "ТАҢДАУ",
+          "headline": "Ұсыныстарды\nсалыстырыңыз",
+          "body": "Тауарды, дүкенді және бағасын қараңыз.",
+          "narration": "Керек тауарды тауып, дүкендердің ұсыныстары мен бағаларын салыстырыңыз.",
+          "visual": "compare",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "ТАПСЫРЫС",
+          "headline": "Себетке қосыңыз",
+          "body": "Санын тексеріп, рәсімдеуге өтіңіз.",
+          "narration": "Тауарды себетке қосып, санын тексеріңіз. Содан кейін тапсырысты рәсімдеуге өтіңіз.",
+          "visual": "cart",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Тапсырысты\nZakup-та бастаңыз",
+          "body": "prozakup.com.kz",
+          "action": "Каталогты ашыңыз",
+          "narration": "prozakup.com.kz сайтының каталогын ашып, тапсырысты бастаңыз.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "order-ru",
+      "language": "ru",
+      "title": "Нужны материалы. С чего начать?",
+      "description": "Выбирайте стройматериалы на Zakup. Каталог, предложения магазинов и оформление заказа на Zakup.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "стройматериалы",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "КАТАЛОГ",
+          "headline": "Нужны материалы.\nС чего начать?",
+          "body": "Откройте каталог и сравните предложения.",
+          "narration": "Нужны материалы? Начните с каталога Zakup.",
+          "visual": "catalog",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "ВЫБОР",
+          "headline": "Сравните\nпредложения",
+          "body": "Посмотрите товар, магазин и цену.",
+          "narration": "Найдите нужный товар. Сравните предложения магазинов и цены.",
+          "visual": "compare",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "ЗАКАЗ",
+          "headline": "Добавьте\nв корзину",
+          "body": "Проверьте количество и оформите заказ.",
+          "narration": "Добавьте товар в корзину, проверьте количество и переходите к оформлению.",
+          "visual": "cart",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Начните заказ\nна Zakup",
+          "body": "prozakup.com.kz",
+          "action": "Откройте каталог",
+          "narration": "Откройте каталог на сайте prozakup.com.kz и начните свой заказ.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "delivery-kk",
+      "language": "kk",
+      "title": "Материал табылды. Ал жеткізу ше?",
+      "description": "Жеткізу мен жүкшілерді бір тапсырыста таңдаңыз. Zakup каталогы, дүкен ұсыныстары және тапсырыс беру.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "құрылысматериалдары",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "ЖЕТКІЗУ",
+          "headline": "Материал табылды.\nАл жеткізу ше?",
+          "body": "Жеткізуді тапсырыспен бірге жоспарлаңыз.",
+          "narration": "Материал табылды. Ал оны нысанға кім жеткізеді?",
+          "visual": "delivery",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "МЕКЕНЖАЙ",
+          "headline": "Мекенжайды\nнақты көрсетіңіз",
+          "body": "Үй, кіреберіс және қажетті түсініктеме.",
+          "narration": "Мекенжайды нақты көрсетіңіз. Жеткізуге қатысты маңызды мәліметтерді тапсырысқа жазыңыз.",
+          "visual": "location",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "ЖҮКШІЛЕР",
+          "headline": "Жүкшілер\nқажет пе?",
+          "body": "Қызметті рәсімдеу кезінде таңдаңыз.",
+          "narration": "Жүкшілер қажет болса, қызметті тапсырысты рәсімдеу кезінде таңдаңыз. Жалпы соманы тексеріңіз.",
+          "visual": "delivery",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Тапсырысты\nZakup-та бастаңыз",
+          "body": "prozakup.com.kz",
+          "action": "Каталогты ашыңыз",
+          "narration": "prozakup.com.kz сайтының каталогын ашып, тапсырысты бастаңыз.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "delivery-ru",
+      "language": "ru",
+      "title": "Материалы нашли. А как привезти?",
+      "description": "Доставка и грузчики в одном заказе. Каталог, предложения магазинов и оформление заказа на Zakup.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "стройматериалы",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "ДОСТАВКА",
+          "headline": "Материалы нашли.\nА как привезти?",
+          "body": "Продумайте доставку вместе с заказом.",
+          "narration": "Материалы нашли. А кто привезёт их на объект?",
+          "visual": "delivery",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "АДРЕС",
+          "headline": "Укажите\nточный адрес",
+          "body": "Дом, подъезд и важные подробности.",
+          "narration": "Укажите точный адрес. Добавьте важные подробности, которые помогут при доставке.",
+          "visual": "location",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "ГРУЗЧИКИ",
+          "headline": "Нужна помощь\nс разгрузкой?",
+          "body": "Выберите услугу при оформлении.",
+          "narration": "Если нужны грузчики, выберите услугу при оформлении заказа. Проверьте итоговую сумму.",
+          "visual": "delivery",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Начните заказ\nна Zakup",
+          "body": "prozakup.com.kz",
+          "action": "Откройте каталог",
+          "narration": "Откройте каталог на сайте prozakup.com.kz и начните свой заказ.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "compare-kk",
+      "language": "kk",
+      "title": "Бағасы арзан. Бір данаға ма?",
+      "description": "Тауар таңдағанда нені тексеру керек?. Zakup каталогы, дүкен ұсыныстары және тапсырыс беру.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "құрылысматериалдары",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "ТАҢДАУ",
+          "headline": "Бағасы арзан.\nБір данаға ма?",
+          "body": "Алдымен өлшем бірлігін тексеріңіз.",
+          "narration": "Бағасы арзан көрінді. Бірақ ол бір данаға ма?",
+          "visual": "catalog",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "ӨЛШЕМ",
+          "headline": "Дана мен қаптаманы\nшатастырмаңыз",
+          "body": "Бағаны бірдей өлшеммен салыстырыңыз.",
+          "narration": "Бір ұсыныс данаға, екіншісі қаптамаға берілуі мүмкін. Бағаны бірдей өлшеммен салыстырыңыз.",
+          "visual": "compare",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "ТЕКСЕРУ",
+          "headline": "Санын қайта\nтексеріңіз",
+          "body": "Рәсімдеу алдында себетті қарап шығыңыз.",
+          "narration": "Тапсырысты рәсімдеу алдында себеттегі тауар мен оның санын тағы бір рет тексеріңіз.",
+          "visual": "cart",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Тапсырысты\nZakup-та бастаңыз",
+          "body": "prozakup.com.kz",
+          "action": "Каталогты ашыңыз",
+          "narration": "prozakup.com.kz сайтының каталогын ашып, тапсырысты бастаңыз.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "compare-ru",
+      "language": "ru",
+      "title": "Цена ниже. Но за штуку?",
+      "description": "Что проверить при выборе товара?. Каталог, предложения магазинов и оформление заказа на Zakup.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "стройматериалы",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "ВЫБОР",
+          "headline": "Цена ниже.\nНо за штуку?",
+          "body": "Сначала проверьте единицу измерения.",
+          "narration": "Цена кажется ниже. Но она за штуку или упаковку?",
+          "visual": "catalog",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "ЕДИНИЦЫ",
+          "headline": "Не путайте штуку\nи упаковку",
+          "body": "Сравнивайте одинаковые единицы.",
+          "narration": "Одно предложение может быть за штуку, другое за упаковку. Сравнивайте цены за одинаковую единицу.",
+          "visual": "compare",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "ПРОВЕРКА",
+          "headline": "Сверьте\nколичество",
+          "body": "Перед оформлением проверьте корзину.",
+          "narration": "Перед оформлением ещё раз проверьте товары и их количество в корзине.",
+          "visual": "cart",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Начните заказ\nна Zakup",
+          "body": "prozakup.com.kz",
+          "action": "Откройте каталог",
+          "narration": "Откройте каталог на сайте prozakup.com.kz и начните свой заказ.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "shops-kk",
+      "language": "kk",
+      "title": "Бір тауар. Қай дүкеннен аласыз?",
+      "description": "Бір тауарға әртүрлі дүкеннің ұсыныстары. Zakup каталогы, дүкен ұсыныстары және тапсырыс беру.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "құрылысматериалдары",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "ҰСЫНЫСТАР",
+          "headline": "Бір тауар.\nҚай дүкеннен аласыз?",
+          "body": "Қолжетімді ұсыныстарды салыстырыңыз.",
+          "narration": "Бір тауар. Қай дүкеннен алған ыңғайлы? Ұсыныстарды салыстырыңыз.",
+          "visual": "catalog",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "ДҮКЕНДЕР",
+          "headline": "Қолжетімді\nұсыныстарды қараңыз",
+          "body": "Дүкендер мен бағаларын салыстырыңыз.",
+          "narration": "Тауар бетінде қолжетімді дүкен ұсыныстарын қараңыз. Сізге қолайлы нұсқаны таңдаңыз.",
+          "visual": "compare",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "СЕБЕТ",
+          "headline": "Таңдауды\nсебетте тексеріңіз",
+          "body": "Тауар, дүкен және сан.",
+          "narration": "Таңдалған тауарды себетке қосыңыз. Тапсырысты рәсімдеу алдында дүкен мен санын тексеріңіз.",
+          "visual": "cart",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Тапсырысты\nZakup-та бастаңыз",
+          "body": "prozakup.com.kz",
+          "action": "Каталогты ашыңыз",
+          "narration": "prozakup.com.kz сайтының каталогын ашып, тапсырысты бастаңыз.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    },
+    {
+      "id": "shops-ru",
+      "language": "ru",
+      "title": "Один товар. Какой магазин?",
+      "description": "Предложения разных магазинов. Каталог, предложения магазинов и оформление заказа на Zakup.",
+      "sourceRefs": [
+        "content/sources.json#zakup-product",
+        "https://prozakup.com.kz/"
+      ],
+      "tags": [
+        "Zakup",
+        "стройматериалы",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "kind": "hook",
+          "label": "ПРЕДЛОЖЕНИЯ",
+          "headline": "Один товар.\nКакой магазин?",
+          "body": "Сравните доступные предложения.",
+          "narration": "Один товар. Какой магазин выбрать? Сравните доступные предложения.",
+          "visual": "catalog",
+          "duration": 5
+        },
+        {
+          "kind": "feature",
+          "label": "МАГАЗИНЫ",
+          "headline": "Посмотрите\nпредложения",
+          "body": "Сравните магазины и цены.",
+          "narration": "На странице товара посмотрите доступные предложения магазинов и выберите подходящее.",
+          "visual": "compare",
+          "duration": 8
+        },
+        {
+          "kind": "feature",
+          "label": "КОРЗИНА",
+          "headline": "Проверьте\nсвой выбор",
+          "body": "Товар, магазин и количество.",
+          "narration": "Добавьте выбранный товар в корзину. Перед оформлением проверьте магазин и количество.",
+          "visual": "cart",
+          "duration": 8
+        },
+        {
+          "kind": "cta",
+          "label": "ZAKUP",
+          "headline": "Начните заказ\nна Zakup",
+          "body": "prozakup.com.kz",
+          "action": "Откройте каталог",
+          "narration": "Откройте каталог на сайте prozakup.com.kz и начните свой заказ.",
+          "visual": "cta",
+          "duration": 7
+        }
+      ]
+    }
+  ]
+}

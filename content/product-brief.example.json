@@ -1,0 +1,24 @@
+{
+  "status": "template-only",
+  "productId": null,
+  "name": {
+    "kk": "",
+    "ru": ""
+  },
+  "productUrl": "",
+  "images": [],
+  "verifiedSpecifications": [],
+  "price": null,
+  "currency": "KZT",
+  "unit": null,
+  "store": null,
+  "city": null,
+  "checkedAt": null,
+  "imageRightsConfirmed": false,
+  "hook": {
+    "kk": "",
+    "ru": ""
+  },
+  "cta": "Open the verified product page",
+  "note": "Not an active story. Fill with verified facts before adapting a product video."
+}

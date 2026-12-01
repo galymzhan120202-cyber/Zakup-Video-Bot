@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "brand": "Zakup",
+  "website": "https://prozakup.com.kz/",
+  "font": {
+    "file": "../assets/fonts/InterVariable.ttf",
+    "family": "ZakupInter"
+  },
+  "logo": "../assets/brand/zakup-mark.png",
+  "colors": {
+    "background": "#F2F4F3",
+    "ink": "#0B0F0E",
+    "primary": "#00C896",
+    "muted": "#5E6A65",
+    "line": "#DCE2DF",
+    "white": "#FFFFFF",
+    "accent": "#CDA34C"
+  },
+  "music": {
+    "file": "../assets/audio/zakup-bed.wav",
+    "volume": 0.13
+  },
+  "cta": {
+    "kk": {
+      "label": "ZAKUP",
+      "headline": "Тапсырысты\nZakup-та бастаңыз",
+      "body": "prozakup.com.kz",
+      "action": "Каталогты ашыңыз"
+    },
+    "ru": {
+      "label": "ZAKUP",
+      "headline": "Начните заказ\nна Zakup",
+      "body": "prozakup.com.kz",
+      "action": "Откройте каталог"
+    }
+  }
+}
