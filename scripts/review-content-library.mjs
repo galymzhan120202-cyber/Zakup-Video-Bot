@@ -10,8 +10,19 @@ const candidates=[
  topics.find(t=>t.kind==='product'&&t.visual.photo&&t.visual.smallSource&&t.language==='kk'),
  topics.find(t=>t.kind==='product'&&!t.visual.photo&&t.language==='kk'),
  topics.filter(t=>t.language==='ru').sort((a,b)=>b.hooks[0].screen.length-a.hooks[0].screen.length)[0],
- topics.find(t=>t.id==='service-order-kk')
+ topics.find(t=>t.id==='service-order-kk'),
+ topics.find(t=>t.id==='campaign-seller-join-kk'),
+ topics.find(t=>t.id==='campaign-driver-join-ru')
 ];
+for(const t of topics){
+ if(t.hooks.length!==12)throw new Error('Missing hook variants');
+ for(const h of t.hooks){
+  if(!t.scenes[h.payoffSceneIndex].narration.includes(h.payoff))throw new Error('Unfulfilled hook promise');
+  const u=new URL(h.primaryDestination);
+  if(t.audience==='seller'&&u.hash!=='#sellers')throw new Error('Wrong store CTA');
+  if(t.audience==='driver'&&u.hash!=='#drivers')throw new Error('Wrong driver CTA');
+ }
+}
 for(const t of topics)for(const caption of Object.values(t.captions)){
  if(!caption.includes('https://prozakup.com.kz/')||!caption.includes('https://apps.apple.com/kz/app/zakup-kz/id6771825532')||!caption.includes('https://play.google.com/store/apps/details?id=kz.zakup.app'))throw new Error('Missing campaign link');
 }

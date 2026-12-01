@@ -33,6 +33,8 @@ test('campaign links preserve the correct public partner role and identify the h
   assert.equal(u.searchParams.get('utm_content'),'example_h03');
   assert.equal(u.searchParams.get('utm_campaign'),'zakup_'+audience);
  }
+ const buyer=new URL(campaignLink('buyer','example','h01','youtube',audiences));
+ assert.equal(buyer.pathname,'/login/');assert.equal(buyer.searchParams.get('next'),'/catalog/');
  assert.throws(()=>campaignLink('buyer','x','h01','fake-platform',audiences));
 });
 test('reusing a category opening for products does not inflate unique hook counts',()=>{
