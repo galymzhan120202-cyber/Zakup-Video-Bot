@@ -30,28 +30,9 @@ try{
    manifest.assets.push({id:id+'-'+language,file:filename,language,url:page.url(),scrollY:await page.evaluate(()=>scrollY),sha256:createHash('sha256').update(data).digest('hex'),capturedAt:manifest.capturedAt});
   }
   await navigate(root+'/');await shot('home');
-  await navigate(root+'/catalog/');await shot('catalog');
-  const categories=await page.$eval('a[href*="/c/?id="]',as=>as.map(a=>({name:a.textContent.trim(),url:a.href})));
-  manifest['categories_'+language]=categories.slice(0,30);
   await navigate(root+'/delivery/');await shot('delivery');
   const calcY=await page.evaluate(()=>{const e=document.querySelector('input[type="range"]');return e?Math.max(0,e.getBoundingClientRect().top+scrollY-240):250;});
   await shot('delivery-calc',calcY);
-  for(const [id,query] of [['cement','цемент'],['putty','шпаклевка'],['brick','кирпич']]){
-   try{
-    await navigate(root+'/search/?q='+encodeURIComponent(query));
-    const links=await page.$eval('a[href*="/p/"],a[href*="/tovar/"]',as=>as.map(a=>({name:a.textContent.trim(),url:a.href})).filter(a=>a.name.length>5));
-    if(!links.length)throw new Error('No public product results for '+query);
-    await shot(id+'-search',150);
-    const product=links[0];await navigate(product.url);
-    const title=await page.$eval('h1',el=>el.textContent.trim());
-    const text=await page.$eval('main',el=>el.innerText);
-    const images=await page.$eval('main img',els=>els.filter(e=>e.naturalWidth>100).map(e=>({url:e.currentSrc||e.src,alt:e.alt})));
-    await shot(id+'-product',150);
-    manifest.products.push({id,language,title,url:page.url(),text:text.slice(0,10000),images});
-    const buyY=await page.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(e=>/корзин|себет/i.test(e.innerText));return e?Math.max(0,e.getBoundingClientRect().top+scrollY-350):350;});
-    await shot(id+'-offers',buyY);
-   }catch(error){manifest.errors.push({id,language,message:error.message});}
-  }
   await page.close();
  }
 }finally{
