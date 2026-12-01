@@ -48,7 +48,22 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
  const asset=id=>{const img=assets.get(id);if(!img)throw new Error('Missing visual asset: '+id);return img;};
  function productCard(s,local){
   rect(ctx,80,790,850,602,16,c.white);
-  const id=s.asset,cement=id==='cement',img=asset(id),z=1+.025*clamp(local/Math.max(1,s.duration));
+  const id=s.asset,cement=id==='cement',img=asset(id),z=1+.045*clamp(local/Math.max(1,s.duration));
+  if(s.index===2){
+   const items=id==='cement'?(kk?['Маркасы бірдей ме?','Қап салмағы бірдей ме?','Жеткізуі қанша?']:['Одинаковая марка?','Одинаковая масса?','Сколько стоит доставка?']):
+    id==='putty'?(kk?['Қандай бетке жағылады?','Қабат қалыңдығы қандай?','Шығыны қанша?']:['Для какого основания?','Какая толщина слоя?','Какой расход?']):
+    (kk?['Плиткаға сәйкес пе?','Негізге сәйкес пе?','Нұсқаулықты тексеріңіз']:['Подходит вашей плитке?','Подходит основанию?','Проверьте инструкцию']);
+   items.forEach((t,i)=>{
+    const reveal=ease((local-i*.16)/.4);ctx.save();ctx.globalAlpha=.5+.5*reveal;ctx.translate(16*(1-reveal),0);
+    rect(ctx,112,824+i*158,786,136,12,i===1?c.tint:c.background);
+    rect(ctx,136,860+i*158,54,54,8,c.primary);
+    line(ctx,[[149,886+i*158],[159,896+i*158],[179,874+i*158]],c.ink,5);
+    const l=fitText(ctx,t,{width:640,height:98,size:41,min:32});
+    paint(ctx,l,218,852+i*158,c.ink);ctx.restore();
+   });
+   label(ctx,kk?'Сатып аларда сақтап алыңыз':'Сохраните перед покупкой',116,1332,29,c.muted,500);
+   return;
+  }
   ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,570,12);ctx.clip();
   if(cement){
    label(ctx,'50',120,825,160,c.ink,800);label(ctx,kk?'кг / қап':'кг / мешок',124,1010,32,c.muted);
@@ -79,7 +94,7 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
  function selectionCard(s,local){
   rect(ctx,80,790,850,602,16,c.white);
   const names=kk?['Тауар','Қаптама','Жеткізу']:['Товар','Упаковка','Доставка'];
-  const ids=['putty','glue'];
+  const ids=['putty','putty'];
   ids.forEach((id,i)=>{
    const x=114+i*290;
    contain(ctx,asset(id),x,834,260,350,1);

@@ -70,7 +70,7 @@ test('all release descriptions contain the website and both official app links',
  for(const topic of catalog.topics){
   const info=metadata(topic,theme,createTimeline(topic));
   assert.ok(info.description.includes('https://prozakup.com.kz/'));
-  assert.ok(info.description.includes('https://apps.apple.com/us/app/id6771825532'));
+  assert.ok(info.description.includes('https://apps.apple.com/kz/app/zakup-kz/id6771825532'));
   assert.ok(info.description.includes('https://play.google.com/store/apps/details?id=kz.zakup.app'));
  }
 });
