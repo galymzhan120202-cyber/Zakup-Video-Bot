@@ -38,7 +38,7 @@ await Promise.all([worker(),worker(),worker()]);
 const images=new Map(photos.map(p=>[p.url,p])),topics=[];
 const short=(t,n=82)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'').trim();
 const cta=lang=>structuredClone(stories.topics.find(t=>t.language===lang).scenes.at(-1));
-const base=(id,language,title,kind,sources,category)=>({id,language,title:short(title,98),kind,category,sourceRefs:sources,tags:['Zakup',language==='kk'?'құрылысматериалдары':'стройматериалы'],description:language==='kk'?'Таңдауға арналған қысқа кеңес. Zakup-қа жазылыңыз.':'Короткий совет по выбору. Подпишитесь на Zakup.',status:'script-template',requiresEditorialReview:true});
+const base=(id,language,title,kind,sources,category)=>({id,language,title:short(title,98),kind,category,sourceRefs:sources,tags:['Zakup',language==='kk'?'құрылысматериалдары':'стройматериалы'],description:language==='kk'?'Таңдауға арналған қысқа кеңес. Zakup каталогынан тауарларды қараңыз.':'Короткий совет по выбору. Смотрите товары в каталоге Zakup.',status:'script-template',requiresEditorialReview:true});
 function makeScenes(def,lang,hook,product){
  const kk=lang==='kk',checks=def.checks[lang],label=def.label[lang];
  const intro=product?(kk?'Каталогтағы '+short(product.name,78)+' нұсқасын қарастырайық.':'Посмотрим на '+short(product.name,78)+' в каталоге.'):hook;

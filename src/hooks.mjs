@@ -44,7 +44,7 @@ export function assignHooks(topic,definition,bank,audiences){
    (kk?'Нақты тауарды немесе санатты hook-пен бірге көрсетіңіз. Атауын қосымша жолға қойыңыз.':'Покажите реальный товар или категорию вместе с hook. Название вынесите во вторую строку.');
   const context=topic.product?.name||definition?.label?.[lang]||topic.title;
   return {
-   id:h.id,audience:topic.audience,screen:h.screen[lang],narration:h.screen[lang],context,
+   id:h.id,audience:topic.audience,screen:h.screen[lang],narration:h.screen[lang].replaceAll('Zakup-қа','Закупқа').replaceAll('Zakup-пен','Закуппен').replaceAll('Zakup-та','Закупта').replaceAll('Zakup','Закуп'),context,
    openingSecondsTarget:[2,4],payoff,payoffSceneIndex:payoffScene,
    bodySceneOrder:payoffScene===1?[1,2]:[2,1],firstShot,
    primaryAction:a.cta[lang].action,primaryDestination:a.url,
