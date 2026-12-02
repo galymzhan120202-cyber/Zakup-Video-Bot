@@ -23,12 +23,12 @@ export function profileCTA(language,{platform,links=channels}={}){
  return {...value,label,destination:handle?'Instagram: '+handle:'prozakup.com.kz',notice:label+'.\n'+value.fallback};
 }
 export function stripProfileNotice(text){
- // Recognize former own-profile notices and previous Instagram handles in saved captions.
+ // Recognize our two-line notice anywhere, including older saved captions.
  const header=/^(?:Сілтемелер профильде|Ссылки в профиле|Сілтемелер Instagram профилінде: @[A-Za-z0-9._]+|Ссылки в профиле Instagram: @[A-Za-z0-9._]+|Сайт: prozakup\.com\.kz)\.$/;
- let result=text;
- while(true){
-  const lines=result.split(/\r?\n/);
-  if(!header.test(lines[0])||!Object.values(copy).some(c=>c.fallback===lines[1]))return result;
-  result=lines.slice(2).join('\n').trimStart();
+ const lines=text.split(/\r?\n/),out=[];
+ for(let i=0;i<lines.length;i++){
+  if(header.test(lines[i])&&Object.values(copy).some(c=>c.fallback===lines[i+1])){i++;continue;}
+  out.push(lines[i]);
  }
+ return out.join('\n').trim();
 }

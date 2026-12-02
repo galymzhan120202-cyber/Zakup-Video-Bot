@@ -87,3 +87,9 @@ Renderer v4: one main message per scene, larger timed advice text, original prod
 ## Retry and checkpoint review
 
 [429/503 audit and Dara Teacher comparison](docs/RELIABILITY.md). Run `reliability-review.yml` for offline fault-injection tests; no Gemini, Buffer or YouTube calls are made. Production generation and social publishing remain paused.
+
+## Сипаттаманы және жариялау дайындығын тексеру
+
+Сипаттамалар: hook → видеода айтылған нақты кеңестер → Zakup-қа жазылу → профиль нұсқауы → сайт/қосымша/әлеуметтік сілтемелер → хэштегтер. [Нақты API мәтіндері](docs/DESCRIPTION_EXAMPLES.md).
+
+`publication-preflight.yml` аккаунттарды, шифрланған тарихты, Cloudinary рұқсатын және Instagram коллаб баптауын тексереді. Ол видео, пост немесе коллаб шақыруын жасамайды. Күнделікті генерация мен жариялау бөлек өшірулі қалады.

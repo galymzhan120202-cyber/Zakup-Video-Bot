@@ -1,4 +1,4 @@
-import {buildDescription} from '../src/descriptions.mjs';
+import {buildTopicDescription} from '../src/descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -135,8 +135,7 @@ function cover(t){
 const csv=[['sequence','id','kind','language','category','cover','voice','editorialReview']];
 const index=['# Zakup контент қоры','', 'Толық сценарий үлгілері, 12 hook, кадр жоспары, сипаттама және SVG мұқаба. Жариялауға дейін деректер мен айтылымды қарау қажет.','', '| ID | Тақырып | Түрі | Тілі |','|---|---|---|---|'];
 for(const [i,t] of topics.entries()){
- const caption=(t.product?t.product.name+'\n\n':'')+t.title+'\n\n'+t.description+'\n\n'+links+'\n\n'+t.tags.map(x=>'#'+x).join(' ');
- const perPlatform=Object.fromEntries(['instagram','tiktok','youtube'].map(p=>[p,buildDescription(caption+'\n\n'+audiences[t.audience].cta[t.language].action+': '+t.hooks[0].campaignLinks[p],{platform:p,language:t.language})]));
+ const perPlatform=Object.fromEntries(['instagram','tiktok','youtube'].map(platform=>[platform,buildTopicDescription(t,{platform,hook:t.hooks[0]})]));
  t.captions=perPlatform;
  t.cover='covers/'+t.id+'.svg';
  t.sceneDurationNote='4 / 8 / 8 / 7 seconds are planning values; final timing follows recorded speech.';
@@ -172,7 +171,7 @@ await fs.writeFile(path.join(out,'README.txt'),[
  'These are editable production materials, not rendered MP4 files.',
  'scripts/: complete four-scene scripts, narration, source references and twelve hooks.',
  'covers/: editable 1080x1920 SVG covers. Keep assets/ next to covers/ for images, Manrope and the Kazakh-capable Inter fallback.',
- 'captions/: profile-link CTA and browser fallback first; website, App Store and Google Play reference URLs in every file.',
+ 'captions/: video hook and useful narration facts first; profile CTA, website, App Store and Google Play reference URLs in every file.',
  'assets/: original public product photos, font, logo, source manifest and resolution flags.',
  'No API key used by this build. No social publishing or production server mutation.',
  '29 products have no source photo; their covers use native brand text cards.',

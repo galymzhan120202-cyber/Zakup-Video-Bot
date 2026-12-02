@@ -1,5 +1,5 @@
 import {featureDetails} from './feature-details.mjs';
-import {buildDescription} from './descriptions.mjs';
+import {buildTopicDescription} from './descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {loadImage} from '@napi-rs/canvas';
@@ -70,10 +70,7 @@ export function productionTopic(source,hook){
    if(i===2)s.headline=kk?'Шарттарын\nнақтылаңыз':'Уточните\nусловия';
   }
  }
- t.captions=Object.fromEntries(['instagram','tiktok','youtube'].map(p=>{
-  const original=source.captions[p];
-  return [p,buildDescription(original.replace(source.hooks[0].screen,hook.screen).replace(source.hooks[0].campaignLinks[p],hook.campaignLinks[p]),{platform:p,language:t.language})];
- }));
+ t.captions=Object.fromEntries(['instagram','tiktok','youtube'].map(platform=>[platform,buildTopicDescription(t,{platform,hook})]));
  t.status='production';delete t.hooks;
  validateCatalog({version:1,topics:[t]});
  return t;
