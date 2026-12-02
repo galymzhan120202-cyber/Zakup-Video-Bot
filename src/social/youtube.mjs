@@ -139,6 +139,13 @@ export function uploadMetadata(info,publishAt,mode,now=new Date()) {
   return {snippet:{title:info.title,description,tags:[...(info.tags||[]),'zakup_job_'+createHash('sha256').update(info.topicId||info.title).digest('hex').slice(0,20)],categoryId:info.categoryId||'27',
     defaultLanguage:info.language,defaultAudioLanguage:info.language},status};
 }
+// Compare against text saved before upload (or a previously verified legacy receipt).
+// Never rebuild the expected text from today's changing caption template.
+export function expectedVideoDescription(job){
+ const saved=job.youtube?.requestedDescription??job.delivery?.youtube?.description;
+ if(typeof saved!=='string'||!saved.trim())throw new Error('No saved YouTube description; review the existing video before verifying its caption');
+ return saved;
+}
 export async function resumableUpload({file,body,record,save,token,fetchImpl=fetch,reserve=async()=>{},reconcileOnly=false,signal}) {
   if(record.videoId)return record.videoId;
   signal?.throwIfAborted();
@@ -154,7 +161,7 @@ export async function resumableUpload({file,body,record,save,token,fetchImpl=fet
     if(record.initiating)throw youtubeError('Previous upload initiation has an uncertain outcome. Review the channel before any new upload.',{code:'UPLOAD_UNCERTAIN'});
     if(reconcileOnly)throw youtubeError('Publication time has passed; only an existing upload can be reconciled.',{code:'PUBLICATION_MISSED'});
     await reserve(sha256);
-    record.sha256=sha256;record.size=size;record.initiating=true;await save();
+    record.sha256=sha256;record.size=size;record.requestedDescription=body.snippet?.description;record.initiating=true;await save();
     const response=await request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false',
       {method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':String(size)},body:JSON.stringify(body),signal},fetchImpl);
     if(!response.ok) {

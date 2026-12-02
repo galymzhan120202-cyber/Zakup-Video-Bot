@@ -1,4 +1,4 @@
-const recruitment=/(?:өтінім|тіркел|қосыл|анкет|заявк|регистрац|подключ|активац|#drivers)/iu;
+const recruitment=/(?:өтінім|тіркел|анкет|заявк|регистрац|подключ|активац|#drivers|жүргізуші[^\n.!?]{0,60}қосыл|(?:Zakup|Закуп)[^\n.!?]{0,12}қосыл)/iu;
 export function assertDriverAdvice(info){
  const id=info.topicId||info.id||'';
  if(info.audience!=='driver'&&!/^campaign-driver-/.test(id))return;

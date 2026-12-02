@@ -1,4 +1,4 @@
-import {publicationDescription,captionText} from '../src/descriptions.mjs';
+import {captionText} from '../src/descriptions.mjs';
 import fs from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -11,7 +11,7 @@ import {BufferClient} from '../src/social/buffer.mjs';
 import {loadRelease} from '../src/social/media.mjs';
 import {publish,reconcileBuffer} from '../src/social/publisher.mjs';
 import {bufferTargetsForJob} from '../src/social/targets.mjs';
-import {checkConnection,checkVideo} from '../src/social/youtube.mjs';
+import {checkConnection,checkVideo,expectedVideoDescription} from '../src/social/youtube.mjs';
 import {checkPublishingLimits} from '../src/social/limits.mjs';
 const exec=promisify(execFile),cfg=config(),mode=process.env.DAILY_MODE||'run',tag=process.env.SOCIAL_RELEASE_TAG||'';
 assert.equal(process.env.GITHUB_ACTIONS,'true');
@@ -29,7 +29,7 @@ async function status(record,{force=false}={}){
  if(!force&&Date.parse(job.bufferPublishAt||job.publishAt)>Date.now()-5*60000)return null;
  if(!force&&job.delivery?.checkedAt&&Date.now()-Date.parse(job.delivery.checkedAt)<15*60000)return null;
  const row={release:job.release,sha256:job.sha256,publishAt:job.publishAt,checkedAt:new Date().toISOString(),youtube:null,buffer:{}};
- if(job.youtube.videoId){row.youtube=await checkVideo(cfg,job.youtube.videoId,{includeDescription:true});assert.equal(row.youtube.description,publicationDescription(job.info,{platform:'youtube'}),'YouTube description differs from saved caption');}
+ if(job.youtube.videoId){row.youtube=await checkVideo(cfg,job.youtube.videoId,{includeDescription:true});assert.equal(row.youtube.description,expectedVideoDescription(job),'YouTube description differs from saved caption');}
  for(const [p,r]of Object.entries(job.social)){
   const found=r.postId?{id:r.postId}:await reconcileBuffer(client,r);
   const post=await client.getDetails(found.id);

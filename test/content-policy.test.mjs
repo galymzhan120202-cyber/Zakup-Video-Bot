@@ -42,3 +42,8 @@ test('current profile kit does not offer driver recruitment links',async()=>{
  }
  assert.deepEqual(cfg.platforms.instagram.profileLinkOrder,['website','android','ios','tiktok','youtube']);
 });
+
+test('delivery costs being added are ordinary advice, while driver joining is blocked',()=>{
+ assert.doesNotThrow(()=>assertDriverAdvice({audience:'driver',title:'Материал бағасына жеткізу қосылды ма?'}));
+ assert.throws(()=>assertDriverAdvice({audience:'driver',scenes:[{narration:'Жүргізуші болып Закупқа қосылыңыз.'}]}),/recruitment/);
+});
