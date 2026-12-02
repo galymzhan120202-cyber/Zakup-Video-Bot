@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: zakup-production
+  group: zakup-social-publishing
   cancel-in-progress: false
 jobs:
   voice:
