@@ -35,7 +35,8 @@ async function baselineAsset(name,maxBytes){
  return bytes;
 }
 const baselineVideo=await baselineAsset('zakup-quality-preview.mp4',16*1024*1024);
-assert.equal(createHash('sha256').update(baselineVideo).digest('hex'),'b647c6a12b20b6e64fc52677904b49d10452d24605f63d87f5fba60032c6c36c');
+const baselineSHA=createHash('sha256').update(baselineVideo).digest('hex');
+assert.equal(baselineSHA,'b647c6a12b20b6e64fc52677904b49d10452d24605f63d87f5fba60032c6c36c');
 await fs.writeFile(path.join(out,'before.mp4'),baselineVideo);
 const audio=path.join(out,'reused-narration.wav');
 await fs.writeFile(audio,files['narration.wav']);
@@ -43,7 +44,7 @@ const project=await loadProject();
 project.theme={...project.theme,language:topic.language};
 await prepare();
 const result=await renderVideo(project,topic,{outputDir:path.join(out,'after'),narrationPath:audio});
-const before=await auditVideo(path.join(out,'before.mp4'),sourceInfo);
+const before=await auditVideo(path.join(out,'before.mp4'),{...sourceInfo,sha256:baselineSHA});
 const after=await auditVideo(result.outputPath,result.info);
 await assert.rejects(auditVideo(result.outputPath,{...result.info,durationSeconds:result.info.durationSeconds+3}),/Measured duration differs/);
 const timeline=createTimeline(topic),renderer=makeRenderer(project.theme,timeline,{fontPath:project.fontPath,assets:project.visualAssets});
