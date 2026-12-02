@@ -28,6 +28,8 @@ Enable YouTube Data API v3 in the Zakup Google Cloud project. Complete the conse
 
 ## Run and verify
 
+After reauthorizing (for example after moving Google OAuth to Production), update `YOUTUBE_TOKEN_JSON_B64` and explicitly run `renew-auth`. This verifies the renewed token's channel and forced refresh before saving it into the encrypted checkpoint. Normal runs never replace a newer checkpoint token with a bootstrap secret. Existing publication receipts remain intact.
+
 1. Finish secrets and keep `ZAKUP_PUBLISH_ENABLED=false`.
 2. Actions → **Zakup social publishing** → run `check` with `initialize=true` once. Subsequent runs use `initialize=false`. This creates a dedicated encrypted state release and verifies refresh, channel ownership and Buffer availability.
 3. Run `smoke`, optionally setting `release_tag=auto-5f99f7266d265d83cf2e`. It uploads one private YouTube video and one draft to each Buffer channel. It does not publicly post.

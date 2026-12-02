@@ -8,7 +8,7 @@ import {publish,reconcileBuffer} from '../src/social/publisher.mjs';
 import {assert} from '../src/social/util.mjs';
 const cfg=config(),mode=process.argv[2]||'check';
 async function main(){
- assert(['auth','check','buffer-check','verify-kit','youtube-smoke','smoke','publish','status'].includes(mode),'Unknown social command');
+ assert(['auth','renew-auth','check','buffer-check','verify-kit','youtube-smoke','smoke','publish','status'].includes(mode),'Unknown social command');
  if(mode==='buffer-check'){
   const client=new BufferClient(cfg.credentials.bufferToken),channels=[];
   for(const [platform,id]of Object.entries(cfg.buffer.channels)){
@@ -27,6 +27,17 @@ async function main(){
  const remote=new RemoteState({repo:cfg.repository});
  const state=await remote.restore({initialize:process.env.INITIALIZE_SOCIAL_STATE==='true'});
  await installSecrets();
+ // Explicit operator action only: replace the checkpoint token after reauthorization.
+ // Normal runs always prefer the encrypted checkpoint over bootstrap secrets.
+ if(mode==='renew-auth'){
+  assert(process.env.YOUTUBE_TOKEN_JSON_B64,'Renewed YouTube token secret missing');
+  let renewed;try{renewed=JSON.parse(Buffer.from(process.env.YOUTUBE_TOKEN_JSON_B64,'base64').toString());}catch{throw new Error('Invalid renewed YouTube token JSON');}
+  assert(renewed.channelId===cfg.youtube.expectedChannelId&&renewed.refresh_token,'Renewed token channel mismatch or missing offline access');
+  await fs.writeFile(cfg.youtube.tokenFile,JSON.stringify(renewed),{mode:0o600});
+  const youtube=await checkConnection(cfg);
+  await remote.save(state);
+  console.log(JSON.stringify({youtube,authorizationRenewed:true}));return;
+ }
  const save=()=>remote.save(state);await save();
  const client=new BufferClient(cfg.credentials.bufferToken);
  if(mode==='check'){
