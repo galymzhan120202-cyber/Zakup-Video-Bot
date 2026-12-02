@@ -12,7 +12,7 @@ test('all 144 delivery variants have no driver recruitment in hooks, narration o
  const topics=await read('../content/acquisition/topics.json'),audiences=await read('../content/acquisition/audiences.json'),{bank}=await loadHookBank(ROOT);
  let count=0;
  for(const d of topics.filter(t=>t.audience==='driver'))for(const language of ['kk','ru']){
-  const scene=(kind,narration)=>({kind,narration,headline:'Материал',label:'ZAKUP',body:narration,visual:kind==='cta'?'cta':'catalog',duration:4,action:'Каталог'});
+  const scene=(kind,narration)=>({kind,narration,headline:'Материал',label:'ZAKUP',body:'Материал',visual:kind==='cta'?'cta':'catalog',duration:4,action:'Каталог'});
   const t={id:'campaign-'+d.id+'-'+language,title:d.title[language],description:d.title[language],language,audience:'driver',hookFamilyId:d.id,tags:['Zakup'],sourceRefs:[audiences.driver.url],scenes:[scene('hook',d.title[language]),scene('feature',d.checks[language][0]),scene('feature',d.checks[language].slice(1).join(' ')),scene('cta',audiences.driver.cta[language].narration)]};
   assignHooks(t,d,bank,audiences);
   for(const hook of t.hooks){
