@@ -2,6 +2,10 @@ name: Automatically make Zakup videos
 on:
   workflow_dispatch:
     inputs:
+      reviewed_retry:
+        type: boolean
+        default: false
+        description: Resume a reviewed generation failure using saved narration
       topic:
         type: string
         default: auto
@@ -24,6 +28,7 @@ jobs:
       TOPIC: ${{ inputs.topic || 'auto' }}
       HOOK: ${{ inputs.hook || 'auto' }}
       DAILY_TTS_REQUESTS: '8'
+      REVIEW_GENERATION: ${{ inputs.reviewed_retry && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

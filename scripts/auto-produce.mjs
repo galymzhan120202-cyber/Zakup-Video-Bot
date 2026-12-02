@@ -44,7 +44,8 @@ try{
    state.pending=null;if(state.retries)delete state.retries.generate;state.cursor++;report.status='already-complete';report.completed.push(state.completed[key]);
   }else{
    if(!existing.ok&&existing.status!==404)throw await httpError(existing,'GitHub release');
-   if(!retryAllowed(state.retries?.generate)||state.pending.retryAfter&&Date.now()<Date.parse(state.pending.retryAfter)){
+   const reviewed=process.env.REVIEW_GENERATION==='true'&&state.retries?.generate?.kind==='attention';
+   if((!retryAllowed(state.retries?.generate)&&!reviewed)||state.pending.retryAfter&&Date.now()<Date.parse(state.pending.retryAfter)){
     report.status=state.retries?.generate?.kind==='attention'?'review-required':'waiting';report.reason=state.pending.reason;report.retryAfter=state.retries?.generate?.nextAt||state.pending.retryAfter;
    }else{
     let topic=productionTopic(source,hook);
@@ -65,13 +66,13 @@ try{
     await saveJSON(path.join(out,'production.json'),{key,sourceId:source.id,hookId:hook.id,audience:source.audience,qualityPassed:true});
     await exec('zip',['-q','-r',path.resolve('output/video-kit.zip'),'.'],{cwd:out});
     const notes=path.resolve('output/release-notes.txt');
-    await fs.writeFile(notes,topic.title+'\n\n'+source.audience+' · '+source.language+' · '+hook.id+'\n\n1080×1920 / 30 FPS. Narrated; phrase subtitles; audio and video quality checks passed. ZIP: MP4, WAV, storyboard, thumbnail, SRT, platform captions, source script and quality report. Not published to social accounts.\n');
+    await fs.writeFile(notes,topic.title+'\n\n'+source.audience+' · '+source.language+' · '+hook.id+'\n\nBuilt from commit: '+(process.env.GITHUB_SHA||'local')+'\n\n1080×1920 / 30 FPS. Narrated; phrase subtitles; audio and video quality checks passed. ZIP: MP4, WAV, storyboard, thumbnail, SRT, platform captions, source script and quality report. Not published to social accounts.\n');
     const assets=[result.outputPath,path.resolve('output/video-kit.zip'),path.join(out,'storyboard.png'),path.join(out,'thumbnail.png'),path.join(out,'quality.json')];
     if(release)await gh('release','upload',tag,...assets,'--repo',repo,'--clobber');
-    else await gh('release','create',tag,...assets,'--repo',repo,'--target',process.env.GITHUB_SHA||'main','--title','Zakup — '+topic.title,'--notes-file',notes,'--draft');
+    else await gh('release','create',tag,...assets,'--repo',repo,'--target','main','--title','Zakup — '+topic.title,'--notes-file',notes,'--draft');
     await gh('release','edit',tag,'--repo',repo,'--draft=false','--latest');
     state.completed[key]={topicId:source.id,hookId:hook.id,release:'https://github.com/'+repo+'/releases/tag/'+tag,sha256:result.info.sha256};
-    state.pending=null;state.cursor++;report.status='complete';report.completed.push(state.completed[key]);
+    state.pending=null;if(state.retries)delete state.retries.generate;state.cursor++;report.status='complete';report.completed.push(state.completed[key]);
    }
   }
  }
