@@ -45,13 +45,13 @@ export function encoderArgs({width, height, fps, duration, musicPath, musicVolum
   const filters = [], audio = [];
   if (musicPath) {
     args.push('-stream_loop', '-1', '-i', musicPath);
-    const volume = narrationPath ? musicVolume * .38 : musicVolume;
+    const volume = narrationPath ? musicVolume * .14 : musicVolume;
     filters.push(`[${input++}:a]aresample=48000,volume=${volume},atrim=duration=${duration},afade=t=in:st=0:d=0.4,afade=t=out:st=${Math.max(0, duration - .8)}:d=0.8[music]`);
     audio.push('[music]');
   }
   if (narrationPath) {
     args.push('-i', narrationPath);
-    filters.push(`[${input++}:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=duration=${duration}[voice]`);
+    filters.push(`[${input++}:a]aresample=48000,highpass=f=70,lowpass=f=12000,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=duration=${duration}[voice]`);
     audio.push('[voice]');
   }
   if (!audio.length) {
@@ -62,7 +62,7 @@ export function encoderArgs({width, height, fps, duration, musicPath, musicVolum
   if (audio.length > 1) filters.push(`${audio.join('')}amix=inputs=${audio.length}:duration=longest:normalize=0,alimiter=limit=0.95:level=false[audio]`);
   else filters.push(`${audio[0]}anull[audio]`);
   args.push('-filter_complex', filters.join(';'), '-map', '0:v:0', '-map', '[audio]', '-t', String(duration),
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+    '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k',
     '-ar', '48000', '-movflags', '+faststart', '-metadata', 'comment=Zakup video', outputPath);
   return args;
 }

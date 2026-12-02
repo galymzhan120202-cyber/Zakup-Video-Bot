@@ -24,7 +24,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: zakup-render
+  group: zakup-production
   cancel-in-progress: false
 jobs:
   render:

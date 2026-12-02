@@ -1,0 +1,31 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {loadProject,createTimeline,validateCatalog} from '../src/model.mjs';
+import {makeRenderer,contactSheet} from '../src/draw.mjs';
+import {readLibrary,productionTopic,productionProject,saveJSON} from '../src/production.mjs';
+const topics=await readLibrary('prepared-content'),project=await loadProject();
+await fs.mkdir('output/production-preview',{recursive:true});
+let variants=0;
+const samples=new Set(['campaign-seller-join-kk','campaign-driver-join-kk','campaign-driver-join-ru','category-cement-kk']);
+let productSample=false;
+for(const source of topics){
+ for(const hook of source.hooks){
+  const topic=productionTopic(source,hook),timeline=createTimeline(topic);
+  validateCatalog({version:1,topics:[topic]});
+  const renderer=makeRenderer({...project.theme,language:topic.language},timeline,{width:180,height:320,fontPath:project.fontPath,assets:project.visualAssets});
+  for(const scene of timeline.scenes)renderer.draw(scene.startFrame+1);
+  for(const caption of Object.values(topic.captions)){
+   if(!caption.includes(hook.primaryDestination.split('#')[0].split('?')[0])||!caption.includes('apps.apple.com')||!caption.includes('play.google.com'))throw new Error('Missing action/app links');
+  }
+  variants++;
+ }
+ if(samples.has(source.id)||(!productSample&&source.kind==='product'&&source.visual.photo)){
+  if(source.kind==='product')productSample=true;
+  const topic=productionTopic(source,source.hooks[0]),p=await productionProject(project,topic,'prepared-content'),timeline=createTimeline(topic);
+  const renderer=makeRenderer(p.theme,timeline,{fontPath:p.fontPath,assets:p.visualAssets});
+  await fs.writeFile(path.join('output/production-preview',source.id+'-storyboard.png'),contactSheet(renderer,timeline));
+  renderer.draw(30);await fs.writeFile(path.join('output/production-preview',source.id+'.png'),renderer.canvas.toBuffer('image/png'));
+ }
+}
+await saveJSON('output/production-preview/report.json',{templates:topics.length,variants,dimensions:[1080,1920],audioGenerated:false});
+console.log('Production layout check passed: '+topics.length+' templates / '+variants+' hook variants');

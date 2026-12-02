@@ -1,0 +1,67 @@
+name: Automatically make Zakup videos
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        type: string
+        default: auto
+        description: auto rotates buyers, stores and drivers; or enter a prepared script ID
+      hook:
+        type: string
+        default: auto
+        description: auto uses the next unrendered hook; or h01 through h12
+permissions:
+  contents: write
+concurrency:
+  group: zakup-production
+  cancel-in-progress: false
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TOPIC: ${{ inputs.topic || 'auto' }}
+      HOOK: ${{ inputs.hook || 'auto' }}
+      DAILY_TTS_REQUESTS: '8'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/voice
+          key: voice-auto-never-direct-match
+          restore-keys: |
+            voice-auto-
+            voice-v2-
+      - name: Restore durable queue and narration
+        run: node scripts/state-store.mjs restore
+      - name: Prepare current content and original product photos
+        run: node scripts/build-content-library.mjs
+      - name: Select, narrate, render, check and save one video
+        run: node scripts/auto-produce.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Kore' }}
+      - name: Save progress even if provider quota is exhausted
+        if: always() && env.STATE_RESTORED == 'true'
+        run: node scripts/state-store.mjs save
+      - uses: actions/cache/save@v4
+        if: always() && env.STATE_RESTORED == 'true'
+        with:
+          path: .cache/voice
+          key: voice-auto-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: automatic-video-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30

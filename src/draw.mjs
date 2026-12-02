@@ -41,8 +41,8 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
  const canvas=createCanvas(width,height),ctx=canvas.getContext('2d'),c=theme.colors,kk=theme.language==='kk';
  const layouts=timeline.scenes.map(s=>({
   label:fitText(ctx,s.label,{width:820,height:48,size:28,min:24}),
-  title:fitText(ctx,s.headline,{width:820,height:310,size:s.kind==='cta'?108:100,min:66,weight:800}),
-  body:fitText(ctx,s.body,{width:810,height:132,size:39,min:34,weight:500}),
+  title:fitText(ctx,s.headline,{width:820,height:260,size:s.kind==='cta'?100:94,min:46,weight:800}),
+  body:fitText(ctx,s.body,{width:810,height:118,size:37,min:26,weight:500}),
  }));
  const cues=captions?captionCues(timeline).map(v=>({...v,layout:fitText(ctx,v.text,{width:760,height:132,size:46,min:34})})):[];
  const asset=id=>{const img=assets.get(id);if(!img)throw new Error('Missing visual asset: '+id);return img;};
@@ -116,6 +116,57 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   label(ctx,'Google Play',540,1264,34,c.white);
   label(ctx,kk?'Сілтемелер сипаттамада':'Ссылки в описании',124,1350,25,'#A7B8B0',500);
  }
+
+ function audienceSymbol(a,x,y,scale=1){
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  const p=c.primary,d=c.ink;
+  if(a==='driver'){
+   rect(ctx,0,24,214,130,14,p);rect(ctx,222,60,92,94,12,p);
+   rect(ctx,236,73,62,38,6,c.white);
+   for(const xx of [60,255]){ctx.fillStyle=d;ctx.beginPath();ctx.arc(xx,166,27,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.white;ctx.beginPath();ctx.arc(xx,166,11,0,Math.PI*2);ctx.fill();}
+   line(ctx,[[-44,66],[-12,66]],p,7);line(ctx,[[-60,102],[-12,102]],p,7);
+  }else if(a==='seller'){
+   rect(ctx,10,64,270,154,12,p);rect(ctx,38,106,112,112,5,c.white);rect(ctx,172,108,78,56,5,c.white);
+   for(let i=0;i<6;i++)rect(ctx,10+i*45,22,45,60,5,i%2?p:c.ink);
+   rect(ctx,40,0,210,16,5,c.accent);
+  }else{
+   rect(ctx,28,18,248,180,12,p);
+   for(let i=0;i<3;i++){rect(ctx,52,47+i*48,28,28,5,c.ink);line(ctx,[[58,60+i*48],[64,66+i*48],[76,52+i*48]],c.white,3);rect(ctx,98,52+i*48,144,16,5,c.white);}
+  }
+  ctx.restore();
+ }
+ function productionCard(s,local){
+  rect(ctx,80,790,850,620,18,c.white);
+  const card=s.card,enter=ease(local/.45);
+  ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,588,12);ctx.clip();
+  if(s.kind==='hook'){
+   const img=assets.get('production-photo');
+   if(img){
+    const zoom=1+.035*clamp(local/s.duration);
+    contain(ctx,img,128,818,754,390,Math.min(1.5,zoom));
+   }else{
+    audienceSymbol(card.audience,330+12*(1-enter),850,1.2);
+   }
+   const title=card.productName||(
+    card.audience==='seller'?(kk?'Тауар • Баға • Қалдық':'Товар • Цена • Остаток'):
+    card.audience==='driver'?(kk?'Көлік • Құжат • Өтінім':'Машина • Документы • Заявка'):
+    (kk?'Таңдауды тексеруден бастаңыз':'Начните выбор с проверки'));
+   const layout=fitText(ctx,title,{width:742,height:130,size:40,min:26,weight:700});
+   paint(ctx,layout,128,1214,c.ink);
+   rect(ctx,128,1370,742,5,2,c.primary);
+  }else{
+   const detail=card.details[0]||s.body;
+   rect(ctx,120,838,88,88,16,c.primary);
+   label(ctx,String(card.step).padStart(2,'0'),138,855,46,c.ink,800);
+   label(ctx,kk?'НАЗАР АУДАРЫҢЫЗ':'ОБРАТИТЕ ВНИМАНИЕ',236,863,27,c.mintInk);
+   const layout=fitText(ctx,detail,{width:736,height:304,size:52,min:30,weight:700});
+   paint(ctx,layout,128,980,c.ink);
+   const foot=kk?'Қажетті мәліметті алдын ала нақтылаңыз.':'Уточните нужные сведения заранее.';
+   paint(ctx,fitText(ctx,foot,{width:736,height:72,size:28,min:24,weight:500}),128,1312,c.muted);
+  }
+  ctx.restore();
+ }
+
  function draw(frame){
   const s=timeline.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame);if(!s)throw new Error('Frame outside timeline');
   const local=(frame-s.startFrame)/timeline.fps,enter=ease(local/.34),l=layouts[s.index],dark=s.kind==='hook',cta=s.kind==='cta';
@@ -129,8 +180,9 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   rect(ctx,80,244,850*clamp(frame/(timeline.frames-1)),5,2,dark?c.primary:c.ink);
   paint(ctx,l.label,80,290,dark?c.primary:cta?c.ink:c.mintInk);
   ctx.save();ctx.globalAlpha=.7+.3*enter;ctx.translate(0,20*(1-enter));
-  paint(ctx,l.title,80,365,fg);paint(ctx,l.body,80,674,dark?'#ABB9B2':c.muted);
+  paint(ctx,l.title,80,365,fg);paint(ctx,l.body,80,650,dark?'#ABB9B2':c.muted);
   if(cta)ctaCard(s,local);
+  else if(s.card)productionCard(s,local);
   else if(s.asset)productCard(s,local);
   else if(['catalog','delivery','location'].includes(s.visual))websiteCard(s,local);
   else selectionCard(s,local);
