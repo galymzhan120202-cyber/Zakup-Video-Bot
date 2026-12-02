@@ -1,10 +1,11 @@
+import {featureDetails} from './feature-details.mjs';
 import {buildDescription} from './descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {loadImage} from '@napi-rs/canvas';
 import {digest,validateCatalog} from './model.mjs';
 
-export const RENDER_VERSION='zakup-auto-v2';
+export const RENDER_VERSION='zakup-auto-v3';
 export const ROTATION=[['buyer','kk'],['seller','kk'],['driver','kk'],['buyer','ru'],['seller','ru'],['driver','ru'],['buyer','kk'],['buyer','ru']];
 export const initialState=()=>({version:1,cursor:0,completed:{},pending:null,requestsByDay:{}});
 export function validateState(state){
@@ -18,7 +19,7 @@ export function chooseCandidate(topics,state,{topicId='auto',hookId='auto'}={}){
  validateState(state);
  if(state.pending){
   const topic=topics.find(t=>t.id===state.pending.topicId),hook=topic?.hooks.find(h=>h.id===state.pending.hookId);
-  if(!topic||!hook||![productionKey(topic,hook),productionKey(topic,hook,'zakup-auto-v1')].includes(state.pending.key))throw new Error('Pending source changed; review automation/state.json before resuming');
+  if(!topic||!hook||![productionKey(topic,hook),productionKey(topic,hook,'zakup-auto-v2'),productionKey(topic,hook,'zakup-auto-v1')].includes(state.pending.key))throw new Error('Pending source changed; review automation/state.json before resuming');
   if(topicId!=='auto'&&topicId!==topic.id)throw new Error('Finish pending topic first: '+topic.id);
   return {topic,hook,key:productionKey(topic,hook)};
  }
@@ -30,7 +31,7 @@ export function chooseCandidate(topics,state,{topicId='auto',hookId='auto'}={}){
   const hook=topic.hooks[i];
   if(!hook||(hookId!=='auto'&&hook.id!==hookId))continue;
   const key=productionKey(topic,hook);
-  if(!state.completed[key])candidates.push({topic,hook,key});
+  if(![key,productionKey(topic,hook,'zakup-auto-v2'),productionKey(topic,hook,'zakup-auto-v1')].some(k=>state.completed[k]))candidates.push({topic,hook,key});
  }
  if(!candidates.length)return null;
  if(topicId!=='auto')return candidates[0];
@@ -61,7 +62,7 @@ export function productionTopic(source,hook){
  for(const [i,s]of t.scenes.entries()){
   delete s.asset;
   s.card={audience:t.audience,productName:t.product?.name||'',photo:t.visual?.photo||null,
-   details:s.kind==='feature'?[s.body]:[],step:i};
+   details:s.kind==='feature'?featureDetails(s).map(p=>p.text):[],step:i};
   if(s.kind==='feature'&&t.audience!=='buyer'){
    s.label=kk?'ҚОСЫЛУ ЖОЛЫ':'КАК ПОДКЛЮЧИТЬСЯ';
    s.headline=t.audience==='seller'?(kk?'Дүкеніңізді\nтаныстырыңыз':'Расскажите\nо магазине'):(kk?'Көлігіңіз туралы\nмәлімет беріңіз':'Расскажите\nо вашей машине');

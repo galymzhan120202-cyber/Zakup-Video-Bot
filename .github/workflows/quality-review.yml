@@ -1,0 +1,45 @@
+name: Review improved Zakup video quality
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: node scripts/build-content-library.mjs
+      - run: node scripts/check-production.mjs
+      - name: Compare full HD output using existing narration
+        run: node scripts/render-quality-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-quality-review
+          path: output/
+          if-no-files-found: warn
+      - name: Package editable content and review evidence
+        run: |
+          mkdir -p deliverables
+          cp output/quality-review/after/video.mp4 deliverables/zakup-quality-preview.mp4
+          cp output/quality-review/comparison.png deliverables/comparison.png
+          cp output/quality-review/review.json deliverables/review.json
+          cp output/production-preview/report.json deliverables/layout-report.json
+          (cd prepared-content && zip -q -r ../deliverables/zakup-content-library.zip .)
+      - name: Save review without changing publication queues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: quality-review-${{ github.run_id }}
+        run: |
+          gh release create "$TAG" deliverables/* \
+            --title "Zakup — video quality review" \
+            --notes "1080x1920/30 FPS comparison using an existing Zakup narration recording. Includes full library and all-variant layout checks. Review only: no new TTS, no social posts, no schedule changes. New production uses current scripts." \
+            --latest=false

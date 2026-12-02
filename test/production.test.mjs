@@ -31,7 +31,7 @@ test('daily budget includes attempted calls and resets only on the next date',()
 test('quality gate rejects silent, clipped, missing-voice and non-HD output',()=>{
  const good={width:1080,height:1920,fps:30,integratedLoudness:-16,truePeak:-1.5,duration:28,hasNarration:true};
  assert.equal(evaluateQuality(good).passed,true);
- for(const change of [{hasNarration:false},{width:540},{integratedLoudness:-Infinity},{truePeak:.2},{fps:24},{duration:3}])
+ for(const change of [{hasNarration:false},{width:540},{integratedLoudness:-Infinity},{truePeak:.2},{fps:24},{fps:NaN},{fps:Infinity},{duration:3},{duration:NaN},{duration:undefined},{integratedLoudness:-21},{truePeak:-.4},{codec:'hevc'},{sampleRate:24000}])
   assert.equal(evaluateQuality({...good,...change}).passed,false);
 });
 test('selected hook moves its payoff first and replaces platform attribution',()=>{
@@ -43,4 +43,12 @@ test('selected hook moves its payoff first and replaces platform attribution',()
  assert.equal(t.scenes[1].narration,'Екі');assert.equal(t.scenes[0].narration,'Екінші');
  for(const c of Object.values(t.captions)){assert.ok(c.includes('h02'));assert.ok(!c.includes('h01'));}
  assert.equal(source.scenes[1].narration,'Бір');
+});
+
+test('renderer upgrades do not replay completed v2 content and can resume unchanged pending work',()=>{
+ const state=initialState(),topic=topics[0],hook=topic.hooks[0],old=productionKey(topic,hook,'zakup-auto-v2');
+ state.completed[old]={};
+ assert.notEqual(chooseCandidate(topics,state).key,productionKey(topic,hook));
+ state.pending={topicId:topic.id,hookId:hook.id,key:old};
+ assert.equal(chooseCandidate(topics,state).key,productionKey(topic,hook));
 });

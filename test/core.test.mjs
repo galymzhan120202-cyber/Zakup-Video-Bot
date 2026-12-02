@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {validateCatalog,validateChannels,loadProject,createTimeline,captionCues,subtitles,fingerprint,metadata,ROOT} from '../src/model.mjs';
-import {renderVideo,verifyVideo} from '../src/encode.mjs';
+import {renderVideo,verifyVideo,runEncoder} from '../src/encode.mjs';
 import {parse} from '../src/cli.mjs';
 import {extractAudio} from '../src/voice.mjs';
 import {wavPCM} from '../src/prepare.mjs';
@@ -61,6 +61,12 @@ test('real MP4 decodes video/audio and cannot overwrite an existing render',asyn
   assert.equal(result.info.status,'complete');
   assert.equal((await verifyVideo(result.outputPath,{expectedFrames:32})).frames,32);
   assert.ok((await fs.stat(path.join(out,'storyboard.png'))).size>1000);
+  // Decode a flat mint CTA pixel; this catches a BT.601 conversion mislabeled as BT.709.
+  const pixelFile=path.join(dir,'mint.rgb');
+  const pixel=await runEncoder(['-v','error','-ss','3','-i',result.outputPath,'-frames:v','1','-vf','crop=2:2:10:44,format=rgb24','-f','rawvideo',pixelFile]);
+  assert.equal(pixel.code,0);
+  const rgb=await fs.readFile(pixelFile);
+  for(const [i,expected]of [0,200,150].entries())assert.ok(Math.abs(rgb[i]-expected)<=4,'Brand color shifted: '+[...rgb.subarray(0,3)]);
   await assert.rejects(renderVideo(project,topic,{outputDir:out,width:180,fps:8,noMusic:true}));
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });

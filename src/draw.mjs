@@ -1,3 +1,4 @@
+import {featureDetails} from './feature-details.mjs';
 import {profileCTA} from './profile-cta.mjs';
 import {createCanvas,GlobalFonts} from '@napi-rs/canvas';
 import {fileURLToPath} from 'node:url';
@@ -50,10 +51,11 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   title:fitText(ctx,s.headline,{width:820,height:260,size:s.kind==='cta'?100:94,min:46,weight:800}),
   body:fitText(ctx,s.body,{width:810,height:118,size:37,min:26,weight:500}),
  }));
- const cues=captions?captionCues(timeline).map(v=>({...v,layout:fitText(ctx,v.text,{width:760,height:132,size:46,min:34})})):[];
+ const cues=captions?captionCues(timeline).map(v=>({...v,layout:fitText(ctx,v.text,{width:760,height:128,size:52,min:40})})):[];
+ const detailPages=timeline.scenes.map(s=>s.kind==='feature'&&s.card?featureDetails(s).map(p=>({...p,layout:fitText(ctx,p.text,{width:736,height:304,size:56,min:36,weight:700})})):[]);
  const asset=id=>{const img=assets.get(id);if(!img)throw new Error('Missing visual asset: '+id);return img;};
  function productCard(s,local){
-  rect(ctx,80,790,850,602,16,c.white);
+  rect(ctx,80,790,850,586,16,c.white);
   const id=s.asset,cement=id==='cement',img=asset(id),z=1+.045*clamp(local/Math.max(1,s.duration));
   if(s.index===2){
    const items=id==='cement'?(kk?['Маркасы бірдей ме?','Қап салмағы бірдей ме?','Жеткізуі қанша?']:['Одинаковая марка?','Одинаковая масса?','Сколько стоит доставка?']):
@@ -70,7 +72,7 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
    label(ctx,kk?'Сатып аларда сақтап алыңыз':'Сохраните перед покупкой',116,1332,29,c.muted,500);
    return;
   }
-  ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,570,12);ctx.clip();
+  ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,554,12);ctx.clip();
   if(cement){
    label(ctx,'50',120,825,160,c.ink,800);label(ctx,kk?'кг / қап':'кг / мешок',124,1010,32,c.muted);
    contain(ctx,img,630,845,220,330,1.8);
@@ -85,20 +87,19 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   ctx.restore();
  }
  function websiteCard(s,local){
-  const id=(s.visual==='delivery'||s.visual==='location'?'delivery':'home')+'-'+theme.language;
-  const img=asset(id);
-  rect(ctx,80,760,850,650,16,c.white);
-  // An actual public screen with readable native proportions; only the viewport is cropped.
-  ctx.save();ctx.beginPath();ctx.roundRect(80,760,850,650,16);ctx.clip();
-  const cropY=id.startsWith('home')?380:360;
-  const cropH=Math.min(1000,img.height-cropY);
-  ctx.drawImage(img,0,cropY+Math.min(28,local*4),img.width,cropH,80,760,850,650);
+  const id=(s.visual==='delivery'||s.visual==='location'?'delivery':'home')+'-'+theme.language,img=asset(id);
+  rect(ctx,80,760,850,616,16,c.white);
+  ctx.save();ctx.beginPath();ctx.roundRect(80,760,850,616,16);ctx.clip();
+  // Crop at the source aspect ratio; never stretch a website screenshot.
+  const cropH=Math.min(img.height,img.width*616/850),cropW=cropH*850/616;
+  const cropY=Math.min(Math.max(0,img.height-cropH),(id.startsWith('home')?380:360)+Math.min(28,local*4));
+  ctx.drawImage(img,(img.width-cropW)/2,cropY,cropW,cropH,80,760,850,616);
   ctx.restore();
-  rect(ctx,104,1362,802,48,8,c.primary);
-  label(ctx,kk?'Сайттан көрініс · prozakup.com.kz':'На сайте · prozakup.com.kz',124,1372,24,c.ink);
+  rect(ctx,104,1320,802,56,8,c.primary);
+  label(ctx,kk?'Сайттан көрініс · prozakup.com.kz':'На сайте · prozakup.com.kz',124,1336,24,c.ink);
  }
  function selectionCard(s,local){
-  rect(ctx,80,790,850,602,16,c.white);
+  rect(ctx,80,790,850,586,16,c.white);
   const names=kk?['Тауар','Қаптама','Жеткізу']:['Товар','Упаковка','Доставка'];
   const ids=['putty','putty'];
   ids.forEach((id,i)=>{
@@ -112,17 +113,16 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   label(ctx,kk?'Таңдау алдында салыстырыңыз':'Сравните перед покупкой',118,1296,34,c.ink,700);
  }
  function ctaCard(s,local){
-  rect(ctx,80,792,850,650,16,c.ink);
-  wordmark(ctx,assets,122,850,true,64);
-  label(ctx,'prozakup.com.kz',124,980,57,c.white,800);
-  rect(ctx,122,1088,766,116,12,c.primary);
-  const l=fitText(ctx,s.action,{width:690,height:70,size:47,min:36,weight:800});paint(ctx,l,152,1116,c.ink);
-  rect(ctx,122,1240,366,82,10,'#25312C');rect(ctx,510,1240,378,82,10,'#25312C');
-  label(ctx,'App Store',158,1264,34,c.white);
-  label(ctx,'Google Play',540,1264,34,c.white);
+  rect(ctx,80,780,850,596,18,c.ink);
+  wordmark(ctx,assets,122,822,true,48);
+  label(ctx,'prozakup.com.kz',124,914,48,c.white,800);
+  rect(ctx,122,1000,766,96,12,c.primary);
+  paint(ctx,fitText(ctx,s.action,{width:690,height:64,size:44,min:34,weight:800}),152,1024,c.ink);
   const destination=profileCTA(theme.language);
-  paint(ctx,fitText(ctx,destination.destination,{width:766,height:40,size:32,min:24,weight:700}),124,1338,'#C4D2CB');
-  label(ctx,destination.label,124,1384,28,'#C4D2CB',500);
+  paint(ctx,fitText(ctx,destination.destination,{width:766,height:62,size:48,min:32,weight:800}),124,1130,c.white);
+  label(ctx,destination.label,124,1192,34,'#C4D2CB',500);
+  rect(ctx,122,1270,366,70,10,'#25312C');rect(ctx,510,1270,378,70,10,'#25312C');
+  label(ctx,'App Store',158,1288,30,c.white);label(ctx,'Google Play',540,1288,30,c.white);
  }
 
  function audienceSymbol(a,x,y,scale=1){
@@ -144,14 +144,15 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   ctx.restore();
  }
  function productionCard(s,local){
-  rect(ctx,80,790,850,620,18,c.white);
+  rect(ctx,80,790,850,586,18,c.white);
   const card=s.card,enter=ease(local/.45);
-  ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,588,12);ctx.clip();
+  ctx.save();ctx.beginPath();ctx.roundRect(96,806,818,554,12);ctx.clip();
   if(s.kind==='hook'){
    const img=assets.get('production-photo');
    if(img){
     const zoom=1+.035*clamp(local/s.duration);
-    contain(ctx,img,128,818,754,390,Math.min(1.5,zoom));
+    const scale=Math.min(754/img.width,390/img.height,1.5)*zoom;
+    ctx.drawImage(img,505-img.width*scale/2,1013-img.height*scale/2,img.width*scale,img.height*scale);
    }else{
     audienceSymbol(card.audience,330+12*(1-enter),850,1.2);
    }
@@ -163,14 +164,17 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
    paint(ctx,layout,128,1214,c.ink);
    rect(ctx,128,1370,742,5,2,c.primary);
   }else{
-   const detail=card.details[0]||s.body;
-   rect(ctx,120,838,88,88,16,c.primary);
-   label(ctx,String(card.step).padStart(2,'0'),138,855,46,c.ink,800);
-   label(ctx,kk?'НАЗАР АУДАРЫҢЫЗ':'ОБРАТИТЕ ВНИМАНИЕ',236,863,27,c.mintInk);
-   const layout=fitText(ctx,detail,{width:736,height:304,size:52,min:30,weight:700});
-   paint(ctx,layout,128,980,c.ink);
-   const foot=kk?'Қажетті мәліметті алдын ала нақтылаңыз.':'Уточните нужные сведения заранее.';
-   paint(ctx,fitText(ctx,foot,{width:736,height:72,size:28,min:24,weight:500}),128,1312,c.muted);
+   const pages=detailPages[s.index],pageIndex=Math.max(0,pages.findLastIndex(p=>local>=p.start)),page=pages[pageIndex];
+   rect(ctx,120,830,88,88,16,c.primary);
+   label(ctx,String(card.step).padStart(2,'0'),138,847,46,c.ink,800);
+   label(ctx,kk?'НАЗАР АУДАРЫҢЫЗ':'ОБРАТИТЕ ВНИМАНИЕ',236,855,27,c.mintInk);
+   const reveal=ease((local-page.start)/.18);
+   ctx.save();ctx.globalAlpha=.8+.2*reveal;
+   paint(ctx,page.layout,128,958+8*(1-reveal),c.ink);ctx.restore();
+   const gap=12,barWidth=(736-gap*(pages.length-1))/pages.length;
+   pages.forEach((p,i)=>rect(ctx,128+i*(barWidth+gap),1292,barWidth,6,3,i<=pageIndex?c.primary:c.line));
+   label(ctx,(kk?'КЕҢЕС ':'СОВЕТ ')+(pageIndex+1)+' / '+pages.length,128,1320,25,c.mintInk);
+
   }
   ctx.restore();
  }
@@ -187,7 +191,7 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   rect(ctx,80,244,850,5,2,dark?'#25312C':c.line);
   rect(ctx,80,244,850*clamp(frame/(timeline.frames-1)),5,2,dark?c.primary:c.ink);
   paint(ctx,l.label,80,290,dark?c.primary:cta?c.ink:c.mintInk);
-  ctx.save();ctx.globalAlpha=.7+.3*enter;ctx.translate(0,20*(1-enter));
+  ctx.save();ctx.globalAlpha=dark?1:.8+.2*enter;ctx.translate(0,dark?0:16*(1-enter));
   paint(ctx,l.title,80,365,fg);paint(ctx,l.body,80,650,dark?'#ABB9B2':c.muted);
   if(cta)ctaCard(s,local);
   else if(s.card)productionCard(s,local);
@@ -197,9 +201,9 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   ctx.restore();
   const cue=cues.find(v=>frame/timeline.fps>=v.start&&frame/timeline.fps<v.end);
   if(cue){
-   rect(ctx,80,1460,850,178,12,dark?'#1E2924':c.ink);
-   rect(ctx,80,1460,6,178,3,c.primary);
-   paint(ctx,cue.layout,110,1484,c.white);
+   rect(ctx,80,1404,850,176,12,dark?'#1E2924':c.ink);
+   rect(ctx,80,1404,6,176,3,c.primary);
+   paint(ctx,cue.layout,110,1428,c.white);
   }
   label(ctx,'prozakup.com.kz',80,1690,34,fg,800);
   label(ctx,'App Store · Google Play',80,1740,25,dark?'#ABB9B2':c.ink,500);

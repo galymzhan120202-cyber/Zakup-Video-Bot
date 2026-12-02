@@ -62,8 +62,9 @@ export function encoderArgs({width, height, fps, duration, musicPath, musicVolum
   if (audio.length > 1) filters.push(`${audio.join('')}amix=inputs=${audio.length}:duration=longest:normalize=0,alimiter=limit=0.95:level=false[audio]`);
   else filters.push(`${audio[0]}anull[audio]`);
   args.push('-filter_complex', filters.join(';'), '-map', '0:v:0', '-map', '[audio]', '-t', String(duration),
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k',
-    '-ar', '48000', '-movflags', '+faststart', '-metadata', 'comment=Zakup video', outputPath);
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,setsar=1', '-fps_mode', 'cfr', '-g', String(fps*2),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '256k',
+    '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-metadata', 'comment=Zakup video', outputPath);
   return args;
 }
 

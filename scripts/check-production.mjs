@@ -1,3 +1,4 @@
+import {featureDetails} from '../src/feature-details.mjs';
 import {buildDescription} from '../src/descriptions.mjs';
 import {profileCTA} from '../src/profile-cta.mjs';
 import fs from 'node:fs/promises';
@@ -15,7 +16,15 @@ for(const source of topics){
   const topic=productionTopic(source,hook),timeline=createTimeline(topic);
   validateCatalog({version:1,topics:[topic]});
   const renderer=makeRenderer({...project.theme,language:topic.language},timeline,{width:180,height:320,fontPath:project.fontPath,assets:project.visualAssets});
-  for(const scene of timeline.scenes)renderer.draw(scene.startFrame+1);
+  for(const scene of timeline.scenes){
+   const points=[scene.startFrame+1,scene.endFrame-1];
+   if(scene.kind==='feature'){
+    const details=featureDetails(scene);
+    if(details.map(p=>p.text).join(' ')!==scene.narration.trim().replace(/\s+/g,' '))throw new Error('Missing spoken detail');
+    for(const p of details)points.push(Math.min(scene.endFrame-1,scene.startFrame+Math.round((p.start+p.end)/2*timeline.fps)));
+   }
+   for(const frame of points)renderer.draw(frame);
+  }
   if(!topic.scenes.at(-1).narration.endsWith(profileCTA(topic.language).spoken))throw new Error('Missing spoken profile CTA');
   for(const [platform,caption] of Object.entries(topic.captions)){
    if(!caption.startsWith(profileCTA(topic.language,{platform}).notice+'\n\n'))throw new Error('Missing profile notice/browser fallback');
@@ -32,5 +41,5 @@ for(const source of topics){
   renderer.draw(30);await fs.writeFile(path.join('output/production-preview',source.id+'.png'),renderer.canvas.toBuffer('image/png'));
  }
 }
-await saveJSON('output/production-preview/report.json',{templates:topics.length,variants,dimensions:[1080,1920],audioGenerated:false,profileCTAChecked:true,platformCaptionsChecked:variants*3});
+await saveJSON('output/production-preview/report.json',{templates:topics.length,variants,dimensions:[1080,1920],audioGenerated:false,profileCTAChecked:true,platformCaptionsChecked:variants*3,allFeatureSentencesChecked:true});
 console.log('Production layout check passed: '+topics.length+' templates / '+variants+' hook variants');

@@ -17,6 +17,8 @@ await fs.mkdir(out,{recursive:true});
 for(const dir of ['assets/photos','assets/fonts','assets/brand','scripts','captions','covers'])await fs.mkdir(path.join(out,dir),{recursive:true});
 await fs.copyFile('assets/fonts/Manrope.ttf',path.join(out,'assets/fonts/Manrope.ttf'));
 await fs.copyFile('assets/fonts/Manrope-OFL.txt',path.join(out,'assets/fonts/Manrope-OFL.txt'));
+await fs.copyFile('assets/fonts/InterVariable.ttf',path.join(out,'assets/fonts/InterVariable.ttf'));
+await fs.copyFile('assets/fonts/OFL.txt',path.join(out,'assets/fonts/OFL.txt'));
 await fs.copyFile('assets/brand/zakup-mark.png',path.join(out,'assets/brand/zakup-mark.png'));
 const urls=[...new Set(source.products.flatMap(p=>p.images))],photos=[],errors=[];
 let cursor=0;
@@ -106,12 +108,13 @@ for(const t of topics){
 for(const key of narrationKeys)variantKeys.add(key);
 let cached=new Set();try{cached=new Set(await fs.readdir('.cache/voice'));}catch{}
 const requestNeeded=keys=>[...keys].filter(k=>{const [lang,text]=JSON.parse(k);return !cached.has(sha(JSON.stringify(['gemini-3.8-flash-tts','Kore',lang,text]))+'.wav');}).length;
-GlobalFonts.registerFromPath('assets/fonts/Manrope.ttf','ZakupManrope');
+assert.ok(GlobalFonts.registerFromPath('assets/fonts/Manrope.ttf','ZakupManrope'));
+assert.ok(GlobalFonts.registerFromPath('assets/fonts/InterVariable.ttf','ZakupInter'));
 const ctx=createCanvas(1080,1920).getContext('2d');
-for(const t of topics)for(const h of t.hooks)fitText(ctx,h.screen,{width:840,height:260,size:92,min:52,weight:800,family:'ZakupManrope'});
+for(const t of topics)for(const h of t.hooks)fitText(ctx,h.screen,{width:840,height:260,size:92,min:52,weight:800,family:'ZakupManrope, ZakupInter'});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 function svgText(text,x,y,w,h,size,min,color='#FFFFFF',weight=800){
- const l=fitText(ctx,text,{width:w,height:h,size,min,weight,family:'ZakupManrope'});
+ const l=fitText(ctx,text,{width:w,height:h,size,min,weight,family:'ZakupManrope, ZakupInter'});
  return l.rows.map((row,i)=>'<text x="'+x+'" y="'+(y+l.size+i*l.size*1.16)+'" fill="'+color+'" font-size="'+l.size+'" font-weight="'+weight+'">'+esc(row)+'</text>').join('');
 }
 function cover(t){
@@ -127,7 +130,7 @@ function cover(t){
   const checks=def?.checks[t.language]||t.scenes.slice(1,3).map(s=>s.body);
   checks.forEach((text,i)=>{body+='<rect x="112" y="'+(822+i*166)+'" width="796" height="148" rx="12" fill="'+(i%2?'#E3F7F0':'#F2F4F3')+'"/>'+svgText(text,140,834+i*166,730,124,38,24,'#0B0F0E',700);});
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><style>@font-face{font-family:ZakupManrope;src:url(../assets/fonts/Manrope.ttf)}text{font-family:ZakupManrope,Arial,sans-serif}</style></defs><rect width="1080" height="1920" fill="#0B0F0E"/><image href="../assets/brand/zakup-mark.png" x="80" y="90" width="80" height="80"/><text x="180" y="150" fill="#FFFFFF" font-size="52" font-weight="800">ZAKUP<tspan fill="#00C896">.KZ</tspan></text><rect x="80" y="244" width="850" height="5" fill="#00C896"/>'+svgText(defs.find(d=>d.category===t.category)?.label[t.language]||audiences[t.audience].label[t.language],80,284,840,96,30,24,'#00C896',700)+svgText(t.hooks[0].screen,80,380,840,280,92,42)+(t.product?svgText(short(t.product.name,112),80,704,840,70,32,22,'#ABB9B2',500):'')+'<rect x="80" y="790" width="850" height="600" rx="16" fill="#FFFFFF"/>'+body+'<rect x="80" y="1470" width="850" height="142" rx="12" fill="#00C896"/>'+svgText(audiences[t.audience].cta[t.language].action,112,1496,786,95,54,36,'#0B0F0E')+'<text x="80" y="1730" fill="#FFFFFF" font-size="40" font-weight="800">prozakup.com.kz</text><text x="80" y="1788" fill="#FFFFFF" font-size="28">App Store · Google Play</text></svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><style>@font-face{font-family:ZakupManrope;src:url(../assets/fonts/Manrope.ttf)}@font-face{font-family:ZakupInter;src:url(../assets/fonts/InterVariable.ttf)}text{font-family:ZakupManrope,ZakupInter,Arial,sans-serif}</style></defs><rect width="1080" height="1920" fill="#0B0F0E"/><image href="../assets/brand/zakup-mark.png" x="80" y="90" width="80" height="80"/><text x="180" y="150" fill="#FFFFFF" font-size="52" font-weight="800">ZAKUP<tspan fill="#00C896">.KZ</tspan></text><rect x="80" y="244" width="850" height="5" fill="#00C896"/>'+svgText(defs.find(d=>d.category===t.category)?.label[t.language]||audiences[t.audience].label[t.language],80,284,840,96,30,24,'#00C896',700)+svgText(t.hooks[0].screen,80,380,840,280,92,42)+(t.product?svgText(short(t.product.name,112),80,704,840,70,32,22,'#ABB9B2',500):'')+'<rect x="80" y="790" width="850" height="600" rx="16" fill="#FFFFFF"/>'+body+'<rect x="80" y="1470" width="850" height="142" rx="12" fill="#00C896"/>'+svgText(audiences[t.audience].cta[t.language].action,112,1496,786,95,54,36,'#0B0F0E')+'<text x="80" y="1730" fill="#FFFFFF" font-size="40" font-weight="800">prozakup.com.kz</text><text x="80" y="1788" fill="#FFFFFF" font-size="28">App Store · Google Play</text></svg>';
 }
 const csv=[['sequence','id','kind','language','category','cover','voice','editorialReview']];
 const index=['# Zakup контент қоры','', 'Толық сценарий үлгілері, 12 hook, кадр жоспары, сипаттама және SVG мұқаба. Жариялауға дейін деректер мен айтылымды қарау қажет.','', '| ID | Тақырып | Түрі | Тілі |','|---|---|---|---|'];
@@ -168,7 +171,7 @@ await fs.writeFile(path.join(out,'README.txt'),[
  'Zakup content library: '+topics.length+' bilingual script templates; '+topics.length*HOOKS_PER_TEMPLATE+' hook assignments.',
  'These are editable production materials, not rendered MP4 files.',
  'scripts/: complete four-scene scripts, narration, source references and twelve hooks.',
- 'covers/: editable 1080x1920 SVG covers. Keep assets/ next to covers/ for images and Manrope.',
+ 'covers/: editable 1080x1920 SVG covers. Keep assets/ next to covers/ for images, Manrope and the Kazakh-capable Inter fallback.',
  'captions/: profile-link CTA and browser fallback first; website, App Store and Google Play reference URLs in every file.',
  'assets/: original public product photos, font, logo, source manifest and resolution flags.',
  'No API key used by this build. No social publishing or production server mutation.',

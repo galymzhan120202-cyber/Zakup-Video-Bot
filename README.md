@@ -79,3 +79,7 @@ node scripts/build-content-library.mjs
 # Social publishing
 
 YouTube API + Buffer Instagram Reels/TikTok integration is documented in [SOCIAL_AUTOMATION.md](docs/SOCIAL_AUTOMATION.md). The separate Actions workflow is disabled until Zakup credentials and a private/draft smoke test are verified. Existing video generation remains independent.
+
+## Video quality review
+
+The improved renderer and actual-file quality checks are documented in [docs/QUALITY_REVIEW.md](docs/QUALITY_REVIEW.md). Run `quality-review.yml` for a full HD comparison using existing narration, without TTS calls or social publishing. Production generation and publishing remain paused until separately resumed.
