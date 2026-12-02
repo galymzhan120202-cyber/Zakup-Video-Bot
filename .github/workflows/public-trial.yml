@@ -1,0 +1,76 @@
+name: One reviewed video - manual public trial
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: prepare
+        description: Prepare existing reviewed video, publish it once, or inspect its receipts
+        options: [prepare, publish, status]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: zakup-social-publishing
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: inputs.mode == 'prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: gh run download 46951776387 --name zakup-quality-review --dir .cache/trial-source
+      - run: node scripts/prepare-public-trial.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-trial-preparation
+          path: output/
+  trial:
+    if: inputs.mode != 'prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZAKUP_STATE_KEY: ${{ secrets.ZAKUP_STATE_KEY }}
+      ZAKUP_PUBLISH_ENABLED: 'true'
+      ZAKUP_PUBLISH_TIME: ${{ vars.ZAKUP_PUBLISH_TIME || '18:00' }}
+      YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID || 'UC71FKcCk0X_i7nfBGZ0IrJQ' }}
+      YOUTUBE_CLIENT_JSON_B64: ${{ secrets.YOUTUBE_CLIENT_JSON_B64 }}
+      YOUTUBE_TOKEN_JSON_B64: ${{ secrets.YOUTUBE_TOKEN_JSON_B64 }}
+      BUFFER_API_TOKEN: ${{ secrets.BUFFER_API_TOKEN }}
+      BUFFER_INSTAGRAM_CHANNEL_ID: ${{ vars.BUFFER_INSTAGRAM_CHANNEL_ID || '6b0fdd3f8541f09ecb198887' }}
+      BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID || '6b0fdd708541f09ecb1989c5' }}
+      CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      ZAKUP_PUBLIC_TRIAL: ${{ inputs.mode == 'publish' && 'true' || 'false' }}
+      TRIAL_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check accounts before creating any post
+        if: inputs.mode == 'publish'
+        run: node scripts/publication-preflight.mjs
+      - run: node scripts/public-trial.mjs "$TRIAL_MODE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-public-trial
+          path: |
+            output/publication-preflight.json
+            output/public-trial.json
