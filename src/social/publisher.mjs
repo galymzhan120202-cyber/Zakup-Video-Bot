@@ -1,4 +1,4 @@
-import {trialPublicationTime} from './trial.mjs';
+import {trialPublicationTime,samePublicationTime} from './trial.mjs';
 import {assertAutomaticChannel} from './capabilities.mjs';
 import {buildDescription,requireSocialLinks} from '../descriptions.mjs';
 import channelsConfig from '../../config/channels.json' with {type:'json'};
@@ -19,7 +19,7 @@ export function postInput(job,platform,channelId,url,{draft=false}={}){
  assert(['instagram','tiktok'].includes(platform),'Unsupported Buffer platform');
  const text=buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
- return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:job.publishAt,saveToDraft:draft,needsApproval:false,aiAssisted:true,
+ return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:new Date(Math.floor(Date.parse(job.publishAt)/1000)*1000).toISOString(),saveToDraft:draft,needsApproval:false,aiAssisted:true,
  metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
 }
 export async function reconcileBuffer(client,receipt){
@@ -61,7 +61,7 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
  job.youtube.check=await checkVideo(config,job.youtube.videoId);await save();
  assert(!['failed','rejected','deleted'].includes(job.youtube.check.uploadStatus)&&job.youtube.check.processingStatus!=='failed','YouTube processing failed');
  if(smoke)assert(job.youtube.check.privacyStatus==='private','Smoke video must remain private');
- if(!smoke&&Date.parse(job.publishAt)>Date.now())assert(job.youtube.check.privacyStatus==='private'&&Date.parse(job.youtube.check.publishAt)===Date.parse(job.publishAt),'YouTube did not confirm the requested schedule');
+ if(!smoke&&Date.parse(job.publishAt)>Date.now())assert(job.youtube.check.privacyStatus==='private'&&samePublicationTime(job.youtube.check.publishAt,job.publishAt),'YouTube did not confirm the requested schedule');
  if(youtubeOnly)return job;
  if(!job.hostedMedia){job.hostedMedia=await upload(kit.file,config.credentials,{expectedHash:kit.sha256});await save();}
  assert(job.hostedMedia.sha256===kit.sha256,'Hosted media does not match video');

@@ -25,7 +25,7 @@ try{
   const pending=Object.values(state.jobs).find(j=>!j.smoke&&j.sha256!==TRIAL_SHA&&(!j.youtube.videoId||['instagram','tiktok'].some(p=>!j.social[p]?.postId)));
   assert.ok(!pending,'Another video is pending; preserve its receipts for review');
   const kit=await loadRelease(cfg,TRIAL_RELEASE);assert.equal(kit.sha256,TRIAL_SHA);
-  const result=await guardedRun({state,key:'social',save,work:()=>publish({state,kit,config:cfg,save,client,publishAt:new Date(Date.now()+5*60000).toISOString()})});
+  const result=await guardedRun({state,key:'social',save,review:true,work:()=>publish({state,kit,config:cfg,save,client,publishAt:new Date(Date.now()+5*60000).toISOString()})});
   assert.equal(result.waiting,false,'Publication is in retry cooldown; no second attempt made');
  }
  const job=state.jobs[TRIAL_SHA];assert.ok(job,'No public trial receipt exists');assert.equal(job.smoke,false);
@@ -38,10 +38,11 @@ try{
   report.buffer[platform]={id:post.id,status:post.status,url:post.externalLink,schedulingType:post.schedulingType,metadata:detail.metadata,error:detail.error};
   if(platform==='instagram')assert.deepEqual(detail.metadata.collaborators,job.instagramCollaborators,'Buffer did not retain the requested collaborators');
  }
- report.allLive=report.youtube?.privacyStatus==='public'&&['instagram','tiktok'].every(p=>report.buffer[p]?.url&&report.buffer[p].schedulingType==='automatic');
+ report.allLive=report.youtube?.privacyStatus==='public'&&['instagram','tiktok'].every(p=>report.buffer[p]?.url&&report.buffer[p].status==='sent'&&!report.buffer[p].error&&report.buffer[p].schedulingType==='automatic');
  report.collaboratorAcceptance='Must be accepted by zakupkz_official in Instagram; metadata alone does not prove acceptance.';
 }catch(error){report.error=error.name==='TypeError'?'Network request failed; saved receipts retained':error.message;process.exitCode=1;}
 finally{
+ if(report.error){const job=state.jobs[TRIAL_SHA];if(job){report.publishAt=job.publishAt;report.youtube=job.youtube.check||null;report.buffer=Object.fromEntries(Object.entries(job.social).map(([p,r])=>[p,{id:r.postId||null,status:r.status,url:r.externalLink||null}]));}}
  await fs.writeFile('output/public-trial.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'## One-video trial\n\n```json\n'+JSON.stringify(report,null,2)+'\n```\n');
