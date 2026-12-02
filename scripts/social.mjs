@@ -8,7 +8,17 @@ import {publish,reconcileBuffer} from '../src/social/publisher.mjs';
 import {assert} from '../src/social/util.mjs';
 const cfg=config(),mode=process.argv[2]||'check';
 async function main(){
- assert(['auth','check','verify-kit','smoke','publish','status'].includes(mode),'Unknown social command');
+ assert(['auth','check','buffer-check','verify-kit','smoke','publish','status'].includes(mode),'Unknown social command');
+ if(mode==='buffer-check'){
+  const client=new BufferClient(cfg.credentials.bufferToken),channels=[];
+  for(const [platform,id]of Object.entries(cfg.buffer.channels)){
+   const c=await client.channel(id);assert(c.id===id&&c.service===platform&&!c.isDisconnected&&!c.isLocked&&!c.isQueuePaused,'Buffer channel not ready: '+platform);
+   channels.push({platform,id,name:c.name,connected:true});
+  }
+  const report=JSON.stringify({channels},null,2);console.log(report);
+  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'## Buffer connection check\n\n```json\n'+report+'\n```\n');
+  return;
+ }
  if(mode==='verify-kit'){const kit=await loadRelease(cfg,process.env.SOCIAL_RELEASE_TAG);console.log(JSON.stringify({release:kit.release,sha256:kit.sha256,qualityPassed:true,linksVerified:true}));return;}
  if(mode==='auth'){await authorize(cfg);return;}
  if(mode==='publish'&&!cfg.enabled){console.log('Social publishing disabled');return;}
