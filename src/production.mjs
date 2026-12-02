@@ -3,23 +3,23 @@ import path from 'node:path';
 import {loadImage} from '@napi-rs/canvas';
 import {digest,validateCatalog} from './model.mjs';
 
-export const RENDER_VERSION='zakup-auto-v1';
+export const RENDER_VERSION='zakup-auto-v2';
 export const ROTATION=[['buyer','kk'],['seller','kk'],['driver','kk'],['buyer','ru'],['seller','ru'],['driver','ru'],['buyer','kk'],['buyer','ru']];
 export const initialState=()=>({version:1,cursor:0,completed:{},pending:null,requestsByDay:{}});
 export function validateState(state){
  if(state.version!==1||!Number.isSafeInteger(state.cursor)||state.cursor<0||!state.completed||!state.requestsByDay)throw new Error('Invalid automation state; refusing to reset history');
  return state;
 }
-export function productionKey(topic,hook){
- return digest(JSON.stringify([RENDER_VERSION,topic.id,hook.id,topic.scenes,topic.visual,hook,process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-tts',process.env.GEMINI_VOICE||'Kore']));
+export function productionKey(topic,hook,version=RENDER_VERSION){
+ return digest(JSON.stringify([version,topic.id,hook.id,topic.scenes,topic.visual,hook,process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-tts',process.env.GEMINI_VOICE||'Kore']));
 }
 export function chooseCandidate(topics,state,{topicId='auto',hookId='auto'}={}){
  validateState(state);
  if(state.pending){
   const topic=topics.find(t=>t.id===state.pending.topicId),hook=topic?.hooks.find(h=>h.id===state.pending.hookId);
-  if(!topic||!hook||productionKey(topic,hook)!==state.pending.key)throw new Error('Pending source changed; review automation/state.json before resuming');
+  if(!topic||!hook||![productionKey(topic,hook),productionKey(topic,hook,'zakup-auto-v1')].includes(state.pending.key))throw new Error('Pending source changed; review automation/state.json before resuming');
   if(topicId!=='auto'&&topicId!==topic.id)throw new Error('Finish pending topic first: '+topic.id);
-  return {topic,hook,key:state.pending.key};
+  return {topic,hook,key:productionKey(topic,hook)};
  }
  const allowed=topicId==='auto'?topics:topics.filter(t=>t.id===topicId);
  if(!allowed.length)throw new Error('Unknown production topic '+topicId);
