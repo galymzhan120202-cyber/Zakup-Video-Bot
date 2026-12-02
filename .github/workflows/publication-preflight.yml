@@ -33,9 +33,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/publication-preflight.mjs
+      - run: node scripts/check-publishing-limits.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: zakup-publication-preflight
-          path: output/publication-preflight.json
+          path: |
+            output/publication-preflight.json
+            output/publishing-limits.json
           if-no-files-found: error
