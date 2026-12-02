@@ -24,3 +24,17 @@ test('posting allowance counts scheduled posts as well as published posts',()=>{
  assert.throws(()=>assertPostingRoom([],['x']),/Missing/);
  assertPostingRoom([{channelId:'x',sent:999,scheduled:2,limit:null,isAtLimit:false}],['x'],2);
 });
+
+import {selectVoiceCache} from '../src/voice-cache.mjs';
+test('durable narration storage stays bounded while retaining new partial work',()=>{
+ const entries=[{name:'old',size:7},{name:'current-scene-1',size:4},{name:'current-scene-2',size:4}];
+ assert.deepEqual(selectVoiceCache(entries,['old','current-scene-1'],10),{names:['current-scene-1','current-scene-2'],bytes:8});
+ assert.deepEqual(selectVoiceCache(entries.slice(1),['current-scene-1','current-scene-2'],10).names,['current-scene-1','current-scene-2']);
+});
+
+import {publicationsOnDay} from '../src/daily.mjs';
+test('manual trial and older public videos count toward the two-video local-day cap',()=>{
+ const jobs={a:{publishAt:'2026-12-02T20:47:00Z',smoke:false},b:{publishAt:'2026-12-02T22:15:00Z',smoke:false},c:{publishAt:'2026-12-03T09:30:00Z',smoke:true}};
+ assert.equal(publicationsOnDay(jobs,'2026-12-03'),2);
+ assert.equal(publicationsOnDay(jobs,'2026-12-04'),0);
+});

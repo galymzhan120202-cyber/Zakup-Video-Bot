@@ -15,7 +15,13 @@ import {renderVideo} from '../src/encode.mjs';
 import {auditVideo} from '../src/quality.mjs';
 import {initialState,validateState,chooseCandidate,reserveRequest,readLibrary,productionTopic,productionProject,saveJSON} from '../src/production.mjs';
 const exec=promisify(execFile),stateFile='.automation/state.json',reportFile='output/automation-report.json';
-const gh=(...args)=>exec('gh',args,{maxBuffer:1024*1024});
+const gh=async(...args)=>{
+ try{return await exec('gh',args,{maxBuffer:1024*1024});}
+ catch(error){
+  const status=Number(/HTTP (\d{3})/.exec(error.stderr||error.message)?.[1])||0;
+  throw Object.assign(new Error('GitHub release operation failed'+(status?' (HTTP '+status+')':'')+'; saved video and narration retained'),{status,retryable:status===408||status===429||status>=500});
+ }
+};
 const repo=process.env.GITHUB_REPOSITORY||'galymzhan120202-cyber/Zakup-Video-Bot';
 let state;
 try{state=validateState(JSON.parse(await fs.readFile(stateFile,'utf8')));}

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import assert from 'node:assert/strict';
-import {dailySlot} from '../src/daily.mjs';
+import {dailySlot,publicationsOnDay} from '../src/daily.mjs';
 import {quotaDay,guardedRun,retryAllowed} from '../src/reliability.mjs';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
@@ -62,6 +62,7 @@ async function run(){
   const row=await status(existing,{force:mode==='trial'});
   if(row)report.receipts.push(row);report.status=row?.allLive?'live':'scheduled';return;
  }
+ if(mode==='run'&&!existing?.sha256&&publicationsOnDay(state.jobs,slot.id.slice(0,10))>=2){report.status='daily-video-cap';return;}
  const otherPending=Object.values(state.dailySlots).find(r=>r!==existing&&r.sha256&&state.jobs[r.sha256]&&!submitted(state.jobs[r.sha256]));
  assert.ok(!otherPending,'Another publication is incomplete; preserve its receipts and review it before creating another video');
  if(!retryAllowed(state.retries?.social)){report.status='waiting';report.retry=state.retries.social;return;}

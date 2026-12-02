@@ -20,3 +20,7 @@ export function reserveGeneration(state,slot,candidate){
  if(existing&&existing.key!==candidate.key)throw new Error('Production slot is already reserved for another video');
  state.productionSlots[slot]={key:candidate.key};
 }
+
+export function publicationsOnDay(jobs,day){
+ return Object.values(jobs).filter(j=>!j.smoke&&new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Almaty',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(j.publishAt))===day).length;
+}

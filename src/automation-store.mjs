@@ -1,3 +1,4 @@
+import {selectVoiceCache} from './voice-cache.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
@@ -57,10 +58,13 @@ export class AutomationStore{
   validateState(state);
   if(!this.release)await this.locate();
   if(!this.release)this.release=await this.request(this.base+'/releases',{method:'POST',json:{tag_name:TAG,name:'Zakup automation state',body:'Immutable generation checkpoints and narration. No credentials. Keep this history.',make_latest:'false'}});
-  const files={'state.json':new TextEncoder().encode(JSON.stringify(state))};
   const names=await fs.readdir(voiceDir).catch(e=>{if(e.code==='ENOENT')return [];throw e;});
+  const entries=await Promise.all(names.filter(n=>audioName.test(n)).map(async name=>({name,size:(await fs.stat(path.join(voiceDir,name))).size})));
+  const selected=selectVoiceCache(entries,state.voiceCacheOrder||[]);
+  state.voiceCacheOrder=selected.names;
+  const files={'state.json':new TextEncoder().encode(JSON.stringify(state))};
   let size=files['state.json'].length;
-  for(const name of names.filter(n=>audioName.test(n))){
+  for(const name of selected.names){
    const bytes=await fs.readFile(path.join(voiceDir,name));size+=bytes.length;
    if(bytes.length>32*1024*1024||size>300*1024*1024)throw new Error('Narration checkpoint is too large; archive old cache before continuing');
    files['voice/'+name]=new Uint8Array(bytes);
