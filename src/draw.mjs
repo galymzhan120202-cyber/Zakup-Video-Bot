@@ -1,6 +1,8 @@
 import {createCanvas,GlobalFonts} from '@napi-rs/canvas';
+import {fileURLToPath} from 'node:url';
 import {captionCues} from './model.mjs';
-const fonts=new Set(),W=1080,H=1920,F='ZakupManrope';
+const fonts=new Set(),W=1080,H=1920,F='ZakupManrope, ZakupInter';
+const fallbackFontPath=fileURLToPath(new URL('../assets/fonts/InterVariable.ttf',import.meta.url));
 const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>1-(1-clamp(n))**3;
 const rect=(c,x,y,w,h,r,fill)=>{c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();};
 const line=(c,points,color,width=6)=>{c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke();};
@@ -37,7 +39,10 @@ function wordmark(c,assets,x,y,light=true,size=46){
 }
 export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,captions=true,assets=new Map()}={}){
  if(!Number.isInteger(width)||width<180||width>2160||width%18||height!==width*16/9)throw new Error('Invalid 9:16 dimensions');
- if(!fonts.has(fontPath)){if(!GlobalFonts.registerFromPath(fontPath,F))throw new Error('Font registration failed');fonts.add(fontPath);}
+ if(!fonts.has(fontPath)){
+  if(!GlobalFonts.registerFromPath(fontPath,'ZakupManrope')||!GlobalFonts.registerFromPath(fallbackFontPath,'ZakupInter'))throw new Error('Font registration failed');
+  fonts.add(fontPath);
+ }
  const canvas=createCanvas(width,height),ctx=canvas.getContext('2d'),c=theme.colors,kk=theme.language==='kk';
  const layouts=timeline.scenes.map(s=>({
   label:fitText(ctx,s.label,{width:820,height:48,size:28,min:24}),
