@@ -1,5 +1,7 @@
 # Sources and asset provenance
 
+- Social API, resumable YouTube upload and AES-GCM primitives adapted from the same owner's `Dara-Teacher/ustazon/youtube.mjs`, `social.mjs`, and `remote-state.mjs`. No Dara-Teacher credentials, account IDs, links or state were copied.
+
 - Encoder and caption timing adapted from [Dara-Teacher](https://github.com/galymzhan120202-cyber/Dara-Teacher), the same GitHub owner's project: `ustazon/encode.mjs`, `ustazon/caption-timing.mjs`. This repository does not grant a new license to third-party code or brands.
 - Inter Variable font: SIL Open Font License preserved in `assets/fonts/OFL.txt`.
 - Zakup logo from the existing Zakup website assets. SHA-256: 7ad929d3e927fdf7a239d06d4f3e349fa8156c953d5c83c280380fbf2e4dbd6c. Brand rights remain with the owner.

@@ -70,3 +70,6 @@ node scripts/build-content-library.mjs
 Күн сайын 09:17 (Алматы) **Automatically make Zakup videos** бір ролик жасауға кіріседі: 512 сценарийден аудитория/тіл/hook таңдау → Gemini дауыс → 1080×1920 MP4 → субтитр → сапа тексерісі → GitHub Release. API квотасы біткенде кезек пен дыбыс сақталып, келесі іске қосуда жалғасады. Дайын роликтер тек техникалық тексерістен өткен соң сақталады; әлеуметтік желіге автоматты жариялау қосылмаған.
 
 [Қазір іске қосу](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/workflows/auto-produce.yml) · [Толық нұсқаулық](automation/README.md)
+# Social publishing
+
+YouTube API + Buffer Instagram Reels/TikTok integration is documented in [SOCIAL_AUTOMATION.md](docs/SOCIAL_AUTOMATION.md). The separate Actions workflow is disabled until Zakup credentials and a private/draft smoke test are verified. Existing video generation remains independent.

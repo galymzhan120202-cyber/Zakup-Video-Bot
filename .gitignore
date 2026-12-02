@@ -8,3 +8,8 @@ output/
 assets/audio/*.wav
 client_secrets.json
 *token*.json
+.secrets/
+.automation/
+automation-state.zip
+*.secret
+client_secret*.json

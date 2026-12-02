@@ -1,0 +1,64 @@
+import {assert} from './util.mjs';
+import {publicationTime} from './config.mjs';
+import {accessToken,verifyChannel,resumableUpload,uploadMetadata,checkVideo} from './youtube.mjs';
+import {uploadVideo,BufferClient} from './buffer.mjs';
+import {verifyPublicMedia} from './media.mjs';
+export function postInput(job,platform,channelId,url,{draft=false}={}){
+ assert(['instagram','tiktok'].includes(platform),'Unsupported Buffer platform');
+ const text=job.info.captions[platform];
+ assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
+ return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:job.publishAt,saveToDraft:draft,aiAssisted:true,
+ metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
+}
+export async function reconcileBuffer(client,receipt){
+ if(receipt.postId){
+  const post=await client.get(receipt.postId);assert(post.channelId===receipt.channelId,'Buffer receipt belongs to another channel');
+  assert(post.schedulingType==='automatic','Buffer post requires notification publishing');return post;
+ }
+ const matches=await client.findPosts(receipt.organizationId,receipt.channelId,receipt.text,receipt.dueAt);
+ assert(matches.length<=1,'Multiple matching Buffer posts; operator review required');
+ if(!matches.length)throw new Error('Buffer outcome uncertain; no new post created. Inspect channel history.');
+ assert(matches[0].schedulingType==='automatic','Buffer post is not automatic');return matches[0];
+}
+export async function publish({state,kit,config,save,smoke=false,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia}){
+ assert(smoke||config.enabled,'Publishing is disabled');
+ assert(smoke||state.smokeVerified===true,'Complete and verify a private/draft smoke test before enabling publication');
+ let job=state.jobs[kit.sha256];
+ if(!job){job=state.jobs[kit.sha256]={sha256:kit.sha256,release:kit.release,info:kit.info,smoke,publishAt:publicationTime(config.publishTime),youtube:{},social:{}};await save();}
+ assert(job.smoke===smoke,'This video already belongs to a different test/live run; use a new video');
+ // Pin targets on first attempt. Configuration changes never move an in-flight job.
+ job.targets||={youtube:config.youtube.expectedChannelId,...config.buffer.channels};
+ assert(job.targets.youtube===config.youtube.expectedChannelId&&Object.entries(config.buffer.channels).every(([p,id])=>job.targets[p]===id),'Publication target changed; review saved receipts');
+ const token=await accessToken(config,{forceRefresh:true});await verifyChannel(token,config.youtube.expectedChannelId);await save();
+ const channels={};
+ for(const [p,id]of Object.entries(config.buffer.channels)){
+  const channel=await client.channel(id);
+  assert(channel.id===id&&channel.service===p&&!channel.isDisconnected&&!channel.isLocked&&!channel.isQueuePaused,'Buffer channel unavailable: '+p);channels[p]=channel;
+ }
+ if(!job.youtube.videoId){
+  const late=Date.parse(job.publishAt)<=Date.now()+120000;
+  assert(smoke||!late||job.youtube.sessionUrl,'Publication slot missed; no late upload started');
+  const body=job.youtube.sessionUrl?{status:job.youtube.requestedStatus}:uploadMetadata(job.info,job.publishAt,smoke?'private':'schedule');
+  await resumableUpload({file:kit.file,body,record:job.youtube,save,token,reconcileOnly:!smoke&&late});
+ }
+ job.youtube.check=await checkVideo(config,job.youtube.videoId);await save();
+ assert(!['failed','rejected','deleted'].includes(job.youtube.check.uploadStatus)&&job.youtube.check.processingStatus!=='failed','YouTube processing failed');
+ if(smoke)assert(job.youtube.check.privacyStatus==='private','Smoke video must remain private');
+ if(!smoke&&Date.parse(job.publishAt)>Date.now())assert(job.youtube.check.privacyStatus==='private'&&Date.parse(job.youtube.check.publishAt)===Date.parse(job.publishAt),'YouTube did not confirm the requested schedule');
+ if(!job.hostedMedia){job.hostedMedia=await upload(kit.file,config.credentials,{expectedHash:kit.sha256});await save();}
+ assert(job.hostedMedia.sha256===kit.sha256,'Hosted media does not match video');
+ await verifyMedia(job.hostedMedia.url,kit.sha256);
+ for(const [platform,channel]of Object.entries(channels)){
+  let receipt=job.social[platform];
+  if(receipt){const post=await reconcileBuffer(client,receipt);Object.assign(receipt,{postId:post.id,status:post.status});await save();continue;}
+  assert(smoke||Date.parse(job.publishAt)>Date.now()+120000,'Publication slot missed; Buffer creation stopped');
+  const input=postInput(job,platform,channel.id,job.hostedMedia.url,{draft:smoke});
+  receipt=job.social[platform]={intent:true,status:'uncertain',channelId:channel.id,organizationId:channel.organizationId,text:input.text,dueAt:input.dueAt};
+  await save(); // An external mutation is never attempted without a durable intent.
+  const post=await client.create(input);
+  receipt.postId=post.id;receipt.status=post.status;await save();
+  assert(post.channelId===channel.id&&post.schedulingType==='automatic','Buffer returned wrong channel or Notify Me mode');
+  assert(!smoke||post.status==='draft','Smoke post was not saved as draft');
+ }
+ return job;
+}

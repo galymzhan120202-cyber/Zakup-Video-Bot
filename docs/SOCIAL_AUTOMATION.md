@@ -1,0 +1,61 @@
+# Zakup social publishing
+
+Code is implemented; live activation requires the credential setup and successful smoke test below. Production servers are not used or changed. Generation continues at 09:17 Asia/Almaty. A separate GitHub Actions worker runs at 10:47, schedules one verified release for `ZAKUP_PUBLISH_TIME` (default 18:00 Asia/Almaty), and runs with concurrency group `zakup-social-publishing`. GitHub schedules may be delayed. If the selected slot is too close, a new job uses the next day. An in-flight upload never silently changes slots.
+
+## Accounts checked in the owner's browser on 2026-12-02
+
+| Platform | Account | Pinned ID | Observed state |
+|---|---|---|---|
+| YouTube | @ZakupAiYT / Zakup Ai | UC71FKcCk0X_i7nfBGZ0IrJQ | Owner's channel/Studio links agree; API verification still required |
+| Instagram | zakup.ai | 6b0fdd3f8541f09ecb198887 | Connected in Buffer; Reel composer shows Automatic |
+| TikTok | zakupai | 6b0fdd708541f09ecb1989c5 | Connected in Buffer; composer shows Automatic |
+
+Buffer email verification was completed by the owner. Its API key creation screen is available. Google Cloud is signed in as the Zakup account; project `gen-lang-client-0961589935` has an unfinished Google Auth Platform setup. The application form is prepared as `Zakup Video Bot` with External audience and the Zakup support email. No OAuth tokens have been issued by this work yet.
+
+Instagram automatic publishing requires a Professional (Business or Creator) account. The observed Automatic Reel option confirms availability in Buffer; the exact Business/Creator subtype was not inspected. Notify Me is never considered a completed integration.
+
+## Credentials
+
+Local client JSON: `.secrets/youtube-client.json`. Local token: `.state/youtube-token.json`. Both directories and `.env.local` are ignored. Use `node --env-file=.env.local scripts/social.mjs auth` for the Desktop OAuth loopback/PKCE flow. Choose Zakup. It requests `youtube.upload`, `youtube.readonly`, offline access, and rejects any channel except the pinned ID before saving tokens.
+
+Create a **Zakup-only** 32-byte random key, base64 encoded, as GitHub Actions Secret `ZAKUP_STATE_KEY`. Keep a separate recovery copy. Do not print it or reuse another project's key. Secrets: `BUFFER_API_TOKEN`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `YOUTUBE_CLIENT_JSON_B64`, `YOUTUBE_TOKEN_JSON_B64` (base64 of the two JSON files). Variables: `CLOUDINARY_CLOUD_NAME`, `ZAKUP_PUBLISH_ENABLED=false`, `ZAKUP_PUBLISH_TIME=18:00`, and optional overrides for the pinned channel IDs in `.env.example`.
+
+Buffer key: `account:read`, `posts:read`, `posts:write`; other scopes are unnecessary for this integration. The prepared key expiration is one year; replace the GitHub secret before expiration. Never include it in screenshots, chat, public commits or Actions output. Cloudinary must belong to Zakup; use standard public `video/upload` delivery, not authenticated/private/signed expiring delivery. The worker uploads under `zakup/<sha256>` with overwrite disabled and anonymously downloads the returned MP4 to verify its hash.
+
+## Google setup and long-term OAuth
+
+Enable YouTube Data API v3 in the Zakup Google Cloud project. Complete the consent screen, add the two YouTube scopes, then create a **Desktop app** client and download its JSON to the ignored path above. During Testing, add the Zakup Google account as a test user. External OAuth apps in Testing issue refresh tokens that expire in seven days for these scopes. For unattended use, move the consent application to Production and complete any verification Google requires for its actual audience/scopes. Reauthorize after changing status as needed, then run the forced refresh/channel check. Revocation and other token expiry conditions can still require reconnecting; a refresh token is not a permanent guarantee. Check the current API project's actual publishing behavior in the private smoke test and subsequent scheduled receipt rather than assuming a public upload is permitted.
+
+## Run and verify
+
+1. Finish secrets and keep `ZAKUP_PUBLISH_ENABLED=false`.
+2. Actions → **Zakup social publishing** → run `check` with `initialize=true` once. Subsequent runs use `initialize=false`. This creates a dedicated encrypted state release and verifies refresh, channel ownership and Buffer availability.
+3. Run `smoke`, optionally setting `release_tag=auto-5f99f7266d265d83cf2e`. It uploads one private YouTube video and one draft to each Buffer channel. It does not publicly post.
+4. Run `status` after YouTube processing finishes. Only successful processing + private privacy + two automatic Buffer drafts mark the encrypted smoke gate verified. Inspect both drafts' previews and links in Buffer before activation. If media is still processing, repeat status later.
+5. Set `ZAKUP_PUBLISH_ENABLED=true`. The next new generated video can be scheduled. The smoke video's hash is reserved and will not be uploaded again in live mode.
+
+Stop new publication: set `ZAKUP_PUBLISH_ENABLED=false` or disable the social workflow. **Already scheduled YouTube videos and Buffer posts are not canceled by that flag.** Review/cancel those explicitly in YouTube Studio and Buffer. Generation is independent and remains active.
+
+`node scripts/social.mjs verify-kit` is a local, credential-free media validation command. Other stateful worker commands run only in Actions to share the concurrency lock. The worker downloads the generator's existing `video-kit.zip` contract, extracts only seven allowlisted files, reruns video/audio checks, verifies metadata/quality hashes and preserves each platform's exact generated caption, including website, stores, and audience CTA URLs. No generator format migration or server deploy is required.
+
+## Durability and uncertain outcomes
+
+`automation-state.zip` remains the existing unencrypted generation history and voice cache only. Social receipts, upload-session URLs and OAuth token updates live in a separate `zakup-social-state-v1` release, encrypted with AES-256-GCM, fresh nonce and repository-bound authenticated data. Checkpoints are immutable assets; the newest confirmed snapshot is authoritative. Corruption or missing history stops publication rather than resetting deduplication. Never delete this release or rotate its key without a migration.
+
+Each file SHA-256 owns one job. Target channels are pinned in that job. The worker commits an encrypted intent **before** sending bytes or calling createPost. YouTube resumes the same session and queries its offset/completion before sending more data. Unknown initiation or expired sessions stop for operator inspection; they never cause a fresh upload. Buffer mutations are never retried. Unknown outcomes are searched across the channel's paginated history by saved channel, full caption and due time. Zero/multiple matches stop; a known post ID is read directly. Do not erase a receipt to retry. If manual reconciliation is required, inspect the intended account and preserve its ID in the encrypted history through a reviewed repair. Cloudinary failures can retry the same content-addressed public ID.
+
+## Validation completed
+
+- 29 automated tests passed, including channel mismatch, interrupted upload resume, checkpoint failure before mutation, Buffer uncertainty/no retry, authenticated encryption, URL/hash verification, platform captions and timezone scheduling.
+- Actual release `auto-5f99f7266d265d83cf2e` downloaded and re-audited locally; SHA-256 `f834ff7fa0ec56b6061953789c128b4de1a04dd05eb5b632f73584df34367182`; media quality and required links passed.
+- Real OAuth refresh, private upload, Cloudinary hosting and Buffer API draft tests are pending credentials/owner confirmation; no live test success is claimed.
+
+## Official references
+
+- [Instagram Professional account and automatic publishing](https://support.buffer.com/articles/connecting-your-instagram-account-to-buffer-n9Ad6veXsu)
+- [Buffer public, stable media URLs](https://developers.buffer.com/guides/hosting-media.html)
+- [Buffer GraphQL API and createPost](https://developers.buffer.com/reference.md)
+- [YouTube resumable upload protocol](https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol)
+- [Google Desktop OAuth](https://developers.google.com/identity/protocols/oauth2/native-app)
+- [Google refresh token expiration and Testing limit](https://developers.google.com/identity/protocols/oauth2#expiration)
+- [YouTube insert and scheduled status](https://developers.google.com/youtube/v3/docs/videos/insert)

@@ -1,0 +1,56 @@
+name: Zakup social publishing
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check connections, private/draft smoke test, publish, or reconcile receipts
+        default: check
+        options: [check, smoke, publish, status]
+      initialize:
+        type: boolean
+        default: false
+        description: First run only, create new encrypted social history
+      release_tag:
+        type: string
+        description: Optional auto-* release (blank selects latest verified video)
+permissions:
+  contents: write
+concurrency:
+  group: zakup-social-publishing
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || vars.ZAKUP_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZAKUP_STATE_KEY: ${{ secrets.ZAKUP_STATE_KEY }}
+      ZAKUP_PUBLISH_ENABLED: ${{ vars.ZAKUP_PUBLISH_ENABLED || 'false' }}
+      ZAKUP_PUBLISH_TIME: ${{ vars.ZAKUP_PUBLISH_TIME || '18:00' }}
+      YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID || 'UC71FKcCk0X_i7nfBGZ0IrJQ' }}
+      YOUTUBE_CLIENT_JSON_B64: ${{ secrets.YOUTUBE_CLIENT_JSON_B64 }}
+      YOUTUBE_TOKEN_JSON_B64: ${{ secrets.YOUTUBE_TOKEN_JSON_B64 }}
+      BUFFER_API_TOKEN: ${{ secrets.BUFFER_API_TOKEN }}
+      BUFFER_INSTAGRAM_CHANNEL_ID: ${{ vars.BUFFER_INSTAGRAM_CHANNEL_ID || '6b0fdd3f8541f09ecb198887' }}
+      BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID || '6b0fdd708541f09ecb1989c5' }}
+      CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      INITIALIZE_SOCIAL_STATE: ${{ inputs.initialize && 'true' || 'false' }}
+      SOCIAL_RELEASE_TAG: ${{ inputs.release_tag }}
+      SOCIAL_MODE: ${{ inputs.mode || 'publish' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Restore encrypted state, verify media, and publish or check
+        run: node scripts/social.mjs "$SOCIAL_MODE"
+      # Never upload .state, .secrets, environment files, or raw request logs as artifacts.
