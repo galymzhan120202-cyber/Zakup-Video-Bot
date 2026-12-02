@@ -16,16 +16,19 @@ export function validateState(state){
 export function productionKey(topic,hook,version=RENDER_VERSION){
  return digest(JSON.stringify([version,topic.id,hook.id,topic.scenes,topic.visual,hook,process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-tts',process.env.GEMINI_VOICE||'Kore']));
 }
-export function chooseCandidate(topics,state,{topicId='auto',hookId='auto'}={}){
+export function chooseCandidate(topics,state,{topicId='auto',hookId='auto',language='auto'}={}){
  validateState(state);
+ if(!['auto','kk','ru'].includes(language))throw new Error('Unsupported production language');
  if(state.pending){
   const topic=topics.find(t=>t.id===state.pending.topicId),hook=topic?.hooks.find(h=>h.id===state.pending.hookId);
   if(!topic||!hook||![productionKey(topic,hook),productionKey(topic,hook,'zakup-auto-v3'),productionKey(topic,hook,'zakup-auto-v2'),productionKey(topic,hook,'zakup-auto-v1')].includes(state.pending.key))throw new Error('Pending source changed; review automation/state.json before resuming');
+  if(language!=='auto'&&topic.language!==language)throw Object.assign(new Error('Saved narration belongs to '+topic.language+'; waiting for its matching language slot'),{code:'LANGUAGE_PENDING'});
   if(topicId!=='auto'&&topicId!==topic.id)throw new Error('Finish pending topic first: '+topic.id);
   return {topic,hook,key:productionKey(topic,hook)};
  }
- const allowed=topicId==='auto'?topics:topics.filter(t=>t.id===topicId);
- if(!allowed.length)throw new Error('Unknown production topic '+topicId);
+ const requested=topicId==='auto'?topics:topics.filter(t=>t.id===topicId);
+ if(!requested.length)throw new Error('Unknown production topic '+topicId);
+ const allowed=requested.filter(t=>language==='auto'||t.language===language);
  const candidates=[];
  // Every base script gets its first hook before cycling through alternative hooks.
  for(let i=0;i<12;i++)for(const topic of allowed){
@@ -36,8 +39,8 @@ export function chooseCandidate(topics,state,{topicId='auto',hookId='auto'}={}){
  }
  if(!candidates.length)return null;
  if(topicId!=='auto')return candidates[0];
- const [audience,language]=ROTATION[state.cursor%ROTATION.length];
- return candidates.find(c=>c.topic.audience===audience&&c.topic.language===language)||candidates[0];
+ const [audience,rotatingLanguage]=ROTATION[state.cursor%ROTATION.length],targetLanguage=language==='auto'?rotatingLanguage:language;
+ return candidates.find(c=>c.topic.audience===audience&&c.topic.language===targetLanguage)||candidates[0];
 }
 export function reserveRequest(state,{date=new Date().toISOString().slice(0,10),limit=8}={}){
  if(!Number.isInteger(limit)||limit<1||limit>24)throw new Error('Invalid daily request budget');

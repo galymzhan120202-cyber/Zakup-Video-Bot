@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import assert from 'node:assert/strict';
-import {dailySlot,publicationsOnDay} from '../src/daily.mjs';
+import {dailySlot,publicationsOnDay,DAILY_LANGUAGES,assertSlotLanguage} from '../src/daily.mjs';
 import {quotaDay,guardedRun,retryAllowed} from '../src/reliability.mjs';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
@@ -70,7 +70,7 @@ async function run(){
  const otherPending=Object.values(state.dailySlots).find(r=>r!==existing&&r.sha256&&state.jobs[r.sha256]&&!submitted(state.jobs[r.sha256]));
  assert.ok(!otherPending,'Another publication is incomplete; preserve its receipts and review it before creating another video');
  if(!retryAllowed(state.retries?.social)){report.status='waiting';report.retry=state.retries.social;return;}
- const record=state.dailySlots[slot.id]||={publishAt:slot.publishAt,createdAt:new Date().toISOString()};
+ const record=state.dailySlots[slot.id]||={publishAt:slot.publishAt,language:slot.language,createdAt:new Date().toISOString()};
  await save();
  const work=async()=>{
   const intendedTime=record.publishAt||new Date(Date.now()+10*60000).toISOString();
@@ -80,7 +80,7 @@ async function run(){
    if(mode==='trial')record.release=tag;
    else{
     await exec('node',['scripts/state-store.mjs','restore'],{maxBuffer:2*1024*1024});
-    const env={...process.env,PRODUCTION_SLOT:slot.id,TOPIC:'auto',HOOK:'auto'};
+    const env={...process.env,PRODUCTION_SLOT:slot.id,PRODUCTION_LANGUAGE:slot.language,TOPIC:'auto',HOOK:'auto'};
     await exec('node',['scripts/build-content-library.mjs'],{env,maxBuffer:2*1024*1024});
     await exec('node',['scripts/auto-produce.mjs'],{env,maxBuffer:2*1024*1024});
     const generated=JSON.parse(await fs.readFile('output/automation-report.json','utf8'));
@@ -94,6 +94,7 @@ async function run(){
    await save();
   }
   const kit=await loadRelease(cfg,record.release);
+  assertSlotLanguage(slot,kit.info.language);
   kit.info.captionStyle='profile';
   kit.info.captions.threads=captionText(kit.info.captions.threads);
   if(!record.sha256){
@@ -118,7 +119,7 @@ finally{
  const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Almaty',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  report.dailyEnabled=process.env.ZAKUP_PUBLISH_ENABLED==='true';
  report.dailyCount={date:localDay,reservedOrPublished:publicationsOnDay(state.jobs,localDay),cap:2};
- report.schedule={timeZone:'Asia/Almaty',times:['14:30','20:30']};
+ report.schedule={timeZone:'Asia/Almaty',times:Object.keys(DAILY_LANGUAGES),languages:DAILY_LANGUAGES};
  report.hold=state.dailyHold||null;
  await fs.writeFile('output/daily-publication.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));

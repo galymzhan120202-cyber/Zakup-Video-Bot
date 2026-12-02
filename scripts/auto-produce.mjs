@@ -34,19 +34,19 @@ try{
  const libraryDir='prepared-content',topics=await readLibrary(libraryDir),project=await loadProject();
  const limit=Number(process.env.DAILY_TTS_REQUESTS||8);
  const slot=process.env.PRODUCTION_SLOT,completedSlot=generationReservation(state,slot);
- const candidate=completedSlot?null:chooseCandidate(topics,state,{topicId:process.env.TOPIC||'auto',hookId:process.env.HOOK||'auto'});
+ const candidate=completedSlot?null:chooseCandidate(topics,state,{topicId:process.env.TOPIC||'auto',hookId:process.env.HOOK||'auto',language:process.env.PRODUCTION_LANGUAGE||'auto'});
  if(completedSlot){report.status='already-complete';report.completed.push(completedSlot);}
  else if(!candidate){report.status='library-exhausted';}
  else{
   const {topic:source,hook,key}=candidate,tag='auto-'+key.slice(0,20);
   reserveGeneration(state,slot,candidate);
   state.pending={...state.pending,topicId:source.id,hookId:hook.id,key};
-  report.topic=source.id;report.hook=hook.id;report.audience=source.audience;
+  report.topic=source.id;report.hook=hook.id;report.audience=source.audience;report.language=source.language;
   await save();
   const existing=await readWithRetry(()=>fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{headers:{Authorization:'Bearer '+process.env.GH_TOKEN},signal:AbortSignal.timeout(60000)}),{service:'GitHub release'});
   const release=existing.ok?await existing.json():null;
   if(release&&!release.draft&&release.assets.some(a=>a.name==='video.mp4')&&release.assets.some(a=>a.name==='video-kit.zip')){
-   state.completed[key]={topicId:source.id,hookId:hook.id,release:release.html_url};
+   state.completed[key]={topicId:source.id,hookId:hook.id,language:source.language,release:release.html_url};
    state.pending=null;if(state.retries)delete state.retries.generate;state.cursor++;report.status='already-complete';report.completed.push(state.completed[key]);
   }else{
    if(!existing.ok&&existing.status!==404)throw await httpError(existing,'GitHub release');
@@ -77,17 +77,21 @@ try{
     if(release)await gh('release','upload',tag,...assets,'--repo',repo,'--clobber');
     else await gh('release','create',tag,...assets,'--repo',repo,'--target','main','--title','Zakup — '+topic.title,'--notes-file',notes,'--draft');
     await gh('release','edit',tag,'--repo',repo,'--draft=false','--latest');
-    state.completed[key]={topicId:source.id,hookId:hook.id,release:'https://github.com/'+repo+'/releases/tag/'+tag,sha256:result.info.sha256};
+    state.completed[key]={topicId:source.id,hookId:hook.id,language:source.language,release:'https://github.com/'+repo+'/releases/tag/'+tag,sha256:result.info.sha256};
     state.pending=null;if(state.retries)delete state.retries.generate;state.cursor++;report.status='complete';report.completed.push(state.completed[key]);
    }
   }
  }
 }catch(error){
+ if(error.code==='LANGUAGE_PENDING'){
+  report.status='waiting-for-language-slot';report.reason=error.message;
+ }else{
  const retry=recordFailure(state,'generate',error);
  report.status=retry.kind==='attention'?'review-required':'waiting';report.reason=error.message;
  if(state.pending){state.pending.reason=error.message;state.pending.retryAfter=retry.nextAt;report.retryAfter=retry.nextAt;}
  if(retry.kind==='attention')process.exitCode=1;
  console.error(error.message);
+ }
 }finally{
  await save();await saveJSON(reportFile,report);
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,

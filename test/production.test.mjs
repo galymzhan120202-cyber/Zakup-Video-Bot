@@ -52,3 +52,31 @@ for(const version of ['zakup-auto-v1','zakup-auto-v2','zakup-auto-v3'])test('ren
  state.pending={topicId:topic.id,hookId:hook.id,key:old};
  assert.equal(chooseCandidate(topics,state).key,productionKey(topic,hook));
 });
+
+test('daily language overrides rotation without repeating completed content',()=>{
+ const state=initialState();state.cursor=3;const seen=new Set(),audiences=new Set();
+ for(let i=0;i<12;i++){
+  const language=i%2?'ru':'kk',candidate=chooseCandidate(topics,state,{language});
+  assert.equal(candidate.topic.language,language);assert.ok(!seen.has(candidate.key));
+  seen.add(candidate.key);audiences.add(candidate.topic.audience+':'+language);
+  state.completed[candidate.key]={};state.cursor++;
+ }
+ assert.equal(audiences.size,6);
+ assert.equal(chooseCandidate(topics,state,{language:'kk'}),null);
+ assert.equal(chooseCandidate(topics,state,{language:'ru'}),null);
+});
+test('pending audio waits for its own language slot without being discarded',()=>{
+ const state=initialState(),candidate=chooseCandidate(topics,state,{language:'kk'});
+ state.pending={topicId:candidate.topic.id,hookId:candidate.hook.id,key:candidate.key};
+ const before=JSON.stringify(state);
+ assert.throws(()=>chooseCandidate(topics,state,{language:'ru'}),e=>e.code==='LANGUAGE_PENDING');
+ assert.equal(JSON.stringify(state),before);
+ assert.equal(chooseCandidate(topics,state,{language:'kk'}).key,candidate.key);
+});
+test('an exhausted language never falls back to the other language',()=>{
+ const state=initialState();
+ for(const topic of topics.filter(t=>t.language==='kk'))for(const hook of topic.hooks)state.completed[productionKey(topic,hook)]={};
+ assert.equal(chooseCandidate(topics,state,{language:'kk'}),null);
+ assert.equal(chooseCandidate(topics,state,{language:'ru'}).topic.language,'ru');
+ assert.throws(()=>chooseCandidate(topics,state,{language:'invalid'}),/Unsupported/);
+});

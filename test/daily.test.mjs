@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {dailySlot,generationReservation,reserveGeneration} from '../src/daily.mjs';
 import {assertPostingRoom} from '../src/social/limits.mjs';
 test('two Almaty slots are independent, late and off-hours runs cannot create posts',()=>{
- assert.deepEqual(dailySlot(new Date('2026-12-03T08:47:00Z')),{id:'2026-12-03T14:30',publishAt:'2026-12-03T09:30:00.000Z'});
+ assert.deepEqual(dailySlot(new Date('2026-12-03T08:47:00Z')),{id:'2026-12-03T14:30',publishAt:'2026-12-03T09:30:00.000Z',language:'kk'});
  assert.equal(dailySlot(new Date('2026-12-03T09:17:00Z')).id,'2026-12-03T14:30');
  assert.equal(dailySlot(new Date('2026-12-03T09:20:00Z')),null);
  assert.equal(dailySlot(new Date('2026-12-03T09:47:00Z')),null);
@@ -63,4 +63,15 @@ test('monthly API quota and provider capacity pauses resume only after their sav
  assert.equal(retry.kind,'retry');assert.equal(retry.code,'ACCOUNT_LIMIT');
  assert.equal(retryAllowed(retry,new Date('2026-12-04T08:00:00Z')),false);
  assert.equal(retryAllowed(retry,new Date('2026-12-05T08:00:00Z')),true);
+});
+
+import {assertSlotLanguage} from '../src/daily.mjs';
+test('Kazakh and Russian are pinned to their own daily slots and verified before publication',()=>{
+ for(const day of ['2026-12-04','2027-01-01','2027-07-01']){
+  const afternoon=dailySlot(new Date(day+'T08:47:00Z')),evening=dailySlot(new Date(day+'T14:47:00Z'));
+  assert.equal(afternoon.language,'kk');assert.equal(evening.language,'ru');
+  assert.doesNotThrow(()=>assertSlotLanguage(afternoon,'kk'));
+  assert.throws(()=>assertSlotLanguage(afternoon,'ru'),/language/);
+  assert.throws(()=>assertSlotLanguage(evening,'kk'),/language/);
+ }
 });
