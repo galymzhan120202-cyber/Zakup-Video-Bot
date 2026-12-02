@@ -1,4 +1,13 @@
 import {buildDescription,requireSocialLinks} from '../descriptions.mjs';
+import channelsConfig from '../../config/channels.json' with {type:'json'};
+export function instagramCollaborators(values=channelsConfig.instagramCollaborators||[]){
+ assert(Array.isArray(values)&&values.length<=5,'Instagram supports at most five collaborators');
+ assert(values.every(v=>typeof v==='string'&&/^[A-Za-z0-9._]{1,30}$/.test(v)),'Invalid Instagram collaborator username');
+ assert(new Set(values.map(v=>v.toLowerCase())).size===values.length,'Duplicate Instagram collaborator');
+ const own=new URL(channelsConfig.instagram).pathname.split('/').filter(Boolean)[0];
+ assert(!values.some(v=>v.toLowerCase()===own.toLowerCase()),'Instagram channel cannot collaborate with itself');
+ return [...values];
+}
 import {assert} from './util.mjs';
 import {publicationTime} from './config.mjs';
 import {accessToken,verifyChannel,resumableUpload,uploadMetadata,checkVideo} from './youtube.mjs';
@@ -9,7 +18,7 @@ export function postInput(job,platform,channelId,url,{draft=false}={}){
  const text=buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
  return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:job.publishAt,saveToDraft:draft,aiAssisted:true,
- metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
+ metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
 }
 export async function reconcileBuffer(client,receipt){
  if(receipt.postId){
@@ -29,6 +38,8 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
  let job=state.jobs[kit.sha256];
  if(!job){job=state.jobs[kit.sha256]={sha256:kit.sha256,release:kit.release,info:kit.info,smoke,publishAt:publicationTime(config.publishTime),youtube:{},social:{}};await save();}
  assert(job.smoke===smoke,'This video already belongs to a different test/live run; use a new video');
+ // Freeze collaborators before any external mutation; receipts are never recreated on config changes.
+ if(!job.instagramCollaborators){job.instagramCollaborators=instagramCollaborators();await save();}
  // Pin targets on first attempt. Configuration changes never move an in-flight job.
  job.targets||={youtube:config.youtube.expectedChannelId,...config.buffer.channels};
  assert(job.targets.youtube===config.youtube.expectedChannelId&&Object.entries(config.buffer.channels).every(([p,id])=>job.targets[p]===id),'Publication target changed; review saved receipts');
