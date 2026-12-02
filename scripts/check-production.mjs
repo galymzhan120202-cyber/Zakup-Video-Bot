@@ -1,3 +1,5 @@
+import {buildDescription} from '../src/descriptions.mjs';
+import {profileCTA} from '../src/profile-cta.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {loadProject,createTimeline,validateCatalog} from '../src/model.mjs';
@@ -14,7 +16,10 @@ for(const source of topics){
   validateCatalog({version:1,topics:[topic]});
   const renderer=makeRenderer({...project.theme,language:topic.language},timeline,{width:180,height:320,fontPath:project.fontPath,assets:project.visualAssets});
   for(const scene of timeline.scenes)renderer.draw(scene.startFrame+1);
-  for(const caption of Object.values(topic.captions)){
+  if(!topic.scenes.at(-1).narration.endsWith(profileCTA(topic.language).spoken))throw new Error('Missing spoken profile CTA');
+  for(const [platform,caption] of Object.entries(topic.captions)){
+   if(!caption.startsWith(profileCTA(topic.language).notice+'\n\n'))throw new Error('Missing profile notice/browser fallback');
+   if(buildDescription(caption,{platform,language:topic.language,strict:true})!==caption)throw new Error('Caption changes at publication');
    if(!caption.includes(hook.primaryDestination.split('#')[0].split('?')[0])||!caption.includes('apps.apple.com')||!caption.includes('play.google.com'))throw new Error('Missing action/app links');
   }
   variants++;
@@ -27,5 +32,5 @@ for(const source of topics){
   renderer.draw(30);await fs.writeFile(path.join('output/production-preview',source.id+'.png'),renderer.canvas.toBuffer('image/png'));
  }
 }
-await saveJSON('output/production-preview/report.json',{templates:topics.length,variants,dimensions:[1080,1920],audioGenerated:false});
+await saveJSON('output/production-preview/report.json',{templates:topics.length,variants,dimensions:[1080,1920],audioGenerated:false,profileCTAChecked:true,platformCaptionsChecked:variants*3});
 console.log('Production layout check passed: '+topics.length+' templates / '+variants+' hook variants');

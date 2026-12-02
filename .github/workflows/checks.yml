@@ -21,6 +21,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Verify committed examples match outgoing platform captions
+        run: |
+          node scripts/description-examples.mjs
+          git diff --exit-code -- docs/DESCRIPTION_EXAMPLES.md
       - run: npm run check
       - run: npm run preview -- --topic all
       - uses: actions/upload-artifact@v4

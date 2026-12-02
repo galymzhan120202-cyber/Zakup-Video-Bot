@@ -1,3 +1,4 @@
+import {profileCTA} from './profile-cta.mjs';
 import {createCanvas,GlobalFonts} from '@napi-rs/canvas';
 import {fileURLToPath} from 'node:url';
 import {captionCues} from './model.mjs';
@@ -119,7 +120,7 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   rect(ctx,122,1240,366,82,10,'#25312C');rect(ctx,510,1240,378,82,10,'#25312C');
   label(ctx,'App Store',158,1264,34,c.white);
   label(ctx,'Google Play',540,1264,34,c.white);
-  label(ctx,kk?'Сілтемелер сипаттамада':'Ссылки в описании',124,1350,25,'#A7B8B0',500);
+  label(ctx,profileCTA(theme.language).label,124,1344,34,'#C4D2CB',700);
  }
 
  function audienceSymbol(a,x,y,scale=1){

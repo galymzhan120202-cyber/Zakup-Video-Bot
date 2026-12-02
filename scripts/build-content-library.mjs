@@ -47,7 +47,7 @@ function makeScenes(def,lang,hook,product){
   {kind:'hook',label,headline:short(hook,145),body:product?short(product.name,155):(kk?'Сатып аларда сақтап алыңыз.':'Сохраните перед покупкой.'),narration:intro,visual:'catalog',duration:5,shot:product?'Actual product photo with complete source name; use text card when no photo exists.':'Native Zakup black hook card, large white headline, mint accent.'},
   {kind:'feature',label:kk?'БІРІНШІ ТЕКСЕРУ':'ПЕРВАЯ ПРОВЕРКА',headline:kk?'Қолдану мақсатын\nтексеріңіз':'Проверьте\nназначение',body:checks[0],narration:checks[0],visual:'compare',duration:8,shot:'Product label close-up or typography checklist. Do not fabricate specifications.'},
   {kind:'feature',label:kk?'САЛЫСТЫРУ':'СРАВНЕНИЕ',headline:kk?'Мәліметтерді\nнақтылаңыз':'Уточните\nдетали',body:short(checks[1],150),narration:checks.slice(1).join(' '),visual:'compare',duration:8,shot:'Two animated checklist items; show units only when present in the source.'},
-  {...cta(lang),shot:'Native mint CTA; subscribe; website, App Store and Google Play. All URLs in caption.'}
+  {...cta(lang),shot:'Native mint CTA; profile-link notice; visible website, App Store and Google Play. Caption includes browser fallback and reference URLs.'}
  ];
 }
 for(const def of defs){
@@ -169,7 +169,7 @@ await fs.writeFile(path.join(out,'README.txt'),[
  'These are editable production materials, not rendered MP4 files.',
  'scripts/: complete four-scene scripts, narration, source references and twelve hooks.',
  'covers/: editable 1080x1920 SVG covers. Keep assets/ next to covers/ for images and Manrope.',
- 'captions/: platform-specific text files. Website, App Store and Google Play in every file.',
+ 'captions/: profile-link CTA and browser fallback first; website, App Store and Google Play reference URLs in every file.',
  'assets/: original public product photos, font, logo, source manifest and resolution flags.',
  'No API key used by this build. No social publishing or production server mutation.',
  '29 products have no source photo; their covers use native brand text cards.',
