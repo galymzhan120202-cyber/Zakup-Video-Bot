@@ -45,8 +45,8 @@ test('selected hook moves its payoff first and replaces platform attribution',()
  assert.equal(source.scenes[1].narration,'Бір');
 });
 
-test('renderer upgrades do not replay completed v2 content and can resume unchanged pending work',()=>{
- const state=initialState(),topic=topics[0],hook=topic.hooks[0],old=productionKey(topic,hook,'zakup-auto-v2');
+for(const version of ['zakup-auto-v1','zakup-auto-v2','zakup-auto-v3'])test('renderer upgrades preserve completed and pending '+version+' content',()=>{
+ const state=initialState(),topic=topics[0],hook=topic.hooks[0],old=productionKey(topic,hook,version);
  state.completed[old]={};
  assert.notEqual(chooseCandidate(topics,state).key,productionKey(topic,hook));
  state.pending={topicId:topic.id,hookId:hook.id,key:old};

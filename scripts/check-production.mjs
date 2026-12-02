@@ -39,6 +39,14 @@ for(const source of topics){
   const renderer=makeRenderer(p.theme,timeline,{fontPath:p.fontPath,assets:p.visualAssets});
   await fs.writeFile(path.join('output/production-preview',source.id+'-storyboard.png'),contactSheet(renderer,timeline));
   renderer.draw(30);await fs.writeFile(path.join('output/production-preview',source.id+'.png'),renderer.canvas.toBuffer('image/png'));
+  if(source.kind==='product'){
+   const feature=timeline.scenes.find(s=>s.kind==='feature'),cta=timeline.scenes.at(-1);
+   for(const [name,scene]of [['material-advice',feature],['instagram-end-card',cta]]){
+    renderer.draw(Math.min(scene.endFrame-1,scene.startFrame+timeline.fps));
+    await fs.writeFile(path.join('output/production-preview',name+'.png'),renderer.canvas.toBuffer('image/png'));
+   }
+   renderer.draw(30);await fs.writeFile('output/production-preview/material-hook.png',renderer.canvas.toBuffer('image/png'));
+  }
  }
 }
 await saveJSON('output/production-preview/report.json',{templates:topics.length,variants,dimensions:[1080,1920],audioGenerated:false,profileCTAChecked:true,platformCaptionsChecked:variants*3,allFeatureSentencesChecked:true});

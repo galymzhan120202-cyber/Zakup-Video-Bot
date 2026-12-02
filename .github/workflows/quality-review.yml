@@ -33,6 +33,9 @@ jobs:
           cp output/quality-review/comparison.png deliverables/comparison.png
           cp output/quality-review/review.json deliverables/review.json
           cp output/production-preview/report.json deliverables/layout-report.json
+          cp output/production-preview/material-hook.png deliverables/material-hook.png
+          cp output/production-preview/material-advice.png deliverables/material-advice.png
+          cp output/production-preview/instagram-end-card.png deliverables/instagram-end-card.png
           (cd prepared-content && zip -q -r ../deliverables/zakup-content-library.zip .)
       - name: Save review without changing publication queues
         env:
@@ -41,5 +44,5 @@ jobs:
         run: |
           gh release create "$TAG" deliverables/* \
             --title "Zakup — video quality review" \
-            --notes "1080x1920/30 FPS comparison using an existing Zakup narration recording. Includes full library and all-variant layout checks. Review only: no new TTS, no social posts, no schedule changes. New production uses current scripts." \
+            --notes "Renderer v4 design review at 1080x1920/30 FPS with the existing Zakup narration. Includes product/advice/Instagram full-size PNG previews. Includes full library and all-variant layout checks. Review only: no new TTS, no social posts, no schedule changes. New production uses current scripts." \
             --latest=false

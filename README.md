@@ -82,4 +82,4 @@ YouTube API + Buffer Instagram Reels/TikTok integration is documented in [SOCIAL
 
 ## Video quality review
 
-The improved renderer and actual-file quality checks are documented in [docs/QUALITY_REVIEW.md](docs/QUALITY_REVIEW.md). Run `quality-review.yml` for a full HD comparison using existing narration, without TTS calls or social publishing. Production generation and publishing remain paused until separately resumed.
+Renderer v4: one main message per scene, larger timed advice text, original product photographs, and a dedicated Instagram end card. See [docs/QUALITY_REVIEW.md](docs/QUALITY_REVIEW.md). Run `quality-review.yml` for a full HD before/after video with existing narration and full-size material/advice/Instagram previews. No new TTS or social publishing is used. Production generation and publishing remain paused until separately resumed.
