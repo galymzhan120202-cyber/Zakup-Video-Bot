@@ -1,3 +1,4 @@
+import {assertAutomaticChannel} from './capabilities.mjs';
 import {buildDescription,requireSocialLinks} from '../descriptions.mjs';
 import channelsConfig from '../../config/channels.json' with {type:'json'};
 export function instagramCollaborators(values=channelsConfig.instagramCollaborators||[]){
@@ -43,12 +44,13 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
  // Pin targets on first attempt. Configuration changes never move an in-flight job.
  job.targets||={youtube:config.youtube.expectedChannelId,...config.buffer.channels};
  assert(job.targets.youtube===config.youtube.expectedChannelId&&Object.entries(config.buffer.channels).every(([p,id])=>job.targets[p]===id),'Publication target changed; review saved receipts');
- const token=await accessToken(config,{forceRefresh:true});await verifyChannel(token,config.youtube.expectedChannelId);await save();
  const channels={};
  for(const [p,id]of Object.entries(config.buffer.channels)){
   const channel=await client.channel(id);
-  assert(channel.id===id&&channel.service===p&&!channel.isDisconnected&&!channel.isLocked&&!channel.isQueuePaused,'Buffer channel unavailable: '+p);channels[p]=channel;
+  assert(channel.id===id,'Buffer channel mismatch: '+p);
+  assertAutomaticChannel(channel,{platform:p,collaborators:job.instagramCollaborators});channels[p]=channel;
  }
+ const token=await accessToken(config,{forceRefresh:true});await verifyChannel(token,config.youtube.expectedChannelId);await save();
  if(!job.youtube.videoId){
   const late=Date.parse(job.publishAt)<=Date.now()+120000;
   assert(smoke||!late||job.youtube.sessionUrl,'Publication slot missed; no late upload started');

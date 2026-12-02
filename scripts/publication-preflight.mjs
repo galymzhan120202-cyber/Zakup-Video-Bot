@@ -1,3 +1,4 @@
+import {assertAutomaticChannel,instagramConnection} from '../src/social/capabilities.mjs';
 import fs from 'node:fs/promises';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
@@ -23,13 +24,10 @@ if(state){
  for(const [platform,id]of Object.entries(cfg.buffer.channels))await check(platform,async()=>{
   const c=(await client.query('query($input:ChannelInput!){channel(input:$input){id name service type externalLink scopes allowedActions isDisconnected isLocked isQueuePaused metadata {__typename ... on InstagramMetadata {defaultToReminders}}}}',{input:{id}})).channel;
   assert(c.id===id&&c.service===platform&&!c.isDisconnected&&!c.isLocked&&!c.isQueuePaused,'Channel is unavailable or paused: '+platform);
-  if(platform==='instagram'){
-   assert(!c.metadata?.defaultToReminders,'Instagram is configured for reminder publishing');
-   const scopes=(c.scopes||[]).filter(s=>typeof s==='string'),instagramLogin=scopes.some(s=>s.startsWith('instagram_business_')),facebookLogin=scopes.includes('instagram_basic');
-   if(instagramCollaborators().length&&instagramLogin&&!facebookLogin)throw new Error('Instagram collaborators require a Facebook-connected Professional account; the current scopes indicate Instagram Login.');
-   report.checks.collaboration={usernames:instagramCollaborators(),facebookConnection:facebookLogin?'confirmed-by-scope':'not-exposed',invitationAcceptance:'pending-until-published'};
-   if(!facebookLogin)report.limitations.push('Buffer did not expose enough scope data to independently confirm the Instagram connection method.');
-  }
+  const collaborators=instagramCollaborators();
+  report.checks[platform]={id:c.id,name:c.name,service:c.service,connected:true};
+  if(platform==='instagram')report.checks.collaboration={usernames:collaborators,connection:instagramConnection(c),invitationAcceptance:'pending-until-published'};
+  assertAutomaticChannel(c,{platform,collaborators});
   return {id:c.id,name:c.name,service:c.service,type:c.type,url:c.externalLink,allowedActions:c.allowedActions,scopes:c.scopes,automatic:!c.metadata?.defaultToReminders};
  });
  await check('existingReceipts',async()=>{
