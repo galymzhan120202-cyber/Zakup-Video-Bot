@@ -5,8 +5,8 @@
   "website": "https://prozakup.com.kz/",
   "localized": {
     "kk": {
-      "description": "Zakup AI — құрылыс материалдары мен жеткізу туралы арна.\n\nМатериалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.\nСатып алушылар — каталогтан материал қараңыз.\nДүкендер — Zakup-қа қосылу шарттарымен танысыңыз.\nЖүк көлігі жүргізушілері — серіктес болуға өтінім беріңіз.\n\nПайдалы видеолар үшін арнаға жазылыңыз!\n\nZakup сайты: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nДүкенді қосу: https://prozakup.com.kz/partners/#sellers\nЖүргізуші болып қосылу: https://prozakup.com.kz/partners/#drivers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
-      "characters": 752,
+      "description": "Zakup AI — құрылыс материалдары мен жеткізу туралы арна.\n\nМатериалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.\nСатып алушылар — каталогтан материал қараңыз.\nДүкендер — Zakup-қа қосылу шарттарымен танысыңыз.\nЖеткізу бойынша — жоспарлау мен материалды қабылдау кеңестері.\n\nПайдалы видеолар үшін арнаға жазылыңыз!\n\nZakup сайты: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nДүкенді қосу: https://prozakup.com.kz/partners/#sellers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
+      "characters": 690,
       "editorialCharacterBudget": 1000,
       "profileLinks": [
         {
@@ -40,11 +40,6 @@
           "url": "https://prozakup.com.kz/partners/#sellers"
         },
         {
-          "id": "driver",
-          "title": "Жүргізуші болып қосылу",
-          "url": "https://prozakup.com.kz/partners/#drivers"
-        },
-        {
           "id": "instagram",
           "title": "Instagram",
           "url": "https://www.instagram.com/zakup.ai/"
@@ -69,8 +64,8 @@
       ]
     },
     "ru": {
-      "description": "Zakup AI — канал о строительных материалах и доставке.\n\nКороткие советы по выбору материалов, сравнению предложений и планированию доставки.\nПокупателям — каталог материалов.\nМагазинам — условия подключения к Zakup.\nВодителям грузовых машин — заявка на сотрудничество.\n\nПодписывайтесь на полезные видео!\n\nСайт Zakup: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nПодключить магазин: https://prozakup.com.kz/partners/#sellers\nПодключиться водителем: https://prozakup.com.kz/partners/#drivers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
-      "characters": 710,
+      "description": "Zakup AI — канал о строительных материалах и доставке.\n\nКороткие советы по выбору материалов, сравнению предложений и планированию доставки.\nПокупателям — каталог материалов.\nМагазинам — условия подключения к Zakup.\nО доставке — советы по планированию и приёмке материалов.\n\nПодписывайтесь на полезные видео!\n\nСайт Zakup: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nПодключить магазин: https://prozakup.com.kz/partners/#sellers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
+      "characters": 649,
       "editorialCharacterBudget": 1000,
       "profileLinks": [
         {
@@ -102,11 +97,6 @@
           "id": "seller",
           "title": "Подключить магазин",
           "url": "https://prozakup.com.kz/partners/#sellers"
-        },
-        {
-          "id": "driver",
-          "title": "Подключиться водителем",
-          "url": "https://prozakup.com.kz/partners/#drivers"
         },
         {
           "id": "instagram",

@@ -12,7 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node scripts/build-profile-kit.mjs
       - run: node scripts/build-profile-kit.mjs --check
       - name: Package profile assets and descriptions
         run: zip -q -r zakup-profile-kit.zip profile-kit
@@ -28,5 +27,5 @@ jobs:
         run: |
           gh release create "$TAG" zakup-profile-kit.zip \
             --title "Zakup AI — social profile kit" \
-            --notes "Original Zakup logo, Kazakh/Russian bios, canonical website/app/social/partner links and profile setup manifest. Assets prepared only; accounts and paused publishing are unchanged." \
+            --notes "Original Zakup logo, Kazakh/Russian bios, canonical website/app/social/partner links and profile setup manifest. Profile materials only; this workflow does not change accounts or run social publishing." \
             --latest=false

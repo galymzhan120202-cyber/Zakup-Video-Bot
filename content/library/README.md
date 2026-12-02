@@ -1,6 +1,6 @@
 # Контент және hook қоры
 
-[Толық ZIP](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/content-library-46723630863/zakup-content-library.zip) · [Нақты санақ](COUNTS.json) · [Клиент тарту жоспары](../../docs/ACQUISITION.md)
+[Толық ZIP](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/delivery-advice-46988924082/zakup-content-library.zip) · [Нақты санақ](COUNTS.json) · [Клиент тарту жоспары](../../docs/ACQUISITION.md)
 
 512 сценарий: сатып алушыларға 488, дүкендерге 12, жеткізу кеңестеріне 12. Әрқайсысына 12 hook; барлығы 6144 қолданым. Қайталанған ашылулар есептен бөлінген: бірегей ашылу мәтінінің саны COUNTS.json ішінде, 1080 тақырып/тіл жазбасы.
 

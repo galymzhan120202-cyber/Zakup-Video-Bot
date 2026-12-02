@@ -14,7 +14,6 @@ Instagram, TikTok және YouTube профильдеріне арналған �
 | Материалдар каталогы | [https://prozakup.com.kz/catalog/](https://prozakup.com.kz/catalog/) |
 | Zakup-қа тіркелу | [https://prozakup.com.kz/login/?next=/catalog/](https://prozakup.com.kz/login/?next=/catalog/) |
 | Дүкенді қосу | [https://prozakup.com.kz/partners/#sellers](https://prozakup.com.kz/partners/#sellers) |
-| Жүргізуші болып қосылу | [https://prozakup.com.kz/partners/#drivers](https://prozakup.com.kz/partners/#drivers) |
 | Instagram | [https://www.instagram.com/zakup.ai/](https://www.instagram.com/zakup.ai/) |
 | TikTok | [https://www.tiktok.com/@zakupai](https://www.tiktok.com/@zakupai) |
 | YouTube | [https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ](https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ) |
@@ -27,23 +26,23 @@ Instagram, TikTok және YouTube профильдеріне арналған �
 
 Атау: Zakup AI
 
-Қолданылу күйі: owner-reported-applied
+Қолданылу күйі: links-owner-reported-applied-bio-prepared
 
-Owner reported adding Instagram profile links; not independently click-tested by this agent.
+Owner supplied a browser audit confirming website, Android, iPhone, TikTok and YouTube links open. No seller or driver registration link is in this profile. The revised advice-only bio is prepared in this repository; it has not been applied to the live profile.
 
-Қазақша (101 таңба):
+Қазақша (98 таңба):
 
 ~~~text
 Құрылыс материалдары • жеткізу
-Сатып алушы, дүкен, жүргізуші — Zakup-та
+Материал таңдау мен жеткізу кеңестері
 Сайт пен қосымшалар төменде ↓
 ~~~
 
-Орысша (98 таңба):
+Орысша (102 таңба):
 
 ~~~text
 Стройматериалы • доставка
-Покупателям, магазинам и водителям
+Советы по выбору материалов и доставке
 Сайт и приложения — по ссылкам ниже ↓
 ~~~
 
@@ -85,7 +84,7 @@ Owner reported adding Instagram profile links; not independently click-tested by
 
 Қолданылу күйі: prepared-not-applied
 
-Қазақша (752 таңба):
+Қазақша (690 таңба):
 
 ~~~text
 Zakup AI — құрылыс материалдары мен жеткізу туралы арна.
@@ -93,7 +92,7 @@ Zakup AI — құрылыс материалдары мен жеткізу ту�
 Материалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.
 Сатып алушылар — каталогтан материал қараңыз.
 Дүкендер — Zakup-қа қосылу шарттарымен танысыңыз.
-Жүк көлігі жүргізушілері — серіктес болуға өтінім беріңіз.
+Жеткізу бойынша — жоспарлау мен материалды қабылдау кеңестері.
 
 Пайдалы видеолар үшін арнаға жазылыңыз!
 
@@ -101,12 +100,11 @@ Zakup сайты: https://prozakup.com.kz/
 Android — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
 iPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
 Дүкенді қосу: https://prozakup.com.kz/partners/#sellers
-Жүргізуші болып қосылу: https://prozakup.com.kz/partners/#drivers
 Instagram: https://www.instagram.com/zakup.ai/
 TikTok: https://www.tiktok.com/@zakupai
 ~~~
 
-Орысша (710 таңба):
+Орысша (649 таңба):
 
 ~~~text
 Zakup AI — канал о строительных материалах и доставке.
@@ -114,7 +112,7 @@ Zakup AI — канал о строительных материалах и до
 Короткие советы по выбору материалов, сравнению предложений и планированию доставки.
 Покупателям — каталог материалов.
 Магазинам — условия подключения к Zakup.
-Водителям грузовых машин — заявка на сотрудничество.
+О доставке — советы по планированию и приёмке материалов.
 
 Подписывайтесь на полезные видео!
 
@@ -122,7 +120,6 @@ Zakup AI — канал о строительных материалах и до
 Android — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
 iPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
 Подключить магазин: https://prozakup.com.kz/partners/#sellers
-Подключиться водителем: https://prozakup.com.kz/partners/#drivers
 Instagram: https://www.instagram.com/zakup.ai/
 TikTok: https://www.tiktok.com/@zakupai
 ~~~
@@ -134,7 +131,7 @@ TikTok: https://www.tiktok.com/@zakupai
 ## Қолдану
 
 Негізгі тіл — қазақша. Екі тілді қысқа биоға қатар жапсырмаңыз; орысша нұсқа ауыстыруға немесе YouTube аударма өрісіне арналған.
-Instagram үшін сайт, Android, iPhone, TikTok және YouTube сілтемелері кезекпен дайын. Дүкен/жүргізуші қосылуы сайттағы Серіктестер бөлімінде.
+Instagram үшін сайт, Android, iPhone, TikTok және YouTube сілтемелері кезекпен дайын. Дүкенге арналған шарттар сайттағы Серіктестер бөлімінде. Жүргізуші тіркеу сілтемесі қолданылмайды.
 TikTok үшін қазір kk-bio.txt және kk-bio-no-website.txt Instagram @zakup.ai профиліне бағыттайды. Website өрісі қолжетімсіз болғандықтан profileLinks бос; болашақ сайт сілтемесі profileLinksWhenWebsiteAvailable ішінде. Өріс ашылып тексерілгенде config/profile-kit.json арқылы режимді өзгертіп, жинақты қайта жасаңыз.
 YouTube-та сайт бірінші, одан кейін қосымшалар, каталог, тіркелу, серіктестер және басқа әлеуметтік желілер қойылады.
 256×256 PNG — сайттағы түпнұсқа логотиптің өзгермеген көшірмесі. Үш платформада бір файлды жүктеп, дөңгелек қиылуын тексеріңіз; бұл жаңадан салынған немесе үлкейтілген логотип емес.

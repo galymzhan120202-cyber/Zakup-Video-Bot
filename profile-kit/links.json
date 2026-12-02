@@ -56,17 +56,8 @@
       "url": "https://prozakup.com.kz/partners/#sellers"
     },
     {
-      "id": "driver",
-      "priority": 7,
-      "title": {
-        "kk": "Жүргізуші болып қосылу",
-        "ru": "Подключиться водителем"
-      },
-      "url": "https://prozakup.com.kz/partners/#drivers"
-    },
-    {
       "id": "instagram",
-      "priority": 8,
+      "priority": 7,
       "title": {
         "kk": "Instagram",
         "ru": "Instagram"
@@ -75,7 +66,7 @@
     },
     {
       "id": "tiktok",
-      "priority": 9,
+      "priority": 8,
       "title": {
         "kk": "TikTok",
         "ru": "TikTok"
@@ -84,7 +75,7 @@
     },
     {
       "id": "youtube",
-      "priority": 10,
+      "priority": 9,
       "title": {
         "kk": "YouTube",
         "ru": "YouTube"

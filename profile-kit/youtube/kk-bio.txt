@@ -3,7 +3,7 @@ Zakup AI — құрылыс материалдары мен жеткізу ту�
 Материалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.
 Сатып алушылар — каталогтан материал қараңыз.
 Дүкендер — Zakup-қа қосылу шарттарымен танысыңыз.
-Жүк көлігі жүргізушілері — серіктес болуға өтінім беріңіз.
+Жеткізу бойынша — жоспарлау мен материалды қабылдау кеңестері.
 
 Пайдалы видеолар үшін арнаға жазылыңыз!
 
@@ -11,6 +11,5 @@ Zakup сайты: https://prozakup.com.kz/
 Android — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
 iPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
 Дүкенді қосу: https://prozakup.com.kz/partners/#sellers
-Жүргізуші болып қосылу: https://prozakup.com.kz/partners/#drivers
 Instagram: https://www.instagram.com/zakup.ai/
 TikTok: https://www.tiktok.com/@zakupai

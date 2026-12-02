@@ -6,13 +6,13 @@ Zakup дизайнындағы дыбысталған видеоны автом�
 
 ## Әлеуметтік профильдерге дайын жинақ
 
-[Логотип, сипаттамалар және барлық сілтемелер](profile-kit/README.md) · [Агентке арналған JSON](profile-kit/manifest.json) · [ZIP жүктеу](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/profile-kit-46864851949/zakup-profile-kit.zip)
+[Логотип, сипаттамалар және барлық сілтемелер](profile-kit/README.md) · [Агентке арналған JSON](profile-kit/manifest.json)
 
 Instagram, TikTok және YouTube үшін қазақша/орысша био, түпнұсқа логотип, сайт пен мобильді қосымшалар, каталог, тіркелу және серіктес бағыттары дайын. Жинақ профильдерді өзі өзгертпейді; [енгізу тапсырмасы](profile-kit/APPLY-INSTRUCTIONS.md) бар.
 
 ## Дайын қор
 
-[Толық ZIP жинағы](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/content-library-46723630863/zakup-content-library.zip) · [Қосу стратегиясы](docs/ACQUISITION.md) · [Санақ](content/library/COUNTS.json)
+[Толық ZIP жинағы](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/delivery-advice-46988924082/zakup-content-library.zip) · [Қосу стратегиясы](docs/ACQUISITION.md) · [Санақ](content/library/COUNTS.json)
 
 | Бағыт | Екі тілдегі сценарий |
 |---|---:|

@@ -32,9 +32,9 @@
   "productsUsingTextCards": 29,
   "smallSourcePhotos": 61,
   "ttsUniqueRequestsForBaseScripts": 274,
-  "ttsBaseRequestsNotCached": 270,
+  "ttsBaseRequestsNotCached": 274,
   "ttsUniqueRequestsWithAllHooks": 1261,
-  "ttsAllVariantRequestsNotCached": 1257,
+  "ttsAllVariantRequestsNotCached": 1261,
   "dailyFreeVideoLimit": null,
   "generatedAudio": 0,
   "generatedVideos": 0

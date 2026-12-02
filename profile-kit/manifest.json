@@ -76,17 +76,8 @@
       "url": "https://prozakup.com.kz/partners/#sellers"
     },
     {
-      "id": "driver",
-      "priority": 7,
-      "title": {
-        "kk": "Жүргізуші болып қосылу",
-        "ru": "Подключиться водителем"
-      },
-      "url": "https://prozakup.com.kz/partners/#drivers"
-    },
-    {
       "id": "instagram",
-      "priority": 8,
+      "priority": 7,
       "title": {
         "kk": "Instagram",
         "ru": "Instagram"
@@ -95,7 +86,7 @@
     },
     {
       "id": "tiktok",
-      "priority": 9,
+      "priority": 8,
       "title": {
         "kk": "TikTok",
         "ru": "TikTok"
@@ -104,7 +95,7 @@
     },
     {
       "id": "youtube",
-      "priority": 10,
+      "priority": 9,
       "title": {
         "kk": "YouTube",
         "ru": "YouTube"
@@ -120,10 +111,10 @@
       "website": "https://prozakup.com.kz/",
       "localized": {
         "kk": {
-          "description": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nСайт пен қосымшалар төменде ↓",
-          "characters": 101,
+          "description": "Құрылыс материалдары • жеткізу\nМатериал таңдау мен жеткізу кеңестері\nСайт пен қосымшалар төменде ↓",
+          "characters": 98,
           "editorialCharacterBudget": 150,
-          "descriptionWhenWebsiteUnavailable": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nprozakup.com.kz",
+          "descriptionWhenWebsiteUnavailable": "Құрылыс материалдары • жеткізу\nМатериал таңдау мен жеткізу кеңестері\nprozakup.com.kz",
           "profileLinks": [
             {
               "id": "website",
@@ -165,10 +156,10 @@
           ]
         },
         "ru": {
-          "description": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nСайт и приложения — по ссылкам ниже ↓",
-          "characters": 98,
+          "description": "Стройматериалы • доставка\nСоветы по выбору материалов и доставке\nСайт и приложения — по ссылкам ниже ↓",
+          "characters": 102,
           "editorialCharacterBudget": 150,
-          "descriptionWhenWebsiteUnavailable": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nprozakup.com.kz",
+          "descriptionWhenWebsiteUnavailable": "Стройматериалы • доставка\nСоветы по выбору материалов и доставке\nprozakup.com.kz",
           "profileLinks": [
             {
               "id": "website",
@@ -211,8 +202,8 @@
         }
       },
       "fieldGuidance": "Биода қысқа таныстыру; нақты URL-дер Links өрісінде. Қосылу шарттары негізгі сайттағы Серіктестер бөлімінде.",
-      "applicationStatus": "owner-reported-applied",
-      "applicationNote": "Owner reported adding Instagram profile links; not independently click-tested by this agent."
+      "applicationStatus": "links-owner-reported-applied-bio-prepared",
+      "applicationNote": "Owner supplied a browser audit confirming website, Android, iPhone, TikTok and YouTube links open. No seller or driver registration link is in this profile. The revised advice-only bio is prepared in this repository; it has not been applied to the live profile."
     },
     "tiktok": {
       "profileUrl": "https://www.tiktok.com/@zakupai",
@@ -286,8 +277,8 @@
       "website": "https://prozakup.com.kz/",
       "localized": {
         "kk": {
-          "description": "Zakup AI — құрылыс материалдары мен жеткізу туралы арна.\n\nМатериалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.\nСатып алушылар — каталогтан материал қараңыз.\nДүкендер — Zakup-қа қосылу шарттарымен танысыңыз.\nЖүк көлігі жүргізушілері — серіктес болуға өтінім беріңіз.\n\nПайдалы видеолар үшін арнаға жазылыңыз!\n\nZakup сайты: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nДүкенді қосу: https://prozakup.com.kz/partners/#sellers\nЖүргізуші болып қосылу: https://prozakup.com.kz/partners/#drivers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
-          "characters": 752,
+          "description": "Zakup AI — құрылыс материалдары мен жеткізу туралы арна.\n\nМатериалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.\nСатып алушылар — каталогтан материал қараңыз.\nДүкендер — Zakup-қа қосылу шарттарымен танысыңыз.\nЖеткізу бойынша — жоспарлау мен материалды қабылдау кеңестері.\n\nПайдалы видеолар үшін арнаға жазылыңыз!\n\nZakup сайты: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nДүкенді қосу: https://prozakup.com.kz/partners/#sellers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
+          "characters": 690,
           "editorialCharacterBudget": 1000,
           "profileLinks": [
             {
@@ -321,11 +312,6 @@
               "url": "https://prozakup.com.kz/partners/#sellers"
             },
             {
-              "id": "driver",
-              "title": "Жүргізуші болып қосылу",
-              "url": "https://prozakup.com.kz/partners/#drivers"
-            },
-            {
               "id": "instagram",
               "title": "Instagram",
               "url": "https://www.instagram.com/zakup.ai/"
@@ -350,8 +336,8 @@
           ]
         },
         "ru": {
-          "description": "Zakup AI — канал о строительных материалах и доставке.\n\nКороткие советы по выбору материалов, сравнению предложений и планированию доставки.\nПокупателям — каталог материалов.\nМагазинам — условия подключения к Zakup.\nВодителям грузовых машин — заявка на сотрудничество.\n\nПодписывайтесь на полезные видео!\n\nСайт Zakup: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nПодключить магазин: https://prozakup.com.kz/partners/#sellers\nПодключиться водителем: https://prozakup.com.kz/partners/#drivers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
-          "characters": 710,
+          "description": "Zakup AI — канал о строительных материалах и доставке.\n\nКороткие советы по выбору материалов, сравнению предложений и планированию доставки.\nПокупателям — каталог материалов.\nМагазинам — условия подключения к Zakup.\nО доставке — советы по планированию и приёмке материалов.\n\nПодписывайтесь на полезные видео!\n\nСайт Zakup: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nПодключить магазин: https://prozakup.com.kz/partners/#sellers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
+          "characters": 649,
           "editorialCharacterBudget": 1000,
           "profileLinks": [
             {
@@ -383,11 +369,6 @@
               "id": "seller",
               "title": "Подключить магазин",
               "url": "https://prozakup.com.kz/partners/#sellers"
-            },
-            {
-              "id": "driver",
-              "title": "Подключиться водителем",
-              "url": "https://prozakup.com.kz/partners/#drivers"
             },
             {
               "id": "instagram",

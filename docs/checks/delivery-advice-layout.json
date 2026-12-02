@@ -1,0 +1,12 @@
+{
+  "templates": 12,
+  "variants": 144,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "audioGenerated": false,
+  "profileCTAChecked": true,
+  "platformCaptionsChecked": 432,
+  "allFeatureSentencesChecked": true
+}

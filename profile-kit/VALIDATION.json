@@ -5,19 +5,19 @@
     "kk",
     "ru"
   ],
-  "uniqueLinks": 10,
+  "uniqueLinks": 9,
   "counts": [
     {
       "platform": "instagram",
       "language": "kk",
-      "characters": 101,
+      "characters": 98,
       "budget": 150,
       "profileLinks": 5
     },
     {
       "platform": "instagram",
       "language": "ru",
-      "characters": 98,
+      "characters": 102,
       "budget": 150,
       "profileLinks": 5
     },
@@ -38,16 +38,16 @@
     {
       "platform": "youtube",
       "language": "kk",
-      "characters": 752,
+      "characters": 690,
       "budget": 1000,
-      "profileLinks": 9
+      "profileLinks": 8
     },
     {
       "platform": "youtube",
       "language": "ru",
-      "characters": 710,
+      "characters": 649,
       "budget": 1000,
-      "profileLinks": 9
+      "profileLinks": 8
     }
   ],
   "logo": {
