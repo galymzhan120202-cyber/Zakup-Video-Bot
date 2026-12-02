@@ -1,4 +1,4 @@
-import {profileCTA} from './profile-cta.mjs';
+import {profileCTA,stripProfileNotice} from './profile-cta.mjs';
 import channels from '../config/channels.json' with {type:'json'};
 export const platforms=['instagram','tiktok','youtube'];
 const labels={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube'};
@@ -14,21 +14,20 @@ export function buildDescription(text,{platform,language,links=channels,strict=f
  if(strict&&(typeof text!=='string'||!text.trim()))throw new Error('Description text is required');
  // Remove our previous appended block, allowing config changes to update generated captions.
  let base=String(text||'').split(/\n\s*(?:Біз басқа желілерде:|Мы также здесь:)\s*\n/)[0].trim();
- // Rebuilding or publishing a saved caption must not repeat the profile notice.
- for(const lang of ['kk','ru']){
-  const notice=profileCTA(lang).notice;
-  while(base.startsWith(notice))base=base.slice(notice.length).trimStart();
- }
- base=base.replaceAll('Қосымша сілтемелері сипаттамада','Қосымша сілтемелері профильде')
-  .replaceAll('Сілтемелер сипаттамада','Сілтемелер профильде')
-  .replaceAll('Ссылки на приложение в описании','Ссылки на приложение в профиле')
-  .replaceAll('Ссылки в описании','Ссылки в профиле');
+ // Saved generic captions migrate to the current platform destination without duplicates.
+ base=stripProfileNotice(base);
+ const cta=profileCTA(language,{platform,links});
+ const oldPhrases=language==='kk'
+  ?['Қосымша сілтемелері сипаттамада','Сілтемелер сипаттамада']
+  :['Ссылки на приложение в описании','Ссылки в описании'];
+ for(const old of oldPhrases)base=base.replaceAll(old,cta.label);
+ if(platform==='tiktok')base=base.replace(/Сілтемелер профильде|Ссылки в профиле(?! Instagram:)/g,()=>cta.label);
  if(strict&&!base)throw new Error('Description text is required');
  const seen=new Set();
  base=base.replace(/https:\/\/[^\s<>]+/g,url=>{const key=canonical(url);if(seen.has(key))return '';seen.add(key);return url;}).replace(/[ \t]+$/gm,'').trim();
  const rows=platforms.filter(p=>p!==platform&&validProfile(p,links[p])&&!seen.has(canonical(links[p]))).map(p=>labels[p]+': '+links[p]);
  const heading=language==='ru'?'Мы также здесь:':'Біз басқа желілерде:';
- const result=profileCTA(language).notice+'\n\n'+base+(rows.length?'\n\n'+heading+'\n'+rows.join('\n'):'');
+ const result=cta.notice+'\n\n'+base+(rows.length?'\n\n'+heading+'\n'+rows.join('\n'):'');
  if(strict&&result.length>({instagram:2200,tiktok:4000,youtube:5000}[platform]))throw new Error('Description exceeds '+platform+' limit');
  return result;
 }

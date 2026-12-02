@@ -55,7 +55,7 @@ export function assignHooks(topic,definition,bank,audiences){
  });
  topic.title=topic.hooks[0].screen;
  Object.assign(topic.scenes[0],{headline:topic.hooks[0].screen,narration:topic.hooks[0].narration,duration:4,shot:topic.hooks[0].firstShot});
- Object.assign(topic.scenes.at(-1),a.cta[lang],{shot:kk?'Бір негізгі әрекет, «Сілтемелер профильде» жазуы және экранда сайт мекенжайы.':'Одно основное действие, «Ссылки в профиле» и адрес сайта на экране.'});
+ Object.assign(topic.scenes.at(-1),a.cta[lang],{shot:kk?'Бір негізгі әрекет, Instagram аккаунты, «Сілтемелер профильде» жазуы және экранда сайт мекенжайы.':'Одно основное действие, аккаунт Instagram, «Ссылки в профиле» и адрес сайта на экране.'});
  topic.conversionGoal=a.goal;
  return topic;
 }

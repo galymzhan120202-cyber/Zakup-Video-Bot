@@ -18,7 +18,7 @@ for(const source of topics){
   for(const scene of timeline.scenes)renderer.draw(scene.startFrame+1);
   if(!topic.scenes.at(-1).narration.endsWith(profileCTA(topic.language).spoken))throw new Error('Missing spoken profile CTA');
   for(const [platform,caption] of Object.entries(topic.captions)){
-   if(!caption.startsWith(profileCTA(topic.language).notice+'\n\n'))throw new Error('Missing profile notice/browser fallback');
+   if(!caption.startsWith(profileCTA(topic.language,{platform}).notice+'\n\n'))throw new Error('Missing profile notice/browser fallback');
    if(buildDescription(caption,{platform,language:topic.language,strict:true})!==caption)throw new Error('Caption changes at publication');
    if(!caption.includes(hook.primaryDestination.split('#')[0].split('?')[0])||!caption.includes('apps.apple.com')||!caption.includes('play.google.com'))throw new Error('Missing action/app links');
   }

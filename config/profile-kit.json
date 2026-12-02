@@ -66,7 +66,9 @@
       "noWebsiteBio": {
         "kk": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nprozakup.com.kz",
         "ru": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nprozakup.com.kz"
-      }
+      },
+      "applicationStatus": "owner-reported-applied",
+      "applicationNote": "Owner reported adding Instagram profile links; not independently click-tested by this agent."
     },
     "tiktok": {
       "bioBudget": 80,
@@ -78,9 +80,10 @@
         "ru": "Материалы • магазины • доставка\nПрисоединяйтесь к Zakup ↓"
       },
       "noWebsiteBio": {
-        "kk": "Құрылыс • дүкен • жүк жеткізу\nprozakup.com.kz",
-        "ru": "Материалы • магазины • доставка\nprozakup.com.kz"
-      }
+        "kk": "Құрылыс материалдары • жеткізу\nСайт сілтемесі Instagram-да: @zakup.ai",
+        "ru": "Материалы • доставка\nСайт в Instagram: @zakup.ai"
+      },
+      "websiteAvailable": false
     },
     "youtube": {
       "bioBudget": 1000,
@@ -124,7 +127,7 @@
   ],
   "usage": {
     "instagram": "Биода қысқа таныстыру; нақты URL-дер Links өрісінде. Қосылу шарттары негізгі сайттағы Серіктестер бөлімінде.",
-    "tiktok": "Website өрісі қолжетімді болса негізгі сайтты орнату. Болмаса noWebsiteBio пайдалану; басылатын сілтеме бар деп айтпау. Native social fields тек интерфейсте қолжетімді болса толтырылады.",
+    "tiktok": "Әзірге Website өрісі жоқ: негізгі био Instagram @zakup.ai профиліне бағыттайды. Қосымшалар мен сайт сілтемелері сол Instagram профилінде. Website қолжетімді болып, сілтеме ашылып тексерілгеннен кейін config/profile-kit.json ішіндегі websiteAvailable мәнін жаңартыңыз. Әлеуметтік желі атауын жазу басылатын сілтеме болатынына кепіл емес.",
     "youtube": "Сипаттаманы және бөлек Links тізімін толтыру; қазақша негізгі нұсқа, орысша аударма. Бірінші сілтеме — сайт."
   },
   "sourceDocs": [

@@ -30,15 +30,19 @@ outputs.set('profile-kit/links.json',json({version:1,links}));
 outputs.set('profile-kit/links.csv',[['id','title_kk','title_ru','url'],...links.map(l=>[l.id,l.title.kk,l.title.ru,l.url])].map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\n')+'\n');
 for(const [platform,p]of Object.entries(cfg.platforms)){
  profiles[platform]={profileUrl:urls[platform],displayName:cfg.displayName,avatar:logo.downloadUrl,website:urls.website,
-  localized:{},fieldGuidance:cfg.usage[platform],applicationStatus:'prepared-not-applied'};
+  localized:{},fieldGuidance:cfg.usage[platform],applicationStatus:p.applicationStatus||'prepared-not-applied',
+  ...(p.applicationNote?{applicationNote:p.applicationNote}:{}),
+  ...(p.websiteAvailable===false?{websiteAvailable:false}:{} )};
  for(const lang of cfg.languages){
-  const description=p.bio[lang]+(p.descriptionLinkOrder?'\n\n'+p.descriptionLinkOrder.map(id=>cfg.linkLabels[id][lang]+': '+urls[id]).join('\n'):'');
+  const description=(p.websiteAvailable===false?p.noWebsiteBio[lang]:p.bio[lang])+(p.descriptionLinkOrder?'\n\n'+p.descriptionLinkOrder.map(id=>cfg.linkLabels[id][lang]+': '+urls[id]).join('\n'):'');
   const count=[...description].length;assert.ok(count<=p.bioBudget,platform+'/'+lang+' exceeds editorial budget: '+count);
   if(p.noWebsiteBio)assert.ok([...p.noWebsiteBio[lang]].length<=p.bioBudget);
-  const selected=p.profileLinkOrder.map(id=>link(id,lang));
+  const planned=p.profileLinkOrder.map(id=>link(id,lang));
+  const selected=p.websiteAvailable===false?[]:planned;
   profiles[platform].localized[lang]={description,characters:count,editorialCharacterBudget:p.bioBudget,
    ...(p.noWebsiteBio?{descriptionWhenWebsiteUnavailable:p.noWebsiteBio[lang]}:{}),
    profileLinks:selected,
+   ...(p.websiteAvailable===false?{descriptionWhenWebsiteAvailable:p.bio[lang],profileLinksWhenWebsiteAvailable:planned}:{}),
    otherNetworks:['instagram','tiktok','youtube'].filter(p=>p!==platform).map(id=>link(id,lang))};
   outputs.set('profile-kit/'+platform+'/'+lang+'-bio.txt',description+'\n');
   outputs.set('profile-kit/'+platform+'/'+lang+'-links.txt',selected.map(l=>l.title+'\n'+l.url).join('\n\n')+'\n');
@@ -59,7 +63,7 @@ outputs.set('profile-kit/VALIDATION.json',json({version:1,platforms:3,languages:
  logo:{sha256:logo.sha256,width,height,originalUnmodified:true},urlValidation:'Syntax, expected destinations and canonical source consistency; HTTP evidence in LINK-CHECKS.json.',
  liveProfilesChanged:false}));
 const example=['# Zakup AI — профиль жинағы','',
- 'Instagram, TikTok және YouTube профильдеріне арналған бірдей түпнұсқа логотип, қазақша/орысша био және клиент сілтемелері. Бұл файлдар дайын; профильдерге әлі қолданылған жоқ.','',
+ 'Instagram, TikTok және YouTube профильдеріне арналған бірдей түпнұсқа логотип, қазақша/орысша био және клиент сілтемелері. Бұл файлдар дайын. Профильге енгізу күйі manifest.json ішінде бөлек көрсетілген; иесінің хабарламасы агенттің тексеруімен тең емес.','',
  '[Логотипті жүктеу]('+logo.downloadUrl+') · [Агентке арналған manifest.json](manifest.json) · [Барлық сілтемелер](links.json) · [Енгізу тапсырмасы](APPLY-INSTRUCTIONS.md)','',
  '## Негізгі сілтемелер','',
  '| Мақсат | Мекенжай |','|---|---|',
@@ -69,6 +73,8 @@ const example=['# Zakup AI — профиль жинағы','',
   '### '+platform,'',
   'Профиль: '+p.profileUrl,'',
   'Атау: '+p.displayName,'',
+  'Қолданылу күйі: '+p.applicationStatus,'',
+  ...(p.applicationNote?[p.applicationNote,'']:[]),
   'Қазақша ('+p.localized.kk.characters+' таңба):','',
   '~~~text',p.localized.kk.description,'~~~','',
   'Орысша ('+p.localized.ru.characters+' таңба):','',
@@ -79,7 +85,7 @@ const example=['# Zakup AI — профиль жинағы','',
  '## Қолдану','',
  'Негізгі тіл — қазақша. Екі тілді қысқа биоға қатар жапсырмаңыз; орысша нұсқа ауыстыруға немесе YouTube аударма өрісіне арналған.',
  'Instagram үшін сайт, Android, iPhone, TikTok және YouTube сілтемелері кезекпен дайын. Дүкен/жүргізуші қосылуы сайттағы Серіктестер бөлімінде.',
- 'TikTok Website өрісінде негізгі сайтты пайдаланыңыз. Сайтта App Store және Google Play сілтемелері бар. Өріс қолжетімсіз болса bio-no-website мәтінін енгізіп, шектеуді нақты белгілеңіз; жай мәтінді басылатын сілтеме деп есептемеңіз.',
+ 'TikTok үшін қазір kk-bio.txt және kk-bio-no-website.txt Instagram @zakup.ai профиліне бағыттайды. Website өрісі қолжетімсіз болғандықтан profileLinks бос; болашақ сайт сілтемесі profileLinksWhenWebsiteAvailable ішінде. Өріс ашылып тексерілгенде config/profile-kit.json арқылы режимді өзгертіп, жинақты қайта жасаңыз.',
  'YouTube-та сайт бірінші, одан кейін қосымшалар, каталог, тіркелу, серіктестер және басқа әлеуметтік желілер қойылады.',
  '256×256 PNG — сайттағы түпнұсқа логотиптің өзгермеген көшірмесі. Үш платформада бір файлды жүктеп, дөңгелек қиылуын тексеріңіз; бұл жаңадан салынған немесе үлкейтілген логотип емес.',
  'Ағымдағы handle/username және channel ID өзгертілмейді. Ақпарат тек тиісті Zakup аккаунтына енгізіледі.','',

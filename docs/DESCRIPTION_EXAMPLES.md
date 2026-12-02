@@ -26,7 +26,7 @@ YouTube: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
 ## kk — tiktok
 
 ```text
-Сілтемелер профильде.
+Сілтемелер Instagram профилінде: @zakup.ai.
 Сілтеме ашылмаса, браузерге prozakup.com.kz деп жазыңыз.
 
 Құрылыс дүкеніңіз бар ма? Zakup-қа қосылыңыз.
@@ -95,7 +95,7 @@ YouTube: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
 ## ru — tiktok
 
 ```text
-Ссылки в профиле.
+Ссылки в профиле Instagram: @zakup.ai.
 Если ссылка не открывается, введите prozakup.com.kz в браузере.
 
 У вас строительный магазин? Присоединяйтесь к Zakup.

@@ -4,6 +4,8 @@
 
 Мақсат — Instagram, TikTok және YouTube профильдерінің логотипін, атауын, сипаттамасын және клиентке арналған сілтемелерін осы дайын жинақтан алу.
 
+Ағымдағы күй: Instagram сілтемелерін енгізгенін иесі хабарлады. TikTok Website өрісі әзірге жоқ; TikTok үшін Instagram @zakup.ai профиліне бағыттайтын негізгі `kk-bio.txt` дайын. Бұл мәтінді TikTok био өрісіне енгізу керек; сайтты TikTok профиліне қостық деп есептемеңіз.
+
 ## Деректерді алу
 
 1. profile-kit/manifest.json оқыңыз. defaultLanguage=kk. Бір профильге KK және RU қысқа мәтіндерін біріктірмеңіз.
@@ -35,6 +37,6 @@
 
 ## Нәтиже есебі
 
-Әр платформаға actual account, avatar applied, bio applied, link titles/URLs, clickable links verified, missing fields және completed/blocked мәртебесін көрсетіңіз. Жинақтың өзінде applicationStatus=prepared-not-applied; оны профильді сақтап, қайта ашып тексермей applied деп өзгертпеңіз.
+Әр платформаға actual account, avatar applied, bio applied, link titles/URLs, clickable links verified, missing fields және completed/blocked мәртебесін көрсетіңіз. Әр профильдің applicationStatus мәнін бөлек қараңыз. Instagram үшін owner-reported-applied — иесінің хабарламасы, агенттің тексеруі емес. TikTok мәтіні prepared-not-applied; оны профильді сақтап, қайта ашып тексермей applied деп өзгертпеңіз.
 
 Бұл тапсырма профиль материалдарын енгізуге арналған. Видео жариялау, кезекті өзгерту, өшірілген workflow-ларды қайта қосу немесе production серверді өзгерту бұл тапсырмаға кірмейді. Buffer видеоларды жариялау үшін қолданылады; профиль өрістерін әлеуметтік желінің өз интерфейсінен енгізіңіз.

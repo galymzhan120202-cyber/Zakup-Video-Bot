@@ -112,7 +112,7 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   label(ctx,kk?'Таңдау алдында салыстырыңыз':'Сравните перед покупкой',118,1296,34,c.ink,700);
  }
  function ctaCard(s,local){
-  rect(ctx,80,792,850,610,16,c.ink);
+  rect(ctx,80,792,850,650,16,c.ink);
   wordmark(ctx,assets,122,850,true,64);
   label(ctx,'prozakup.com.kz',124,980,57,c.white,800);
   rect(ctx,122,1088,766,116,12,c.primary);
@@ -120,7 +120,9 @@ export function makeRenderer(theme,timeline,{width=1080,height=1920,fontPath,cap
   rect(ctx,122,1240,366,82,10,'#25312C');rect(ctx,510,1240,378,82,10,'#25312C');
   label(ctx,'App Store',158,1264,34,c.white);
   label(ctx,'Google Play',540,1264,34,c.white);
-  label(ctx,profileCTA(theme.language).label,124,1344,34,'#C4D2CB',700);
+  const destination=profileCTA(theme.language);
+  paint(ctx,fitText(ctx,destination.destination,{width:766,height:40,size:32,min:24,weight:700}),124,1338,'#C4D2CB');
+  label(ctx,destination.label,124,1384,28,'#C4D2CB',500);
  }
 
  function audienceSymbol(a,x,y,scale=1){
