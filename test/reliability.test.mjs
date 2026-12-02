@@ -129,3 +129,13 @@ test('365 days of simulated provider failures keep one completion per job and bo
  }
  assert.equal(completed.size,365);assert.equal(requests,365+53);
 });
+
+test('permission errors never retry automatically while YouTube 403 quota/rate reasons do back off',()=>{
+ const now=new Date('2026-12-03T10:00:00Z'),state=initialState();
+ recordFailure(state,'auth',{status:401,code:'ACCOUNT_LIMIT',retryable:true},{now});
+ assert.equal(state.retries.auth.kind,'attention');assert.equal(state.retries.auth.nextAt,null);
+ recordFailure(state,'daily',{status:403,reason:'quotaExceeded'},{now});
+ assert.equal(state.retries.daily.kind,'daily-limit');assert.equal(state.retries.daily.nextAt,'2026-12-04T08:03:00.000Z');
+ recordFailure(state,'rate',{status:403,reason:'rateLimitExceeded'},{now});
+ assert.equal(state.retries.rate.kind,'retry');assert.ok(Date.parse(state.retries.rate.nextAt)>=+now+61000);
+});

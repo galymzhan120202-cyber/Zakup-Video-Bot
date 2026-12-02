@@ -73,15 +73,18 @@ export function recordFailure(state,key,error,{now=new Date(),maxAttempts=6}={})
  state.retries||={};
  const old=state.retries[key],day=utcDay(now),attempts=old?.day===day?old.attempts+1:1;
  if(!Number.isSafeInteger(attempts)||attempts<1)throw new Error('Invalid retry history');
- const retryable=error.retryable||transient(error.status)||['NETWORK','DAILY_BUDGET','RUN_BUDGET','PROVIDER_DAILY_QUOTA','ACCOUNT_LIMIT'].includes(error.code);
- const attention=['UPLOAD_UNCERTAIN','UPLOAD_EXPIRED','PUBLICATION_MISSED','BUFFER_UNCERTAIN','NO_KEY'].includes(error.code)||!retryable;
+ const providerDaily=error.reason==='quotaExceeded'||error.reason==='dailyLimitExceeded';
+ const providerRate=error.reason==='rateLimitExceeded'||error.reason==='userRateLimitExceeded';
+ const permanent=[400,401,402,403,404,422].includes(error.status)&&!providerDaily&&!providerRate;
+ const retryable=providerDaily||providerRate||error.retryable||transient(error.status)||['NETWORK','DAILY_BUDGET','RUN_BUDGET','PROVIDER_DAILY_QUOTA','ACCOUNT_LIMIT'].includes(error.code);
+ const attention=permanent||['UPLOAD_UNCERTAIN','UPLOAD_EXPIRED','PUBLICATION_MISSED','BUFFER_UNCERTAIN','NO_KEY'].includes(error.code)||!retryable;
  let kind=attention?'attention':'retry',nextAt=null;
  if(!attention){
   const seed=parseInt(createHash('sha256').update(key+day+attempts).digest('hex').slice(0,8),16)/0xffffffff;
-  let delay=Math.min(3600000,60000*2**Math.min(attempts-1,12))*(1+.2*seed);
-  if(error.status===429)delay=Math.max(delay,61000);
+  let delay=Math.min(3600000,60000*2**Math.min(attempts-1,12)*(1+.2*seed));
+  if(error.status===429||providerRate)delay=Math.max(delay,61000);
   if(error.code==='ACCOUNT_LIMIT')delay=Math.max(delay,3600000);
-  if(error.code==='PROVIDER_DAILY_QUOTA'||error.code==='DAILY_BUDGET'){kind='daily-limit';delay=Math.max(delay,Date.parse(error.nextAt||nextQuotaReset(now))-+now);}
+  if(providerDaily||error.code==='PROVIDER_DAILY_QUOTA'||error.code==='DAILY_BUDGET'){kind='daily-limit';delay=Math.max(delay,Date.parse(error.nextAt||nextQuotaReset(now))-+now);}
   if(attempts>=maxAttempts){kind='attempt-limit';delay=Math.max(delay,Date.parse(day+'T00:00:00Z')+86400000+180000-+now);}
   delay=Math.max(delay,Number(error.retryAfterMs)||0);
   if(Number.isFinite(+now+delay)&&+now+delay<=8640000000000000)nextAt=new Date(+now+delay).toISOString();else kind='attention';
