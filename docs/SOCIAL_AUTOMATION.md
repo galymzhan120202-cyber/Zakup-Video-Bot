@@ -1,5 +1,15 @@
 # Zakup social publishing
 
+**Current operating state: paused by the owner.** `auto-produce.yml` and `social-publish.yml` are disabled, and `ZAKUP_PUBLISH_ENABLED=false`. The activation history below records earlier tests, not permission to resume. Caption changes do not reactivate either workflow.
+
+## Shared platform descriptions
+
+Manage verified profile URLs only in `config/channels.json`. Instagram `zakup.ai` and TikTok `zakupai` were confirmed in the connected Buffer accounts; the YouTube canonical channel URL uses the ID verified through OAuth (`UC71FKcCk0X_i7nfBGZ0IrJQ`). No Dara account URLs or credentials are used.
+
+`src/descriptions.mjs` supplies `buildDescription` to the CLI, content-library generation, production caption exports, Buffer post payloads and YouTube metadata. Each platform appends the other two networks under `Біз басқа желілерде:` or `Мы также здесь:`. The function preserves the existing website/app/campaign text, removes repeated URLs, replaces its previously appended block and enforces platform limits before publishing. Blank/placeholder profile values are omitted during generation but stop all publication before an external upload or post. Existing saved publication receipts remain unchanged.
+
+See [six complete examples](DESCRIPTION_EXAMPLES.md). Rebuild and verify them without network access using `node scripts/description-examples.mjs`. All 38 tests passed, including six language/platform API payload comparisons, idempotence, required-link preservation and missing-profile publication blocking.
+
 Daily automation was enabled on December 2, 2026 after the private/draft smoke test and Production OAuth renewal passed. Production servers are not used or changed. Generation continues at 09:17 Asia/Almaty. A separate GitHub Actions worker runs at 10:47, schedules one verified release for `ZAKUP_PUBLISH_TIME` (default 18:00 Asia/Almaty), and runs with concurrency group `zakup-social-publishing`. GitHub schedules may be delayed. If the selected slot is too close, a new job uses the next day. An in-flight upload never silently changes slots.
 
 ## Accounts checked in the owner's browser on 2026-12-02

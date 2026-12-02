@@ -1,0 +1,121 @@
+# Zakup: six verified caption examples
+
+## kk — instagram
+
+```text
+Құрылыс дүкеніңіз бар ма? Zakup-қа қосылыңыз.
+
+Дүкенді Zakup-қа қосу жолы. Шарттарын қарап, өтінім беріңіз.
+
+https://prozakup.com.kz/
+App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
+Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
+
+#Zakup #құрылысматериалдары
+
+Дүкенді қосыңыз: https://prozakup.com.kz/partners/?utm_source=instagram&utm_medium=organic_video&utm_campaign=zakup_seller&utm_content=example-kk#sellers
+
+Біз басқа желілерде:
+TikTok: https://www.tiktok.com/@zakupai
+YouTube: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
+```
+
+## kk — tiktok
+
+```text
+Құрылыс дүкеніңіз бар ма? Zakup-қа қосылыңыз.
+
+Дүкенді Zakup-қа қосу жолы. Шарттарын қарап, өтінім беріңіз.
+
+https://prozakup.com.kz/
+App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
+Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
+
+#Zakup #құрылысматериалдары
+
+Дүкенді қосыңыз: https://prozakup.com.kz/partners/?utm_source=tiktok&utm_medium=organic_video&utm_campaign=zakup_seller&utm_content=example-kk#sellers
+
+Біз басқа желілерде:
+Instagram: https://www.instagram.com/zakup.ai/
+YouTube: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
+```
+
+## kk — youtube
+
+```text
+Құрылыс дүкеніңіз бар ма? Zakup-қа қосылыңыз.
+
+Дүкенді Zakup-қа қосу жолы. Шарттарын қарап, өтінім беріңіз.
+
+https://prozakup.com.kz/
+App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
+Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
+
+#Zakup #құрылысматериалдары
+
+Дүкенді қосыңыз: https://prozakup.com.kz/partners/?utm_source=youtube&utm_medium=organic_video&utm_campaign=zakup_seller&utm_content=example-kk#sellers
+
+Біз басқа желілерде:
+Instagram: https://www.instagram.com/zakup.ai/
+TikTok: https://www.tiktok.com/@zakupai
+```
+
+## ru — instagram
+
+```text
+У вас строительный магазин? Присоединяйтесь к Zakup.
+
+Узнайте, как подключить магазин к Zakup. Ознакомьтесь с условиями и подайте заявку.
+
+https://prozakup.com.kz/
+App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
+Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
+
+#Zakup #стройматериалы
+
+Подключите магазин: https://prozakup.com.kz/partners/?utm_source=instagram&utm_medium=organic_video&utm_campaign=zakup_seller&utm_content=example-ru#sellers
+
+Мы также здесь:
+TikTok: https://www.tiktok.com/@zakupai
+YouTube: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
+```
+
+## ru — tiktok
+
+```text
+У вас строительный магазин? Присоединяйтесь к Zakup.
+
+Узнайте, как подключить магазин к Zakup. Ознакомьтесь с условиями и подайте заявку.
+
+https://prozakup.com.kz/
+App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
+Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
+
+#Zakup #стройматериалы
+
+Подключите магазин: https://prozakup.com.kz/partners/?utm_source=tiktok&utm_medium=organic_video&utm_campaign=zakup_seller&utm_content=example-ru#sellers
+
+Мы также здесь:
+Instagram: https://www.instagram.com/zakup.ai/
+YouTube: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
+```
+
+## ru — youtube
+
+```text
+У вас строительный магазин? Присоединяйтесь к Zakup.
+
+Узнайте, как подключить магазин к Zakup. Ознакомьтесь с условиями и подайте заявку.
+
+https://prozakup.com.kz/
+App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532
+Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app
+
+#Zakup #стройматериалы
+
+Подключите магазин: https://prozakup.com.kz/partners/?utm_source=youtube&utm_medium=organic_video&utm_campaign=zakup_seller&utm_content=example-ru#sellers
+
+Мы также здесь:
+Instagram: https://www.instagram.com/zakup.ai/
+TikTok: https://www.tiktok.com/@zakupai
+```

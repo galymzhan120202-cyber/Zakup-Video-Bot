@@ -1,3 +1,4 @@
+import {buildDescription} from '../src/descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
@@ -51,7 +52,7 @@ try{
     const quality=await auditVideo(result.outputPath,result.info);
     await saveJSON(path.join(out,'quality.json'),quality);
     await saveJSON(path.join(out,'script.json'),topic);
-    for(const [platform,text]of Object.entries(topic.captions))await fs.writeFile(path.join(out,platform+'-caption.txt'),text+'\n');
+    for(const [platform,text]of Object.entries(topic.captions))await fs.writeFile(path.join(out,platform+'-caption.txt'),buildDescription(text,{platform,language:topic.language})+'\n');
     await saveJSON(path.join(out,'production.json'),{key,sourceId:source.id,hookId:hook.id,audience:source.audience,qualityPassed:true});
     await exec('zip',['-q','-r',path.resolve('output/video-kit.zip'),'.'],{cwd:out});
     const notes=path.resolve('output/release-notes.txt');

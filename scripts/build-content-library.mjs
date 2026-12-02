@@ -1,3 +1,4 @@
+import {buildDescription} from '../src/descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -132,7 +133,7 @@ const csv=[['sequence','id','kind','language','category','cover','voice','editor
 const index=['# Zakup контент қоры','', 'Толық сценарий үлгілері, 12 hook, кадр жоспары, сипаттама және SVG мұқаба. Жариялауға дейін деректер мен айтылымды қарау қажет.','', '| ID | Тақырып | Түрі | Тілі |','|---|---|---|---|'];
 for(const [i,t] of topics.entries()){
  const caption=(t.product?t.product.name+'\n\n':'')+t.title+'\n\n'+t.description+'\n\n'+links+'\n\n'+t.tags.map(x=>'#'+x).join(' ');
- const perPlatform=Object.fromEntries(['instagram','tiktok','youtube'].map(p=>[p,caption+'\n\n'+audiences[t.audience].cta[t.language].action+': '+t.hooks[0].campaignLinks[p]]));
+ const perPlatform=Object.fromEntries(['instagram','tiktok','youtube'].map(p=>[p,buildDescription(caption+'\n\n'+audiences[t.audience].cta[t.language].action+': '+t.hooks[0].campaignLinks[p],{platform:p,language:t.language})]));
  t.captions=perPlatform;
  t.cover='covers/'+t.id+'.svg';
  t.sceneDurationNote='4 / 8 / 8 / 7 seconds are planning values; final timing follows recorded speech.';

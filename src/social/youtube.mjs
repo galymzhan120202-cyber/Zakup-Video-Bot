@@ -1,3 +1,4 @@
+import {buildDescription} from '../descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
@@ -123,7 +124,7 @@ export function uploadURL(value) {
 export function uploadMetadata(info,publishAt,mode,now=new Date()) {
   if(info.status!=='complete'||info.draft)throw new Error('Only a completed production video can be uploaded');
   if(!['kk','ru'].includes(info.language))throw new Error('Video language is missing');
-  const description=info.captions?.youtube;
+  const description=buildDescription(info.captions?.youtube,{platform:'youtube',language:info.language,strict:true});
   if(!info.title||info.title.length>100||!description||description.length>5000)throw new Error('Invalid video metadata');
   const status={privacyStatus:'public',selfDeclaredMadeForKids:false};
   if(mode==='schedule') {

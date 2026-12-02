@@ -1,3 +1,4 @@
+import {buildDescription} from '../src/descriptions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -60,9 +61,9 @@ test('Buffer mutation is issued once on network failure',async()=>{
 });
 test('platform-specific captions preserved and tests remain private/drafts',()=>{
  const info={status:'complete',language:'kk',title:'Zakup',captions:{youtube:'YT links',instagram:'IG links',tiktok:'TT links'}};
- const body=uploadMetadata(info,null,'private');assert.equal(body.status.privacyStatus,'private');assert.equal(body.snippet.description,'YT links');
+ const body=uploadMetadata(info,null,'private');assert.equal(body.status.privacyStatus,'private');assert.equal(body.snippet.description,buildDescription('YT links',{platform:'youtube',language:'kk',strict:true}));
  const job={info,publishAt:'2026-12-03T13:00:00Z'};
- for(const p of ['instagram','tiktok']){const input=postInput(job,p,'channel','https://res.cloudinary.com/a/video/upload/x.mp4',{draft:true});assert.equal(input.text,info.captions[p]);assert.equal(input.saveToDraft,true);assert.equal(input.schedulingType,'automatic');}
+ for(const p of ['instagram','tiktok']){const input=postInput(job,p,'channel','https://res.cloudinary.com/a/video/upload/x.mp4',{draft:true});assert.equal(input.text,buildDescription(info.captions[p],{platform:p,language:'kk',strict:true}));assert.equal(input.saveToDraft,true);assert.equal(input.schedulingType,'automatic');}
  assert.throws(()=>uploadMetadata(info,'invalid','schedule'));
 });
 test('quality, checksum and required links must all pass',()=>{

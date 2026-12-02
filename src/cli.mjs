@@ -1,3 +1,4 @@
+import {buildDescription} from './descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -46,9 +47,8 @@ export async function main(argv=process.argv.slice(2)){
   }
   const out=path.resolve(options.output,topic.id);
   const result=await renderVideo({...project,theme},topic,{outputDir:out,width:options.draft?540:1080,fps:options.draft?24:30,draft:options.draft,previewOnly:command==='preview',narrationPath,captions:true,onProgress:p=>{if(p===1)console.log('Encoded '+topic.id);}});
-  const links=['instagram','tiktok','youtube'].filter(k=>project.channels[k]).map(k=>k+': '+project.channels[k]).join('\n');
-  const caption=result.info.title+'\n\n'+result.info.description+(links?'\n\n'+links:'');
-  for(const platform of ['instagram','tiktok','youtube'])await fs.writeFile(path.join(out,platform+'-caption.txt'),caption+'\n');
+  const caption=result.info.title+'\n\n'+result.info.description;
+  for(const platform of ['instagram','tiktok','youtube'])await fs.writeFile(path.join(out,platform+'-caption.txt'),buildDescription(caption,{platform,language:topic.language,links:project.channels})+'\n');
   console.log('Ready '+out+'; voice='+voiceUsed+'; never published by render');
  }
 }

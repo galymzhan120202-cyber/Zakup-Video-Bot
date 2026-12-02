@@ -1,3 +1,4 @@
+import {buildDescription,requireSocialLinks} from '../descriptions.mjs';
 import {assert} from './util.mjs';
 import {publicationTime} from './config.mjs';
 import {accessToken,verifyChannel,resumableUpload,uploadMetadata,checkVideo} from './youtube.mjs';
@@ -5,7 +6,7 @@ import {uploadVideo,BufferClient} from './buffer.mjs';
 import {verifyPublicMedia} from './media.mjs';
 export function postInput(job,platform,channelId,url,{draft=false}={}){
  assert(['instagram','tiktok'].includes(platform),'Unsupported Buffer platform');
- const text=job.info.captions[platform];
+ const text=buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
  return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:job.publishAt,saveToDraft:draft,aiAssisted:true,
  metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
@@ -21,6 +22,7 @@ export async function reconcileBuffer(client,receipt){
  assert(matches[0].schedulingType==='automatic','Buffer post is not automatic');return matches[0];
 }
 export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia}){
+ requireSocialLinks();
  assert(!youtubeOnly||smoke,'YouTube-only mode is restricted to private smoke tests');
  assert(smoke||config.enabled,'Publishing is disabled');
  assert(smoke||state.smokeVerified===true,'Complete and verify a private/draft smoke test before enabling publication');
