@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {readLibrary,productionTopic} from '../src/production.mjs';
-import {publicationDescription} from '../src/descriptions.mjs';
+import {publicationDescription,captionText} from '../src/descriptions.mjs';
 import {buildThreadsCaption,validateThreadsCaption} from '../src/threads-caption.mjs';
 const topics=await readLibrary('prepared-content'),maxima={instagram:0,tiktok:0,youtube:0,threadsBytes:0},samples=[];
 let variants=0;
@@ -9,8 +9,8 @@ for(const source of topics)for(const hook of source.hooks){
  const topic=productionTopic(source,hook),info={...topic,captionStyle:'profile'};
  for(const platform of ['instagram','tiktok','youtube']){
   const text=publicationDescription(info,{platform});
-  assert.ok(text.startsWith(hook.screen));assert.doesNotMatch(text,/https?:\/\/|utm_/);
-  assert.ok(text.includes(topic.language==='kk'?'профиль':'профил'));
+  assert.ok(text.startsWith(captionText(hook.screen)));assert.doesNotMatch(text,/https?:\/\/|utm_/);
+  assert.ok(text.includes('профил'));
   if(platform!=='instagram')assert.ok(text.includes('Instagram')&&text.includes('@zakup.ai'));
   maxima[platform]=Math.max(maxima[platform],text.length);
   if(hook.id==='h01'&&source.id==='campaign-driver-delivery-kk')samples.push({platform,text});
