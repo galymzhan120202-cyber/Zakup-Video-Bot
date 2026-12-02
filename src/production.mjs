@@ -1,3 +1,4 @@
+import {assertDriverAdvice} from './content-policy.mjs';
 import {featureDetails} from './feature-details.mjs';
 import {buildTopicDescription} from './descriptions.mjs';
 import fs from 'node:fs/promises';
@@ -68,13 +69,14 @@ export function productionTopic(source,hook){
   s.card={audience:t.audience,productName:t.product?.name||'',photo:t.visual?.photo||null,
    details:s.kind==='feature'?featureDetails(s).map(p=>p.text):[],step:i};
   if(s.kind==='feature'&&t.audience!=='buyer'){
-   s.label=kk?'ҚОСЫЛУ ЖОЛЫ':'КАК ПОДКЛЮЧИТЬСЯ';
-   s.headline=t.audience==='seller'?(kk?'Дүкеніңізді\nтаныстырыңыз':'Расскажите\nо магазине'):(kk?'Көлігіңіз туралы\nмәлімет беріңіз':'Расскажите\nо вашей машине');
-   if(i===2)s.headline=kk?'Шарттарын\nнақтылаңыз':'Уточните\nусловия';
+   s.label=t.audience==='seller'?(kk?'ҚОСЫЛУ ЖОЛЫ':'КАК ПОДКЛЮЧИТЬСЯ'):(kk?'ЖЕТКІЗУ КЕҢЕСІ':'СОВЕТ ПО ДОСТАВКЕ');
+   s.headline=t.audience==='seller'?(kk?'Дүкеніңізді\nтаныстырыңыз':'Расскажите\nо магазине'):(kk?'Жеткізуді\nжоспарлаңыз':'Спланируйте\nдоставку');
+   if(i===2)s.headline=t.audience==='seller'?(kk?'Шарттарын\nнақтылаңыз':'Уточните\nусловия'):(kk?'Маңыздысын\nнақтылаңыз':'Уточните\nдетали');
   }
  }
  t.captions=Object.fromEntries(['instagram','tiktok','youtube'].map(platform=>[platform,buildTopicDescription(t,{platform,hook})]));
  t.status='production';delete t.hooks;
+ assertDriverAdvice(t);
  validateCatalog({version:1,topics:[t]});
  return t;
 }

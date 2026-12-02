@@ -84,10 +84,10 @@ for(const sourceTopic of stories.topics.filter(t=>t.category==='service')){
 for(const d of acquisition){
  const def={...d,label:d.title};
  for(const lang of ['kk','ru']){
-  const a=audiences[d.audience],t=base('campaign-'+d.id+'-'+lang,lang,d.title[lang],'acquisition',[a.url,'https://prozakup.com.kz/partners/'],a.label[lang]);
+  const a=audiences[d.audience],t=base('campaign-'+d.id+'-'+lang,lang,d.title[lang],'acquisition',(d.audience==='seller'?[a.url,'https://prozakup.com.kz/partners/']:[a.url]),a.label[lang]);
   t.audience=d.audience;t.hookFamilyId=d.id;
   t.scenes=makeScenes(def,lang,bank.get(d.id).hooks[0].screen[lang]);
-  t.description=lang==='kk'?(d.audience==='seller'?'Дүкенді Zakup-қа қосу жолы. Шарттарын қарап, өтінім беріңіз.':'Жүргізуші ретінде қосылу жолы. Шарттары мен тексеру кезеңін қараңыз.'):(d.audience==='seller'?'Как подключить магазин к Zakup. Изучите условия и подайте заявку.':'Как подключиться водителем. Изучите условия и этап проверки.');
+  t.description=lang==='kk'?(d.audience==='seller'?'Дүкенді Zakup-қа қосу жолы. Шарттарын қарап, өтінім беріңіз.':'Материалды жеткізуді жоспарлауға арналған пайдалы кеңестер.'):(d.audience==='seller'?'Как подключить магазин к Zakup. Изучите условия и подайте заявку.':'Практические советы по планированию доставки материалов.');
   t.visual={type:'brand-checklist',photo:null};topics.push(t);
  }
 }
@@ -179,7 +179,7 @@ await fs.writeFile(path.join(out,'README.txt'),[
  'Review product spelling/pronunciation and source-card consistency before recording or publishing.',
  'Hook assignments reuse a category opening across product contexts. Unique openings and authored records are counted separately in COUNTS.json.',
  'hooks/: complete hook workbook, audience shortlists, payoff references, shot directions and blank measurement plan.',
- 'Buyer CTA: register and browse; app download links are in every caption. Seller CTA: apply to connect a store. Driver CTA: apply with documents; activation follows review.',
+ 'Buyer CTA: register and browse; app download links are in every caption. Seller CTA: apply to connect a store. Delivery CTA: browse materials on the website or in the app; no driver recruitment.',
  'Daily free API capacity cannot be calculated without the project RPM/RPD/TPM quotas.',
  'All counts are machine checked in COUNTS.json.'
 ].join('\n')+'\n');

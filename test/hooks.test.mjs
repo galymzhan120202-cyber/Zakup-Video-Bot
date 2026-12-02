@@ -25,11 +25,11 @@ test('every assigned hook points at an answer contained in the scenario',()=>{
  const wrong=cement();wrong.audience='driver';
  assert.throws(()=>assignHooks(wrong,defs.find(d=>d.id==='cement'),bank,audiences),/Wrong audience/);
 });
-test('campaign links preserve the correct public partner role and identify the hook',()=>{
+test('campaign links send stores to partners and delivery advice to the website',()=>{
  for(const audience of ['seller','driver']){
   const u=new URL(campaignLink(audience,'example','h03','instagram',audiences));
-  assert.equal(u.origin,'https://prozakup.com.kz');assert.equal(u.pathname,'/partners/');
-  assert.equal(u.hash,audience==='seller'?'#sellers':'#drivers');
+  assert.equal(u.origin,'https://prozakup.com.kz');assert.equal(u.pathname,audience==='seller'?'/partners/':'/');
+  assert.equal(u.hash,audience==='seller'?'#sellers':'');
   assert.equal(u.searchParams.get('utm_content'),'example_h03');
   assert.equal(u.searchParams.get('utm_campaign'),'zakup_'+audience);
  }

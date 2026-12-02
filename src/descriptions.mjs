@@ -72,8 +72,8 @@ export function publicationDescription(info,{platform}={}){
   body.push(captionText(line));
  }
  const notice=platform==='instagram'
-  ?(kk?'Сайт, қосымша және тіркелу сілтемелері — профильде.':'Сайт, приложение и регистрация — по ссылкам в профиле.')
-  :(kk?'Сайт, қосымша және тіркелу сілтемелері — Instagram профилінде: @zakup.ai.':'Сайт, приложение и регистрация — в профиле Instagram: @zakup.ai.');
+  ?(kk?'Сайт пен қосымшаны жүктеу сілтемелері — профильде.':'Сайт и ссылки на приложение — в профиле.')
+  :(kk?'Сайт пен қосымша сілтемелері — Instagram-дағы @zakup.ai профилінде.':'Сайт и ссылки на приложение — в профиле Instagram: @zakup.ai.');
  const result=[body.join('\n').replace(/\n{3,}/g,'\n\n').trim(),notice,tags.join(' ')].filter(Boolean).join('\n\n');
  if(result.length>({instagram:2200,tiktok:4000,youtube:5000}[platform]))throw new Error('Compact description exceeds platform limit');
  return result;

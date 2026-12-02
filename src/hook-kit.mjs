@@ -4,7 +4,7 @@ const csv=rows=>rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+
 export async function exportHookKit(out,topics,counts,audiences,bank){
  const root=path.join(out,'hooks');await fs.mkdir(root,{recursive:true});await fs.mkdir(path.join(root,'by-audience'),{recursive:true});
  const rows=[['topic','audience','language','hook_id','opening','spoken','context','payoff','payoff_scene','body_scene_order','first_shot','action','instagram_link','tiktok_link','youtube_link','editorial_shortlist','results']];
- const shortlist=['# Клиент, дүкен және жүргізуші тартуға арналған hook қоры','','Hook — алғашқы 2–4 секундқа арналған жоспар. Мәтін ұзақтығын нақты дыбыспен тексеріңіз. Негізгі ойды алғашқы сөйлемнен көрсетіп, жауап беретін көріністі бірден жалғаңыз.',''];
+ const shortlist=['# Материалдар, дүкендер және жеткізу туралы hook қоры','','Hook — алғашқы 2–4 секундқа арналған жоспар. Мәтін ұзақтығын нақты дыбыспен тексеріңіз. Негізгі ойды алғашқы сөйлемнен көрсетіп, жауап беретін көріністі бірден жалғаңыз.',''];
  const represented=new Set(),measure=[['audience','topic','hook_id','platform','date','views','views_3_seconds','completed_views','link_clicks','buyer_registrations','app_installs','applications','verified_partners','notes']];
  for(const t of topics){
   const txt=[t.title,'Аудитория: '+t.audience,'Контекст: '+(t.product?.name||t.category),''];
@@ -30,15 +30,15 @@ export async function exportHookKit(out,topics,counts,audiences,bank){
  await fs.writeFile(path.join(root,'AUDIENCES.json'),JSON.stringify(audiences,null,2)+'\n');
  await fs.writeFile(path.join(root,'SOURCE-HOOKS.json'),JSON.stringify([...bank.values()],null,2)+'\n');
  await fs.writeFile(path.join(root,'HOW-TO.txt'),[
-  '1. Бір аудиторияны таңдаңыз: сатып алушы, дүкен немесе жүргізуші.',
+  '1. Бір аудиторияны таңдаңыз: сатып алушы, дүкен немесе жеткізу кеңесі.',
   '2. SHORTLIST.md ішіндегі үш бастапқы нұсқаның бірін таңдаңыз. Бұл — редактор таңдауы, нәтиже өлшенген жоқ.',
   '3. Hook-ті оқып, дәл сол сұраққа жауап беретін payoff көрінісін бірден қойыңыз. bodySceneOrder осы ретті көрсетеді.',
-  '4. Бір негізгі әрекет қалдырыңыз: сатып алушы болып тіркелу, дүкен қосу немесе жүргізуші өтінімі.',
+  '4. Бір негізгі әрекет қалдырыңыз: каталогты қарау, дүкен қосу немесе сайт пен қосымшаға өту.',
   '5. Сайт пен App Store / Google Play сілтемелерін сипаттамада сақтаңыз.',
   '6. Бір сценарийдің hook нұсқаларын салыстырғанда қалған мәтін, ұзақтық және аудиторияны бірдей ұстаңыз.',
   '7. Көрілім, бастапқы ұстап қалу, сілтеме басу және өтінім көрсеткіштерін MEASUREMENT.csv ішіне нақты дерекпен енгізіңіз. Белгісізін бос қалдырыңыз.',
   '8. UTM сілтемелері атауларды ажыратады; өлшеу үшін қолжетімді аналитика немесе платформаның есептері қажет. Бұл жинақ деректі өздігінен жинамайды.',
-  '9. Жүргізуші мен дүкенге табыс сомасы, тапсырыс саны немесе бірден мақұлдау уәдесін қоспаңыз.',
+  '9. Дүкенге табыс немесе тапсырыс саны туралы уәде қоспаңыз. Жеткізу видеосында жүргізуші ретінде тіркелуге шақырмаңыз.',
   '10. Қазақша/орысша мәтінді және бренд атауларының айтылуын жариялау алдында қарап шығыңыз.',
   '',
   'Қор: '+counts.baseScriptTemplates+' сценарий; '+counts.hookAssignments+' hook қолданымы; '+counts.uniqueHookOpenings+' бірегей ашылу мәтіні.'

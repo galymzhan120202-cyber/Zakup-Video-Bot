@@ -1,3 +1,4 @@
+import {assertDriverAdvice} from '../content-policy.mjs';
 import {buildThreadsCaption} from '../threads-caption.mjs';
 import {bufferTargetsForJob} from './targets.mjs';
 import {prepareThreadsVideo} from './threads-media.mjs';
@@ -37,6 +38,7 @@ export async function reconcileBuffer(client,receipt){
 }
 export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,publishAt,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia,prepareThreads=prepareThreadsVideo}){
  requireSocialLinks();
+ assertDriverAdvice(kit.info);
  assert(!youtubeOnly||smoke,'YouTube-only mode is restricted to private smoke tests');
  assert(smoke||config.enabled,'Publishing is disabled');
  assert(smoke||state.smokeVerified===true,'Complete and verify a private/draft smoke test before enabling publication');

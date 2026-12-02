@@ -20,7 +20,7 @@ for(const t of topics){
   if(!t.scenes[h.payoffSceneIndex].narration.includes(h.payoff))throw new Error('Unfulfilled hook promise');
   const u=new URL(h.primaryDestination);
   if(t.audience==='seller'&&u.hash!=='#sellers')throw new Error('Wrong store CTA');
-  if(t.audience==='driver'&&u.hash!=='#drivers')throw new Error('Wrong driver CTA');
+  if(t.audience==='driver'&&(u.pathname!=='/'||u.hash))throw new Error('Delivery advice must lead to the website, not driver registration');
  }
 }
 for(const t of topics)for(const caption of Object.values(t.captions)){

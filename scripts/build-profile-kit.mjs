@@ -10,12 +10,12 @@ assert.equal(cfg.version,1);assert.ok(['kk','ru'].includes(cfg.defaultLanguage))
 assert.equal(channels.website,brand.website,'Website differs between brand and channels');
 const repo='galymzhan120202-cyber/Zakup-Video-Bot',raw='https://raw.githubusercontent.com/'+repo+'/main/';
 const urls={website:channels.website,catalog:new URL('/catalog/',channels.website).href,registration:audiences.buyer.url,
- android:brand.apps.android,ios:brand.apps.ios,seller:audiences.seller.url,driver:audiences.driver.url,
+ android:brand.apps.android,ios:brand.apps.ios,seller:audiences.seller.url,
  instagram:channels.instagram,tiktok:channels.tiktok,youtube:channels.youtube};
 for(const url of Object.values(urls)){const u=new URL(url);assert.equal(u.protocol,'https:');assert.ok(!u.username&&!u.password);}
 assert.equal(new URL(urls.android).searchParams.get('id'),'kz.zakup.app');
 assert.ok(new URL(urls.ios).pathname.endsWith('/id6771825532'));
-assert.equal(new URL(urls.seller).hash,'#sellers');assert.equal(new URL(urls.driver).hash,'#drivers');
+assert.equal(new URL(urls.seller).hash,'#sellers');
 const logoBytes=await fs.readFile(cfg.logoSource);
 assert.equal(logoBytes.subarray(1,4).toString(),'PNG');
 const width=logoBytes.readUInt32BE(16),height=logoBytes.readUInt32BE(20);
@@ -84,7 +84,7 @@ const example=['# Zakup AI — профиль жинағы','',
  ]),
  '## Қолдану','',
  'Негізгі тіл — қазақша. Екі тілді қысқа биоға қатар жапсырмаңыз; орысша нұсқа ауыстыруға немесе YouTube аударма өрісіне арналған.',
- 'Instagram үшін сайт, Android, iPhone, TikTok және YouTube сілтемелері кезекпен дайын. Дүкен/жүргізуші қосылуы сайттағы Серіктестер бөлімінде.',
+ 'Instagram үшін сайт, Android, iPhone, TikTok және YouTube сілтемелері кезекпен дайын. Дүкенге арналған шарттар сайттағы Серіктестер бөлімінде. Жүргізуші тіркеу сілтемесі қолданылмайды.',
  'TikTok үшін қазір kk-bio.txt және kk-bio-no-website.txt Instagram @zakup.ai профиліне бағыттайды. Website өрісі қолжетімсіз болғандықтан profileLinks бос; болашақ сайт сілтемесі profileLinksWhenWebsiteAvailable ішінде. Өріс ашылып тексерілгенде config/profile-kit.json арқылы режимді өзгертіп, жинақты қайта жасаңыз.',
  'YouTube-та сайт бірінші, одан кейін қосымшалар, каталог, тіркелу, серіктестер және басқа әлеуметтік желілер қойылады.',
  '256×256 PNG — сайттағы түпнұсқа логотиптің өзгермеген көшірмесі. Үш платформада бір файлды жүктеп, дөңгелек қиылуын тексеріңіз; бұл жаңадан салынған немесе үлкейтілген логотип емес.',

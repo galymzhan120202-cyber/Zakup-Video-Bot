@@ -1,3 +1,4 @@
+import {assertDriverAdvice} from '../src/content-policy.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {readLibrary,productionTopic} from '../src/production.mjs';
@@ -7,6 +8,7 @@ const topics=await readLibrary('prepared-content'),maxima={instagram:0,tiktok:0,
 let variants=0;
 for(const source of topics)for(const hook of source.hooks){
  const topic=productionTopic(source,hook),info={...topic,captionStyle:'profile'};
+ assertDriverAdvice(info);
  for(const platform of ['instagram','tiktok','youtube']){
   const text=publicationDescription(info,{platform});
   assert.ok(text.startsWith(captionText(hook.screen)));assert.doesNotMatch(text,/https?:\/\/|utm_/);

@@ -40,7 +40,7 @@ export function assignHooks(topic,definition,bank,audiences){
   const payoff=definition?.checks?.[lang]?.[h.focus]||topic.scenes[payoffScene].narration;
   assert.ok(topic.scenes[payoffScene].narration.includes(payoff),'Hook payoff missing from script');
   const firstShot=topic.audience==='seller'?(kk?'Дүкенге арналған тақырып пен тауар, баға, қалдық карточкасын көрсетіңіз.':'Покажите заголовок для магазина и карточку товара, цены, остатка.'):
-   topic.audience==='driver'?(kk?'Жүргізушіге арналған тақырып пен көлік деректері немесе қосылу кезеңдерін көрсетіңіз.':'Покажите заголовок для водителя и данные машины или этапы подключения.'):
+   topic.audience==='driver'?(kk?'Жеткізу тақырыбын және жүк, бағыт немесе қабылдау туралы нақты кеңесті көрсетіңіз.':'Покажите тему доставки и конкретный совет о грузе, маршруте или приёмке.'):
    (kk?'Нақты тауарды немесе санатты hook-пен бірге көрсетіңіз. Атауын қосымша жолға қойыңыз.':'Покажите реальный товар или категорию вместе с hook. Название вынесите во вторую строку.');
   const context=topic.product?.name||definition?.label?.[lang]||topic.title;
   return {

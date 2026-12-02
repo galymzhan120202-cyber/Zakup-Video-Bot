@@ -1,0 +1,45 @@
+name: Review delivery advice and refresh profile materials
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/build-profile-kit.mjs
+      - run: node scripts/build-profile-kit.mjs --check
+      - run: node scripts/build-content-library.mjs
+      - run: node scripts/check-daily-captions.mjs
+      - run: node scripts/check-production.mjs
+        env:
+          CHECK_AUDIENCE: driver
+      - name: Package current content materials
+        run: zip -q -r ../zakup-content-library.zip .
+        working-directory: prepared-content
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: delivery-content-review
+          path: |
+            profile-kit/
+            output/
+            prepared-content/COUNTS.json
+          if-no-files-found: error
+      - name: Save updated materials on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: delivery-advice-${{ github.run_id }}
+        run: |
+          gh release create "$TAG" zakup-content-library.zip \
+            --target main --title "Zakup — delivery advice without driver registration" \
+            --notes "Updated Kazakh/Russian delivery scripts, hooks, captions and source assets. No driver recruitment. No voice requests or social posts were made by this review." \
+            --latest=false
