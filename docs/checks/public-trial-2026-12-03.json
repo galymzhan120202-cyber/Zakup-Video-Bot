@@ -1,0 +1,47 @@
+{
+  "release": "auto-reviewed-96a9ce12a1873cdd1e36",
+  "sha256": "96a9ce12a1873cdd1e36b24eec977a8240a378fe9a748c5603cf4bea5f005e36",
+  "mode": "status",
+  "checkedAt": "2026-12-02T20:54:22.904Z",
+  "publishAt": "2026-12-02T20:47:32.664Z",
+  "bufferPublishAt": "2026-12-02T20:52:09.000Z",
+  "instagramCollaborators": [
+    "zakupkz_official"
+  ],
+  "youtube": {
+    "id": "BSkMeMbikQ4",
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "processingStatus": "succeeded",
+    "url": "https://www.youtube.com/watch?v=BSkMeMbikQ4"
+  },
+  "buffer": {
+    "instagram": {
+      "id": "6b1083d2163497a811dbf6f0",
+      "status": "sent",
+      "url": "https://www.instagram.com/reel/DgddLrTBScK/",
+      "schedulingType": "automatic",
+      "metadata": {
+        "__typename": "InstagramPostMetadata",
+        "collaborators": [
+          "zakupkz_official"
+        ],
+        "type": "reel",
+        "shouldShareToFeed": true
+      },
+      "error": null
+    },
+    "tiktok": {
+      "id": "6b1083d5163497a811dbf84b",
+      "status": "sent",
+      "url": "https://tiktok.com/@zakupai/video/7714811755494690054",
+      "schedulingType": "automatic",
+      "metadata": {
+        "__typename": "TiktokPostMetadata"
+      },
+      "error": null
+    }
+  },
+  "allLive": true,
+  "collaboratorAcceptance": "Must be accepted by zakupkz_official in Instagram; metadata alone does not prove acceptance."
+}
