@@ -28,6 +28,7 @@ export class BufferClient {
   async channels(){return (await this.query('{account {organizations {id name}}}')).account.organizations;}
   async channel(id){return (await this.query('query($input:ChannelInput!){channel(input:$input){id name service organizationId scopes allowedActions isDisconnected isLocked isQueuePaused metadata {__typename ... on InstagramMetadata {defaultToReminders}}}}',{input:{id}})).channel;}
   async get(id){return (await this.query(`query($input:PostInput!){post(input:$input){${fields}}}`,{input:{id}})).post;}
+  async getDetails(id){return (await this.query(`query($input:PostInput!){post(input:$input){${fields} error {message supportUrl} metadata {__typename ... on InstagramPostMetadata {collaborators type shouldShareToFeed}}}}`,{input:{id}})).post;}
   async findPosts(organizationId,channelId,text,dueAt){
     let after=null;const matches=[];
     for(let page=0;page<100;page++){

@@ -1,3 +1,4 @@
+import {publicationDescription,captionText} from '../src/descriptions.mjs';
 import fs from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -28,11 +29,14 @@ async function status(record,{force=false}={}){
  if(!force&&Date.parse(job.bufferPublishAt||job.publishAt)>Date.now()-5*60000)return null;
  if(!force&&job.delivery?.checkedAt&&Date.now()-Date.parse(job.delivery.checkedAt)<15*60000)return null;
  const row={release:job.release,sha256:job.sha256,publishAt:job.publishAt,checkedAt:new Date().toISOString(),youtube:null,buffer:{}};
- if(job.youtube.videoId)row.youtube=await checkVideo(cfg,job.youtube.videoId);
+ if(job.youtube.videoId){row.youtube=await checkVideo(cfg,job.youtube.videoId,{includeDescription:true});assert.equal(row.youtube.description,publicationDescription(job.info,{platform:'youtube'}),'YouTube description differs from saved caption');}
  for(const [p,r]of Object.entries(job.social)){
-  const post=await reconcileBuffer(client,r);
+  const found=r.postId?{id:r.postId}:await reconcileBuffer(client,r);
+  const post=await client.getDetails(found.id);
+  assert.equal(post.channelId,r.channelId);assert.equal(post.schedulingType,'automatic');assert.equal(post.text,r.text,'Published caption differs from saved text');
+  if(p==='instagram')assert.deepEqual(post.metadata?.collaborators,job.instagramCollaborators,'Instagram collaborator metadata differs from request');
   Object.assign(r,{postId:post.id,status:post.status,externalLink:post.externalLink});
-  row.buffer[p]={id:post.id,status:post.status,url:post.externalLink,schedulingType:post.schedulingType};
+  row.buffer[p]={id:post.id,status:post.status,url:post.externalLink,schedulingType:post.schedulingType,text:post.text,captionMatches:true,metadata:post.metadata,error:post.error};
   if(post.status==='error')state.dailyHold='Buffer publication failed for '+p+'; inspect the existing post '+post.id;
  }
  if(row.youtube?.processingStatus==='failed'||['failed','rejected','deleted'].includes(row.youtube?.uploadStatus))state.dailyHold='YouTube processing failed; inspect existing upload';
@@ -91,6 +95,7 @@ async function run(){
   }
   const kit=await loadRelease(cfg,record.release);
   kit.info.captionStyle='profile';
+  kit.info.captions.threads=captionText(kit.info.captions.threads);
   if(!record.sha256){
    assert.ok(!state.jobs[kit.sha256],'This video already has a publishing receipt; no duplicate created');
    record.sha256=kit.sha256;await save();
