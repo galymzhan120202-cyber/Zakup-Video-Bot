@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "displayName": "Zakup AI",
+  "defaultLanguage": "kk",
+  "logoSource": "assets/brand/zakup-mark.png",
+  "languages": [
+    "kk",
+    "ru"
+  ],
+  "linkLabels": {
+    "website": {
+      "kk": "Zakup сайты",
+      "ru": "Сайт Zakup"
+    },
+    "catalog": {
+      "kk": "Материалдар каталогы",
+      "ru": "Каталог материалов"
+    },
+    "registration": {
+      "kk": "Zakup-қа тіркелу",
+      "ru": "Регистрация в Zakup"
+    },
+    "android": {
+      "kk": "Android — Google Play",
+      "ru": "Android — Google Play"
+    },
+    "ios": {
+      "kk": "iPhone — App Store",
+      "ru": "iPhone — App Store"
+    },
+    "seller": {
+      "kk": "Дүкенді қосу",
+      "ru": "Подключить магазин"
+    },
+    "driver": {
+      "kk": "Жүргізуші болып қосылу",
+      "ru": "Подключиться водителем"
+    },
+    "instagram": {
+      "kk": "Instagram",
+      "ru": "Instagram"
+    },
+    "tiktok": {
+      "kk": "TikTok",
+      "ru": "TikTok"
+    },
+    "youtube": {
+      "kk": "YouTube",
+      "ru": "YouTube"
+    }
+  },
+  "platforms": {
+    "instagram": {
+      "bioBudget": 150,
+      "profileLinkOrder": [
+        "website",
+        "android",
+        "ios",
+        "tiktok",
+        "youtube"
+      ],
+      "bio": {
+        "kk": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nСайт пен қосымшалар төменде ↓",
+        "ru": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nСайт и приложения — по ссылкам ниже ↓"
+      },
+      "noWebsiteBio": {
+        "kk": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nprozakup.com.kz",
+        "ru": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nprozakup.com.kz"
+      }
+    },
+    "tiktok": {
+      "bioBudget": 80,
+      "profileLinkOrder": [
+        "website"
+      ],
+      "bio": {
+        "kk": "Құрылыс • дүкен • жүк жеткізу\nZakup-қа қосылыңыз ↓",
+        "ru": "Материалы • магазины • доставка\nПрисоединяйтесь к Zakup ↓"
+      },
+      "noWebsiteBio": {
+        "kk": "Құрылыс • дүкен • жүк жеткізу\nprozakup.com.kz",
+        "ru": "Материалы • магазины • доставка\nprozakup.com.kz"
+      }
+    },
+    "youtube": {
+      "bioBudget": 1000,
+      "profileLinkOrder": [
+        "website",
+        "android",
+        "ios",
+        "catalog",
+        "registration",
+        "seller",
+        "driver",
+        "instagram",
+        "tiktok"
+      ],
+      "bio": {
+        "kk": "Zakup AI — құрылыс материалдары мен жеткізу туралы арна.\n\nМатериалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.\nСатып алушылар — каталогтан материал қараңыз.\nДүкендер — Zakup-қа қосылу шарттарымен танысыңыз.\nЖүк көлігі жүргізушілері — серіктес болуға өтінім беріңіз.\n\nПайдалы видеолар үшін арнаға жазылыңыз!",
+        "ru": "Zakup AI — канал о строительных материалах и доставке.\n\nКороткие советы по выбору материалов, сравнению предложений и планированию доставки.\nПокупателям — каталог материалов.\nМагазинам — условия подключения к Zakup.\nВодителям грузовых машин — заявка на сотрудничество.\n\nПодписывайтесь на полезные видео!"
+      },
+      "descriptionLinkOrder": [
+        "website",
+        "android",
+        "ios",
+        "seller",
+        "driver",
+        "instagram",
+        "tiktok"
+      ]
+    }
+  },
+  "clientLinkOrder": [
+    "website",
+    "android",
+    "ios",
+    "catalog",
+    "registration",
+    "seller",
+    "driver",
+    "instagram",
+    "tiktok",
+    "youtube"
+  ],
+  "usage": {
+    "instagram": "Биода қысқа таныстыру; нақты URL-дер Links өрісінде. Қосылу шарттары негізгі сайттағы Серіктестер бөлімінде.",
+    "tiktok": "Website өрісі қолжетімді болса негізгі сайтты орнату. Болмаса noWebsiteBio пайдалану; басылатын сілтеме бар деп айтпау. Native social fields тек интерфейсте қолжетімді болса толтырылады.",
+    "youtube": "Сипаттаманы және бөлек Links тізімін толтыру; қазақша негізгі нұсқа, орысша аударма. Бірінші сілтеме — сайт."
+  },
+  "sourceDocs": [
+    "https://support.google.com/youtube/answer/2657964?hl=en",
+    "https://support.tiktok.com/en/getting-started/setting-up-your-profile/linking-another-social-media-account",
+    "https://support.buffer.com/articles/connecting-your-instagram-account-to-buffer-n9Ad6veXsu"
+  ]
+}

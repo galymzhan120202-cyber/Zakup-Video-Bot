@@ -1,0 +1,45 @@
+{
+  "checkedDate": "2026-12-02",
+  "method": "Read-only public HTTP GET; no login, installation, registration or account changes.",
+  "website": {
+    "url": "https://prozakup.com.kz/",
+    "httpStatus": 200,
+    "appStoreReferencePresent": true,
+    "googlePlayReferencePresent": true
+  },
+  "routes": [
+    {
+      "url": "https://prozakup.com.kz/catalog/",
+      "httpStatus": 200
+    },
+    {
+      "url": "https://prozakup.com.kz/login/?next=/catalog/",
+      "httpStatus": 200
+    },
+    {
+      "url": "https://prozakup.com.kz/partners/",
+      "httpStatus": 200,
+      "sellerAnchorPresent": true,
+      "driverAnchorPresent": true
+    },
+    {
+      "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532",
+      "httpStatus": 200,
+      "title": "ZAKUP.KZ App - App Store"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=kz.zakup.app",
+      "httpStatus": 200
+    }
+  ],
+  "socialProfiles": {
+    "source": "config/channels.json",
+    "identityEvidence": "docs/SOCIAL_AUTOMATION.md records Buffer account verification and YouTube OAuth channel verification on 2026-12-02.",
+    "liveBrowserProfileEditChecked": false
+  },
+  "limitations": [
+    "HTTP 200 is not a mobile installation test.",
+    "Profile Website/Links field availability must be checked in each actual account.",
+    "This kit has not been applied to live profiles."
+  ]
+}
