@@ -79,12 +79,13 @@ export async function authorize(config) {
   const expected=pinnedChannel(config),client=await clientSettings(config);
   const verifier=randomBytes(48).toString('base64url'),state=randomBytes(24).toString('base64url');
   const challenge=createHash('sha256').update(verifier).digest('base64url');
-  let resolveCode,rejectCode;
+  let resolveCode,rejectCode,authorizationURL;
   const codePromise=new Promise((resolve,reject)=>{resolveCode=resolve;rejectCode=reject;});
   // Attach a rejection handler before waiting for browser input.
   codePromise.catch(()=>{});
   const server=http.createServer((req,res)=>{
     const url=new URL(req.url,'http://127.0.0.1');
+    if(req.method==='GET'&&url.pathname==='/start'&&authorizationURL){res.writeHead(302,{Location:authorizationURL,'Cache-Control':'no-store'});res.end();return;}
     if(req.method!=='GET'||url.pathname!=='/callback'){res.writeHead(404);res.end();return;}
     const supplied=Buffer.from(url.searchParams.get('state')||''),expectedState=Buffer.from(state);
     if(supplied.length!==expectedState.length || !timingSafeEqual(supplied,expectedState)){res.writeHead(400);res.end('Invalid OAuth state.');return;}
@@ -99,7 +100,8 @@ export async function authorize(config) {
   const url=new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.search=new URLSearchParams({client_id:client.client_id,redirect_uri:redirect,response_type:'code',scope:SCOPES.join(' '),
     access_type:'offline',prompt:'consent',state,code_challenge:challenge,code_challenge_method:'S256'}).toString();
-  console.log('Open this link in your browser and choose the intended YouTube channel:\n'+url);
+  authorizationURL=url.toString();
+  console.log('Open this local link in your browser and choose the intended YouTube channel:\nhttp://127.0.0.1:'+server.address().port+'/start');
   const timeout=setTimeout(()=>rejectCode(new Error('YouTube connection timed out. Run youtube-auth again.')),600000);
   try {
     const code=await codePromise;
