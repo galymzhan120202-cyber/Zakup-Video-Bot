@@ -115,6 +115,10 @@ async function run(){
 try{await run();}
 catch(error){report.status='error';report.error=error.name==='TypeError'?'Network request failed; saved receipts retained':error.message;process.exitCode=1;}
 finally{
+ const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Almaty',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ report.dailyEnabled=process.env.ZAKUP_PUBLISH_ENABLED==='true';
+ report.dailyCount={date:localDay,reservedOrPublished:publicationsOnDay(state.jobs,localDay),cap:2};
+ report.schedule={timeZone:'Asia/Almaty',times:['14:30','20:30']};
  report.hold=state.dailyHold||null;
  await fs.writeFile('output/daily-publication.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));
