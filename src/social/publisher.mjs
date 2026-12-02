@@ -18,7 +18,7 @@ export function postInput(job,platform,channelId,url,{draft=false}={}){
  assert(['instagram','tiktok'].includes(platform),'Unsupported Buffer platform');
  const text=buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
- return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:job.publishAt,saveToDraft:draft,aiAssisted:true,
+ return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:job.publishAt,saveToDraft:draft,needsApproval:false,aiAssisted:true,
  metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
 }
 export async function reconcileBuffer(client,receipt){

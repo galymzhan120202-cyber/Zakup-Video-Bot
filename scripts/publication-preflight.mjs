@@ -25,8 +25,8 @@ if(state){
   const c=(await client.query('query($input:ChannelInput!){channel(input:$input){id name service type externalLink scopes allowedActions isDisconnected isLocked isQueuePaused metadata {__typename ... on InstagramMetadata {defaultToReminders}}}}',{input:{id}})).channel;
   assert(c.id===id&&c.service===platform&&!c.isDisconnected&&!c.isLocked&&!c.isQueuePaused,'Channel is unavailable or paused: '+platform);
   const collaborators=instagramCollaborators();
-  report.checks[platform]={id:c.id,name:c.name,service:c.service,connected:true};
-  if(platform==='instagram')report.checks.collaboration={usernames:collaborators,connection:instagramConnection(c),invitationAcceptance:'pending-until-published'};
+  report.checks[platform]={id:c.id,name:c.name,service:c.service,type:c.type,scopes:c.scopes,allowedActions:c.allowedActions,connected:true};
+  if(platform==='instagram')report.checks.collaboration={usernames:collaborators,connection:instagramConnection(c),facebookRequired:false,invitationAcceptance:'pending-until-published'};
   assertAutomaticChannel(c,{platform,collaborators});
   return {id:c.id,name:c.name,service:c.service,type:c.type,url:c.externalLink,allowedActions:c.allowedActions,scopes:c.scopes,automatic:!c.metadata?.defaultToReminders};
  });

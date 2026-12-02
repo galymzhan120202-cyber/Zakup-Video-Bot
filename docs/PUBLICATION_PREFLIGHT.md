@@ -1,27 +1,26 @@
 # One-video publication check
 
-The requested trial targets Instagram @zakup.ai with collaborator @zakupkz_official, TikTok @zakupai and the Zakup AI YouTube channel. Public posting stays paused while the checks below are incomplete.
+The trial targets Instagram @zakup.ai with collaborator @zakupkz_official, TikTok @zakupai and the Zakup AI YouTube channel. Daily generation and publishing remain paused; a manual trial requires explicit operator intent.
 
-## Verified on 2026-12-02 UTC
+## Corrected Instagram check — 2026-12-02 UTC
 
-- YouTube: correct channel, refresh token works, earlier private video processed successfully.
-- TikTok: connected, automatic publishing scope present.
-- Cloudinary: authenticated ping succeeded.
-- Existing smoke test: private YouTube video plus Instagram/TikTok drafts verified.
-- Caption/layout review: all 6,144 hook variants / 18,432 platform captions passed. The hook precedes the notice; every feature fact and the website/app links are retained.
+An earlier local guard incorrectly required Facebook Login for collaborators. The current Buffer documentation explicitly supports collaborators with Instagram Login too. A reported `instagram-login` connection is not itself a blocker.
 
-## Current blocker
+[Buffer: connecting Instagram and supported features](https://support.buffer.com/en-us/articles/connecting-your-instagram-account-to-buffer-n9Ad6veXsu)
+[Buffer: collaborators](https://support.buffer.com/en-us/articles/scheduling-instagram-posts-reels-stories-and-notifications-3XA98S9Q5p)
+[API collaborators field](https://developers.buffer.com/types/InstagramPostMetadataInput.html)
 
-Instagram is connected to Buffer using Instagram Login. Buffer requires a Professional Instagram account connected through a linked Facebook Page to invite collaborators.
+The corrected guard checks the connected/unlocked/unpaused channel, the actor's scheduling permission, automatic mode, and the actual Instagram content-publishing scope (Instagram Login or Facebook Login). Missing publishing permission still blocks all uploads before an external post is created. TikTok must have `video.publish`.
 
-Use **Link Account to Facebook** on the existing Instagram channel in Buffer. The Instagram account must be linked to its own Facebook Page and the connecting person must have full control of that Page. Complete the Facebook authorization with the required permissions.
+Facebook remains relevant for features such as locations and music from Instagram's library, which this narrated Reel does not request. Preserve the existing Buffer channel and its history.
 
-Keep the existing Buffer channel; removing and re-adding it can change its ID and disrupt saved receipts. Buffer states that drafts and scheduled posts stay in place when using Link Account to Facebook.
+## Verified
 
-[Official connection instructions](https://support.buffer.com/en-us/articles/getting-instagram-advanced-analytics-and-locations-facebook-authorization-required-acaC8V633l)
+- Correct YouTube channel and working offline authorization; earlier private video processed successfully.
+- TikTok connected with automatic-publishing permission; Cloudinary authenticated ping succeeds.
+- Existing smoke: private YouTube video and Instagram/TikTok drafts.
+- 6,144 hook variants / 18,432 platform captions checked; hook, feature facts and website/app links retained.
 
-After linking, rerun `publication-preflight.yml`. The publisher itself also checks the Instagram connection before any YouTube upload or Buffer post, so this known blocker cannot cause a partial cross-platform trial.
-
-A successful preflight does not promise acceptance of the collaborator invitation: @zakupkz_official must accept it, and the platforms can still report processing/rate errors at submission. The latest check created no public post and sent no collaborator invitation.
+Run `publication-preflight.yml` to obtain current connection evidence. It creates no public posts or collaborator invitations. Final platform processing and invitation acceptance can only be confirmed after submission. @zakupkz_official must accept the Instagram invitation.
 
 [Caption examples](DESCRIPTION_EXAMPLES.md) · [Retry/recovery behavior](RELIABILITY.md)
