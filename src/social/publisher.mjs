@@ -3,7 +3,7 @@ import {bufferTargetsForJob} from './targets.mjs';
 import {prepareThreadsVideo} from './threads-media.mjs';
 import {trialPublicationTime,samePublicationTime} from './trial.mjs';
 import {assertAutomaticChannel} from './capabilities.mjs';
-import {buildDescription,requireSocialLinks} from '../descriptions.mjs';
+import {buildDescription,publicationDescription,requireSocialLinks} from '../descriptions.mjs';
 import channelsConfig from '../../config/channels.json' with {type:'json'};
 export function instagramCollaborators(values=channelsConfig.instagramCollaborators||[]){
  assert(Array.isArray(values)&&values.length<=5,'Instagram supports at most five collaborators');
@@ -20,7 +20,7 @@ import {uploadVideo,BufferClient} from './buffer.mjs';
 import {verifyPublicMedia} from './media.mjs';
 export function postInput(job,platform,channelId,url,{draft=false}={}){
  assert(['instagram','tiktok','threads'].includes(platform),'Unsupported Buffer platform');
- const text=platform==='threads'?buildThreadsCaption(job.info):buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
+ const text=platform==='threads'?buildThreadsCaption(job.info):publicationDescription(job.info,{platform});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
  return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:new Date(Math.floor(Date.parse(job.bufferPublishAt||job.publishAt)/1000)*1000).toISOString(),saveToDraft:draft,needsApproval:false,aiAssisted:true,
  metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:platform==='tiktok'?{tiktok:{isAiGenerated:true}}:{threads:{type:'post',topic:'Zakup'}},source:'zakup'};

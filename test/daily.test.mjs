@@ -38,3 +38,19 @@ test('manual trial and older public videos count toward the two-video local-day 
  assert.equal(publicationsOnDay(jobs,'2026-12-03'),2);
  assert.equal(publicationsOnDay(jobs,'2026-12-04'),0);
 });
+
+import {publicationDescription} from '../src/descriptions.mjs';
+import {postInput} from '../src/social/publisher.mjs';
+import {uploadMetadata} from '../src/social/youtube.mjs';
+test('public short-video captions remove URL clutter and preserve facts and profile route',()=>{
+ for(const language of ['kk','ru'])for(const platform of ['instagram','tiktok','youtube']){
+  const info={title:'Zakup',language,captionStyle:'profile',captions:{[platform]:'Құрылыс материалы\n• Жеткізу құнын нақтылаңыз.\nhttps://prozakup.com.kz/\nApp Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nGoogle Play: https://play.google.com/store/apps/details?id=kz.zakup.app\n#Zakup'}};
+  const caption=publicationDescription(info,{platform});
+  assert.doesNotMatch(caption,/https?:\/\/|utm_|apps.apple|play.google/);
+  assert.ok(caption.includes('Жеткізу құнын нақтылаңыз.'));
+  assert.ok(caption.endsWith('#Zakup'));
+  if(platform!=='instagram')assert.ok(caption.includes('Instagram')&&caption.includes('@zakup.ai'));
+  const payload=platform==='youtube'?uploadMetadata(info,null,'private').snippet.description:postInput({info,publishAt:'2026-12-10T13:00:00Z'},platform,'id','https://res.cloudinary.com/x/video/upload/a.mp4').text;
+  assert.equal(payload,caption);
+ }
+});

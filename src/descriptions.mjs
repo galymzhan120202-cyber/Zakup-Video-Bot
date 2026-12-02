@@ -48,7 +48,7 @@ export function buildDescription(text,{platform,language,links=channels,strict=f
  return result;
 }
 // Keep the spoken pronunciation in audio; use the brand spelling in captions.
-export const captionText=text=>text.replace(/Закуп(қа|тың|тан|та|пен|ты)(?=$|[^\p{L}])/giu,(_,suffix)=>'Zakup-'+suffix.toLowerCase()).replace(/Закуп(?=$|[^\p{L}])/giu,'Zakup');
+export const captionText=text=>text.replace(/Закуп(тағы|қа|тың|тан|та|пен|ты)(?=$|[^\p{L}])/giu,(_,suffix)=>'Zakup-'+suffix.toLowerCase()).replace(/Закуп(?=$|[^\p{L}])/giu,'Zakup');
 // Caption facts come only from the exact feature narration for this video.
 export function buildTopicDescription(topic,{platform,hook,links=channels,strict=true}={}){
  const kk=topic.language==='kk',selected=hook||topic.hooks?.[0];
@@ -59,4 +59,22 @@ export function buildTopicDescription(topic,{platform,hook,links=channels,strict
  const action=selected?.campaignLinks?.[platform];
  const references=[brand.website,'App Store: '+brand.apps.ios,'Google Play: '+brand.apps.android,action?(topic.scenes.at(-1).action||'Zakup')+': '+action:''].filter(Boolean).join('\n');
  return buildDescription([heading,product,facts.map(t=>'• '+t).join('\n'),follow,references,(topic.tags||[]).map(t=>'#'+t.replace(/\s/g,'')).join(' ')].filter(Boolean).join('\n\n'),{platform,language:topic.language,links,strict});
+}
+
+export function publicationDescription(info,{platform}={}){
+ const full=buildDescription(info.captions?.[platform],{platform,language:info.language,strict:true});
+ if(info.captionStyle!=='profile')return full;
+ const kk=info.language==='kk',lines=stripProfileNotice(full).split('\n'),body=[],tags=[];
+ for(const raw of lines){
+  const line=raw.trim();
+  if(/https?:\/\//.test(line)||/^(Біз басқа желілерде:|Мы также здесь:)$/.test(line))continue;
+  if(/^(?:#[\p{L}\p{N}_]+\s*)+$/u.test(line)){tags.push(line);continue;}
+  body.push(captionText(line));
+ }
+ const notice=platform==='instagram'
+  ?(kk?'Сайт, қосымша және тіркелу сілтемелері — профильде.':'Сайт, приложение и регистрация — по ссылкам в профиле.')
+  :(kk?'Сайт, қосымша және тіркелу сілтемелері — Instagram профилінде: @zakup.ai.':'Сайт, приложение и регистрация — в профиле Instagram: @zakup.ai.');
+ const result=[body.join('\n').replace(/\n{3,}/g,'\n\n').trim(),notice,tags.join(' ')].filter(Boolean).join('\n\n');
+ if(result.length>({instagram:2200,tiktok:4000,youtube:5000}[platform]))throw new Error('Compact description exceeds platform limit');
+ return result;
 }

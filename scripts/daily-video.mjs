@@ -90,6 +90,7 @@ async function run(){
    await save();
   }
   const kit=await loadRelease(cfg,record.release);
+  kit.info.captionStyle='profile';
   if(!record.sha256){
    assert.ok(!state.jobs[kit.sha256],'This video already has a publishing receipt; no duplicate created');
    record.sha256=kit.sha256;await save();
