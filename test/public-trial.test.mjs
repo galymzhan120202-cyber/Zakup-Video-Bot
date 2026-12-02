@@ -14,3 +14,13 @@ test('YouTube returns scheduled time at second precision; only matching seconds 
  assert.equal(samePublicationTime('2026-12-03T00:05:01Z','2026-12-03T00:05:00.664Z'),false);
  assert.equal(samePublicationTime(undefined,'bad'),false);
 });
+
+test('resuming a trial can give Buffer processing time without changing the YouTube schedule',async()=>{
+ const {postInput}=await import('../src/social/publisher.mjs');
+ const job={publishAt:'2026-12-03T00:05:00Z',bufferPublishAt:'2026-12-03T00:10:00Z',instagramCollaborators:['zakupkz_official'],info:{language:'kk',captions:{instagram:'Zakup-қа жазылыңыз.'}}};
+ const input=postInput(job,'instagram','ig','https://res.cloudinary.com/a/video/upload/x.mp4');
+ assert.equal(input.dueAt,'2026-12-03T00:10:00.000Z');
+ assert.equal(job.publishAt,'2026-12-03T00:05:00Z');
+ assert.deepEqual(input.metadata.instagram.collaborators,['zakupkz_official']);
+ assert.equal(input.needsApproval,false);
+});

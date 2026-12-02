@@ -19,7 +19,7 @@ export function postInput(job,platform,channelId,url,{draft=false}={}){
  assert(['instagram','tiktok'].includes(platform),'Unsupported Buffer platform');
  const text=buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
- return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:new Date(Math.floor(Date.parse(job.publishAt)/1000)*1000).toISOString(),saveToDraft:draft,needsApproval:false,aiAssisted:true,
+ return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:new Date(Math.floor(Date.parse(job.bufferPublishAt||job.publishAt)/1000)*1000).toISOString(),saveToDraft:draft,needsApproval:false,aiAssisted:true,
  metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
 }
 export async function reconcileBuffer(client,receipt){
@@ -69,7 +69,7 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
  for(const [platform,channel]of Object.entries(channels)){
   let receipt=job.social[platform];
   if(receipt){const post=await reconcileBuffer(client,receipt);Object.assign(receipt,{postId:post.id,status:post.status});await save();continue;}
-  assert(smoke||Date.parse(job.publishAt)>Date.now()+120000,'Publication slot missed; Buffer creation stopped');
+  assert(smoke||Date.parse(job.bufferPublishAt||job.publishAt)>Date.now()+120000,'Publication slot missed; Buffer creation stopped');
   const input=postInput(job,platform,channel.id,job.hostedMedia.url,{draft:smoke});
   receipt=job.social[platform]={intent:true,status:'uncertain',channelId:channel.id,organizationId:channel.organizationId,text:input.text,dueAt:input.dueAt};
   await save(); // An external mutation is never attempted without a durable intent.
