@@ -1,0 +1,25 @@
+name: Verify all daily platform captions
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/build-content-library.mjs
+      - run: node scripts/check-daily-captions.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-caption-review
+          path: output/daily-caption-review.json
+          if-no-files-found: error
