@@ -8,7 +8,7 @@ import {publish,reconcileBuffer} from '../src/social/publisher.mjs';
 import {assert} from '../src/social/util.mjs';
 const cfg=config(),mode=process.argv[2]||'check';
 async function main(){
- assert(['auth','check','buffer-check','verify-kit','smoke','publish','status'].includes(mode),'Unknown social command');
+ assert(['auth','check','buffer-check','verify-kit','youtube-smoke','smoke','publish','status'].includes(mode),'Unknown social command');
  if(mode==='buffer-check'){
   const client=new BufferClient(cfg.credentials.bufferToken),channels=[];
   for(const [platform,id]of Object.entries(cfg.buffer.channels)){
@@ -45,10 +45,11 @@ async function main(){
    if(job.smoke&&job.youtube.check?.processingStatus==='succeeded'&&job.youtube.check.privacyStatus==='private'&&['instagram','tiktok'].every(p=>job.social[p]?.postId&&job.social[p].status==='draft')){state.smokeVerified=true;await save();}
   }
  }else{
-  const pending=Object.values(state.jobs).find(j=>j.smoke===(mode==='smoke')&&(!j.youtube.videoId||['instagram','tiktok'].some(p=>!j.social[p]?.postId)));
+  const isSmoke=['smoke','youtube-smoke'].includes(mode);
+  const pending=Object.values(state.jobs).find(j=>j.smoke===isSmoke&&(!j.youtube.videoId||['instagram','tiktok'].some(p=>!j.social[p]?.postId)));
   const kit=await loadRelease(cfg,pending?.release||process.env.SOCIAL_RELEASE_TAG);
   if(mode==='publish'&&state.jobs[kit.sha256]?.smoke){console.log('Latest video reserved for smoke test; waiting for a new production video');return;}
-  await publish({state,kit,config:cfg,save,smoke:mode==='smoke',client});
+  await publish({state,kit,config:cfg,save,smoke:isSmoke,youtubeOnly:mode==='youtube-smoke',client});
  }
  const report=Object.values(state.jobs).map(j=>({sha256:j.sha256,release:j.release,test:j.smoke,publishAt:j.publishAt,youtube:j.youtube.videoId||null,processing:j.youtube.check?.processingStatus,buffer:Object.fromEntries(Object.entries(j.social).map(([p,r])=>[p,{id:r.postId||null,status:r.status}]))}));
  console.log(JSON.stringify(report,null,2));

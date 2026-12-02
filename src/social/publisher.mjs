@@ -20,7 +20,8 @@ export async function reconcileBuffer(client,receipt){
  if(!matches.length)throw new Error('Buffer outcome uncertain; no new post created. Inspect channel history.');
  assert(matches[0].schedulingType==='automatic','Buffer post is not automatic');return matches[0];
 }
-export async function publish({state,kit,config,save,smoke=false,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia}){
+export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia}){
+ assert(!youtubeOnly||smoke,'YouTube-only mode is restricted to private smoke tests');
  assert(smoke||config.enabled,'Publishing is disabled');
  assert(smoke||state.smokeVerified===true,'Complete and verify a private/draft smoke test before enabling publication');
  let job=state.jobs[kit.sha256];
@@ -45,6 +46,7 @@ export async function publish({state,kit,config,save,smoke=false,client=new Buff
  assert(!['failed','rejected','deleted'].includes(job.youtube.check.uploadStatus)&&job.youtube.check.processingStatus!=='failed','YouTube processing failed');
  if(smoke)assert(job.youtube.check.privacyStatus==='private','Smoke video must remain private');
  if(!smoke&&Date.parse(job.publishAt)>Date.now())assert(job.youtube.check.privacyStatus==='private'&&Date.parse(job.youtube.check.publishAt)===Date.parse(job.publishAt),'YouTube did not confirm the requested schedule');
+ if(youtubeOnly)return job;
  if(!job.hostedMedia){job.hostedMedia=await upload(kit.file,config.credentials,{expectedHash:kit.sha256});await save();}
  assert(job.hostedMedia.sha256===kit.sha256,'Hosted media does not match video');
  await verifyMedia(job.hostedMedia.url,kit.sha256);

@@ -8,7 +8,7 @@ on:
         type: choice
         description: Check connections, private/draft smoke test, publish, or reconcile receipts
         default: check
-        options: [check, buffer-check, smoke, publish, status]
+        options: [check, buffer-check, youtube-smoke, smoke, publish, status]
       initialize:
         type: boolean
         default: false
