@@ -112,7 +112,7 @@ export async function authorize(config) {
     requireScopes(data);
     const channel=await verifyChannel(data.access_token,expected);
     await writeJSON(path.resolve(HERE,config.youtube.tokenFile),{...data,channelId:channel.id,expiresAt:Date.now()+Number(data.expires_in||3600)*1000});
-    console.log('Connected: '+channel.title+' ('+channel.id+'). Set youtube.enabled=true when you want scheduled publishing.');
+    console.log('Connected: '+channel.title+' ('+channel.id+'). Save the token as an Actions Secret and run renew-auth for an existing installation.');
   } finally {clearTimeout(timeout);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 }
 export function uploadURL(value) {

@@ -1,16 +1,16 @@
 # Zakup social publishing
 
-Code is implemented; live activation requires the credential setup and successful smoke test below. Production servers are not used or changed. Generation continues at 09:17 Asia/Almaty. A separate GitHub Actions worker runs at 10:47, schedules one verified release for `ZAKUP_PUBLISH_TIME` (default 18:00 Asia/Almaty), and runs with concurrency group `zakup-social-publishing`. GitHub schedules may be delayed. If the selected slot is too close, a new job uses the next day. An in-flight upload never silently changes slots.
+Daily automation was enabled on December 2, 2026 after the private/draft smoke test and Production OAuth renewal passed. Production servers are not used or changed. Generation continues at 09:17 Asia/Almaty. A separate GitHub Actions worker runs at 10:47, schedules one verified release for `ZAKUP_PUBLISH_TIME` (default 18:00 Asia/Almaty), and runs with concurrency group `zakup-social-publishing`. GitHub schedules may be delayed. If the selected slot is too close, a new job uses the next day. An in-flight upload never silently changes slots.
 
 ## Accounts checked in the owner's browser on 2026-12-02
 
 | Platform | Account | Pinned ID | Observed state |
 |---|---|---|---|
-| YouTube | @ZakupAiYT / Zakup Ai | UC71FKcCk0X_i7nfBGZ0IrJQ | Owner's channel/Studio links agree; API verification still required |
+| YouTube | @ZakupAiYT / Zakup Ai | UC71FKcCk0X_i7nfBGZ0IrJQ | API channel check, forced token refresh, private upload and processing passed |
 | Instagram | zakup.ai | 6b0fdd3f8541f09ecb198887 | Connected in Buffer; Reel composer shows Automatic |
 | TikTok | zakupai | 6b0fdd708541f09ecb1989c5 | Connected in Buffer; composer shows Automatic |
 
-Buffer email verification was completed by the owner. `BUFFER_API_TOKEN` is now saved in Actions Secrets. The live read-only `buffer-check` passed for both pinned channels: https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46855612076 . Google Cloud is signed in as the Zakup account; project `gen-lang-client-0961589935` now has a completed Google Auth Platform configuration; YouTube Data API v3 is not yet enabled. The Desktop client form is prepared as `Zakup Video Bot Desktop` and awaits creation. No OAuth tokens have been issued by this work yet.
+Buffer email verification was completed by the owner. `BUFFER_API_TOKEN` is now saved in Actions Secrets. The live read-only `buffer-check` passed for both pinned channels: https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46855612076 . Google Cloud project `gen-lang-client-0961589935` has YouTube Data API v3 enabled, Desktop client `Zakup Video Bot Desktop`, and OAuth publishing status In production. The owner reauthorized in Production; forced refresh and channel verification passed in Actions run 46860235601. The renewed token is saved in Actions Secrets and the separate encrypted checkpoint. Google still shows the unverified-app consent warning; Production status is not Google verification.
 
 Instagram automatic publishing requires a Professional (Business or Creator) account. The observed Automatic Reel option confirms availability in Buffer; the exact Business/Creator subtype was not inspected. Notify Me is never considered a completed integration.
 
@@ -53,7 +53,8 @@ Each file SHA-256 owns one job. Target channels are pinned in that job. The work
 - On December 2, 2026, the real OAuth forced refresh verified Zakup Ai and the pinned channel. Private video `l9tIwXwwreI` finished processing successfully. [YouTube smoke run](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46857556124).
 - Cloudinary environment `n39njq20` successfully hosted the verified MP4; the worker anonymously downloaded it and matched its hash. Credentials are stored in Actions Secrets. [Full smoke run](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46859165443).
 - Instagram `zakup.ai` draft `6b0fefac52e309830763a533` and TikTok `zakupai` draft `6b0fefaf7118f07589831061` were created. Both composers displayed Automatic, attached video previews, AI disclosure, and the correct platform-specific website/store/partner links. Instagram displayed Reel and Share to Feed.
-- Public automation remains disabled pending Google OAuth Production confirmation and renewed authorization. The Google Branding fields use the existing Zakup website/privacy/terms pages; no production website changes were made. Public scheduled delivery has not yet been tested.
+- Public automation is enabled (`ZAKUP_PUBLISH_ENABLED=true`). The smoke gate was verified by status run 46859455703; Production OAuth renewal passed in run 46860235601. The Google Branding fields use the existing Zakup website/privacy/terms pages; no production website changes were made. Public scheduled delivery has not yet been tested.
+- [Activation run](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46860419272) succeeded and skipped the test-reserved video without duplication. The first new daily release is expected on December 3; if generation and quality checks pass, the worker will schedule it for 18:00 Asia/Almaty. Actual public delivery remains to be observed after that slot.
 
 ## Official references
 
