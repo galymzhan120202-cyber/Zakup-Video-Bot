@@ -96,5 +96,6 @@
     }
   },
   "fieldGuidance": "Биода қысқа таныстыру; нақты URL-дер Links өрісінде. Қосылу шарттары негізгі сайттағы Серіктестер бөлімінде.",
-  "applicationStatus": "prepared-not-applied"
+  "applicationStatus": "owner-reported-applied",
+  "applicationNote": "Owner reported adding Instagram profile links; not independently click-tested by this agent."
 }

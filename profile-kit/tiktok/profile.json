@@ -5,11 +5,13 @@
   "website": "https://prozakup.com.kz/",
   "localized": {
     "kk": {
-      "description": "Құрылыс • дүкен • жүк жеткізу\nZakup-қа қосылыңыз ↓",
-      "characters": 50,
+      "description": "Құрылыс материалдары • жеткізу\nСайт сілтемесі Instagram-да: @zakup.ai",
+      "characters": 69,
       "editorialCharacterBudget": 80,
-      "descriptionWhenWebsiteUnavailable": "Құрылыс • дүкен • жүк жеткізу\nprozakup.com.kz",
-      "profileLinks": [
+      "descriptionWhenWebsiteUnavailable": "Құрылыс материалдары • жеткізу\nСайт сілтемесі Instagram-да: @zakup.ai",
+      "profileLinks": [],
+      "descriptionWhenWebsiteAvailable": "Құрылыс • дүкен • жүк жеткізу\nZakup-қа қосылыңыз ↓",
+      "profileLinksWhenWebsiteAvailable": [
         {
           "id": "website",
           "title": "Zakup сайты",
@@ -30,11 +32,13 @@
       ]
     },
     "ru": {
-      "description": "Материалы • магазины • доставка\nПрисоединяйтесь к Zakup ↓",
-      "characters": 57,
+      "description": "Материалы • доставка\nСайт в Instagram: @zakup.ai",
+      "characters": 48,
       "editorialCharacterBudget": 80,
-      "descriptionWhenWebsiteUnavailable": "Материалы • магазины • доставка\nprozakup.com.kz",
-      "profileLinks": [
+      "descriptionWhenWebsiteUnavailable": "Материалы • доставка\nСайт в Instagram: @zakup.ai",
+      "profileLinks": [],
+      "descriptionWhenWebsiteAvailable": "Материалы • магазины • доставка\nПрисоединяйтесь к Zakup ↓",
+      "profileLinksWhenWebsiteAvailable": [
         {
           "id": "website",
           "title": "Сайт Zakup",
@@ -55,6 +59,7 @@
       ]
     }
   },
-  "fieldGuidance": "Website өрісі қолжетімді болса негізгі сайтты орнату. Болмаса noWebsiteBio пайдалану; басылатын сілтеме бар деп айтпау. Native social fields тек интерфейсте қолжетімді болса толтырылады.",
-  "applicationStatus": "prepared-not-applied"
+  "fieldGuidance": "Әзірге Website өрісі жоқ: негізгі био Instagram @zakup.ai профиліне бағыттайды. Қосымшалар мен сайт сілтемелері сол Instagram профилінде. Website қолжетімді болып, сілтеме ашылып тексерілгеннен кейін config/profile-kit.json ішіндегі websiteAvailable мәнін жаңартыңыз. Әлеуметтік желі атауын жазу басылатын сілтеме болатынына кепіл емес.",
+  "applicationStatus": "prepared-not-applied",
+  "websiteAvailable": false
 }

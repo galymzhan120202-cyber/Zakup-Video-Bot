@@ -1,6 +1,6 @@
 # Zakup AI — профиль жинағы
 
-Instagram, TikTok және YouTube профильдеріне арналған бірдей түпнұсқа логотип, қазақша/орысша био және клиент сілтемелері. Бұл файлдар дайын; профильдерге әлі қолданылған жоқ.
+Instagram, TikTok және YouTube профильдеріне арналған бірдей түпнұсқа логотип, қазақша/орысша био және клиент сілтемелері. Бұл файлдар дайын. Профильге енгізу күйі manifest.json ішінде бөлек көрсетілген; иесінің хабарламасы агенттің тексеруімен тең емес.
 
 [Логотипті жүктеу](https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png) · [Агентке арналған manifest.json](manifest.json) · [Барлық сілтемелер](links.json) · [Енгізу тапсырмасы](APPLY-INSTRUCTIONS.md)
 
@@ -26,6 +26,10 @@ Instagram, TikTok және YouTube профильдеріне арналған �
 Профиль: https://www.instagram.com/zakup.ai/
 
 Атау: Zakup AI
+
+Қолданылу күйі: owner-reported-applied
+
+Owner reported adding Instagram profile links; not independently click-tested by this agent.
 
 Қазақша (101 таңба):
 
@@ -53,29 +57,33 @@ Instagram, TikTok және YouTube профильдеріне арналған �
 
 Атау: Zakup AI
 
-Қазақша (50 таңба):
+Қолданылу күйі: prepared-not-applied
+
+Қазақша (69 таңба):
 
 ~~~text
-Құрылыс • дүкен • жүк жеткізу
-Zakup-қа қосылыңыз ↓
+Құрылыс материалдары • жеткізу
+Сайт сілтемесі Instagram-да: @zakup.ai
 ~~~
 
-Орысша (57 таңба):
+Орысша (48 таңба):
 
 ~~~text
-Материалы • магазины • доставка
-Присоединяйтесь к Zakup ↓
+Материалы • доставка
+Сайт в Instagram: @zakup.ai
 ~~~
 
 [tiktok JSON](tiktok/profile.json) · [KK мәтін](tiktok/kk-bio.txt) · [RU мәтін](tiktok/ru-bio.txt)
 
-Website өрісі қолжетімді болса негізгі сайтты орнату. Болмаса noWebsiteBio пайдалану; басылатын сілтеме бар деп айтпау. Native social fields тек интерфейсте қолжетімді болса толтырылады.
+Әзірге Website өрісі жоқ: негізгі био Instagram @zakup.ai профиліне бағыттайды. Қосымшалар мен сайт сілтемелері сол Instagram профилінде. Website қолжетімді болып, сілтеме ашылып тексерілгеннен кейін config/profile-kit.json ішіндегі websiteAvailable мәнін жаңартыңыз. Әлеуметтік желі атауын жазу басылатын сілтеме болатынына кепіл емес.
 
 ### youtube
 
 Профиль: https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ
 
 Атау: Zakup AI
+
+Қолданылу күйі: prepared-not-applied
 
 Қазақша (752 таңба):
 
@@ -127,7 +135,7 @@ TikTok: https://www.tiktok.com/@zakupai
 
 Негізгі тіл — қазақша. Екі тілді қысқа биоға қатар жапсырмаңыз; орысша нұсқа ауыстыруға немесе YouTube аударма өрісіне арналған.
 Instagram үшін сайт, Android, iPhone, TikTok және YouTube сілтемелері кезекпен дайын. Дүкен/жүргізуші қосылуы сайттағы Серіктестер бөлімінде.
-TikTok Website өрісінде негізгі сайтты пайдаланыңыз. Сайтта App Store және Google Play сілтемелері бар. Өріс қолжетімсіз болса bio-no-website мәтінін енгізіп, шектеуді нақты белгілеңіз; жай мәтінді басылатын сілтеме деп есептемеңіз.
+TikTok үшін қазір kk-bio.txt және kk-bio-no-website.txt Instagram @zakup.ai профиліне бағыттайды. Website өрісі қолжетімсіз болғандықтан profileLinks бос; болашақ сайт сілтемесі profileLinksWhenWebsiteAvailable ішінде. Өріс ашылып тексерілгенде config/profile-kit.json арқылы режимді өзгертіп, жинақты қайта жасаңыз.
 YouTube-та сайт бірінші, одан кейін қосымшалар, каталог, тіркелу, серіктестер және басқа әлеуметтік желілер қойылады.
 256×256 PNG — сайттағы түпнұсқа логотиптің өзгермеген көшірмесі. Үш платформада бір файлды жүктеп, дөңгелек қиылуын тексеріңіз; бұл жаңадан салынған немесе үлкейтілген логотип емес.
 Ағымдағы handle/username және channel ID өзгертілмейді. Ақпарат тек тиісті Zakup аккаунтына енгізіледі.
