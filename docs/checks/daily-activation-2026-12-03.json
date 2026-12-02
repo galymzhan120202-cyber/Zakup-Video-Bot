@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-02T22:17:11.171Z",
+  "mode": "run",
+  "status": "outside-publication-window",
+  "receipts": [],
+  "dailyEnabled": true,
+  "dailyCount": {
+    "date": "2026-12-03",
+    "reservedOrPublished": 2,
+    "cap": 2
+  },
+  "schedule": {
+    "timeZone": "Asia/Almaty",
+    "times": [
+      "14:30",
+      "20:30"
+    ]
+  },
+  "hold": null
+}

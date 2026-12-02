@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-02T22:16:04.216Z",
+  "mode": "status",
+  "status": "live",
+  "receipts": [
+    {
+      "release": "auto-25c3b9eb05ac208e49a1",
+      "sha256": "fa664eaf6b744a50b587e4752f1342aaaf296655b55781feb9ae42d8cf693aa8",
+      "publishAt": "2026-12-02T22:13:30.000Z",
+      "checkedAt": "2026-12-02T22:16:05.065Z",
+      "youtube": {
+        "id": "J3XgGwDcVAE",
+        "title": "Дүкеннен құрылыс нысанына жүк тасисыз ба?",
+        "description": "Дүкеннен құрылыс нысанына жүк тасисыз ба?\n\n• Zakup-тағы жүргізуші құрылыс материалдарын дүкеннен тапсырыс мекенжайына жеткізеді.\n• Өтінімде өз көлігіңіз бен жеткізу аудандарыңызды нақты көрсетіңіз.\n• Құжат тексеру және профильді іске қосу кезеңдерінен кейін қосымшада жұмыс істеу тәртібі ашылады.\n\nПайдалы кеңестер үшін Zakup-қа жазылыңыз.\n\nСайт, қосымша және тіркелу сілтемелері — Instagram профилінде: @zakup.ai.\n\n#Zakup #құрылысматериалдары",
+        "privacyStatus": "public",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded",
+        "url": "https://www.youtube.com/watch?v=J3XgGwDcVAE"
+      },
+      "buffer": {
+        "instagram": {
+          "id": "6b1095c76842936700a67586",
+          "status": "sent",
+          "url": "https://www.instagram.com/reel/Dgdmew-sRma/",
+          "schedulingType": "automatic",
+          "text": "Дүкеннен құрылыс нысанына жүк тасисыз ба?\n\n• Zakup-тағы жүргізуші құрылыс материалдарын дүкеннен тапсырыс мекенжайына жеткізеді.\n• Өтінімде өз көлігіңіз бен жеткізу аудандарыңызды нақты көрсетіңіз.\n• Құжат тексеру және профильді іске қосу кезеңдерінен кейін қосымшада жұмыс істеу тәртібі ашылады.\n\nПайдалы кеңестер үшін Zakup-қа жазылыңыз.\n\nСайт, қосымша және тіркелу сілтемелері — профильде.\n\n#Zakup #құрылысматериалдары",
+          "captionMatches": true,
+          "metadata": {
+            "__typename": "InstagramPostMetadata",
+            "collaborators": [
+              "zakupkz_official"
+            ],
+            "type": "reel",
+            "shouldShareToFeed": true
+          },
+          "error": null
+        },
+        "tiktok": {
+          "id": "6b1095cab5555591eda14c32",
+          "status": "sent",
+          "url": "https://tiktok.com/@zakupai/video/7714833287524535573",
+          "schedulingType": "automatic",
+          "text": "Дүкеннен құрылыс нысанына жүк тасисыз ба?\n\n• Zakup-тағы жүргізуші құрылыс материалдарын дүкеннен тапсырыс мекенжайына жеткізеді.\n• Өтінімде өз көлігіңіз бен жеткізу аудандарыңызды нақты көрсетіңіз.\n• Құжат тексеру және профильді іске қосу кезеңдерінен кейін қосымшада жұмыс істеу тәртібі ашылады.\n\nПайдалы кеңестер үшін Zakup-қа жазылыңыз.\n\nСайт, қосымша және тіркелу сілтемелері — Instagram профилінде: @zakup.ai.\n\n#Zakup #құрылысматериалдары",
+          "captionMatches": true,
+          "metadata": {
+            "__typename": "TiktokPostMetadata"
+          },
+          "error": null
+        },
+        "threads": {
+          "id": "6b1095d49a59a87abb2e5e55",
+          "status": "sent",
+          "url": "https://www.threads.com/@zakup.ai/post/Dgdme6yJbLh",
+          "schedulingType": "automatic",
+          "text": "Дүкеннен құрылыс нысанына жүк тасисыз ба?\n\n• Закуптағы жүргізуші құрылыс материалдарын дүкеннен тапсырыс мекенжайына жеткізеді.\n\nZakup-қа жазылыңыз.\n\nhttps://prozakup.com.kz/\nApp Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nGoogle Play: https://play.google.com/store/apps/details?id=kz.zakup.app\n\nAI көмегімен жасалған.",
+          "captionMatches": true,
+          "metadata": {
+            "__typename": "ThreadsPostMetadata"
+          },
+          "error": null
+        }
+      },
+      "allLive": true
+    }
+  ],
+  "hold": null
+}
