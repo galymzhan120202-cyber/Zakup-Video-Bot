@@ -1,3 +1,4 @@
+import {generationReservation,reserveGeneration} from '../src/daily.mjs';
 import {buildThreadsCaption} from '../src/threads-caption.mjs';
 import {AutomationStore} from '../src/automation-store.mjs';
 import {createVoiceGuard,recordFailure,retryAllowed,httpError,readWithRetry} from '../src/reliability.mjs';
@@ -26,10 +27,13 @@ const save=async()=>{await saveJSON(stateFile,state);if(remote)await remote.save
 try{
  const libraryDir='prepared-content',topics=await readLibrary(libraryDir),project=await loadProject();
  const limit=Number(process.env.DAILY_TTS_REQUESTS||8);
- const candidate=chooseCandidate(topics,state,{topicId:process.env.TOPIC||'auto',hookId:process.env.HOOK||'auto'});
- if(!candidate){report.status='library-exhausted';}
+ const slot=process.env.PRODUCTION_SLOT,completedSlot=generationReservation(state,slot);
+ const candidate=completedSlot?null:chooseCandidate(topics,state,{topicId:process.env.TOPIC||'auto',hookId:process.env.HOOK||'auto'});
+ if(completedSlot){report.status='already-complete';report.completed.push(completedSlot);}
+ else if(!candidate){report.status='library-exhausted';}
  else{
   const {topic:source,hook,key}=candidate,tag='auto-'+key.slice(0,20);
+  reserveGeneration(state,slot,candidate);
   state.pending={...state.pending,topicId:source.id,hookId:hook.id,key};
   report.topic=source.id;report.hook=hook.id;report.audience=source.audience;
   await save();
@@ -84,6 +88,6 @@ try{
   (report.topic?'Topic: '+report.topic+' / '+report.hook+'\n\n':'')+
   (report.reason?report.reason+'\n\n':'')+
   report.completed.map(x=>'[Download video]('+x.release+')').join('\n')+
-  '\n\nNo social accounts connected; no social posts sent.\n');
+  '\n\nThis generation step creates the release; publishing is a separate verified step.\n');
  console.log(JSON.stringify(report,null,2));
 }

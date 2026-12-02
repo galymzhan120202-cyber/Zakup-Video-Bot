@@ -31,6 +31,8 @@ export async function checkPublishingLimits(cfg,publishAt,{client=new BufferClie
   assert(!result.pageInfo.hasNextPage&&count+needed<=cap,'Buffer queue has insufficient capacity: '+c.service);
   queue.push({platform:c.service,count,cap});
  }
+ const remaining=Number(client.rateLimits?.['x-ratelimit-remaining']);
+ if(Number.isFinite(remaining))assert(remaining>=20,'Buffer API allowance is too low to complete a publication safely');
  const {cloudName,cloudKey,cloudSecret}=cfg.credentials;
  assert(/^[a-z0-9_-]+$/i.test(cloudName||'')&&cloudKey&&cloudSecret,'Cloudinary credentials missing');
  const response=await readWithRetry(()=>fetchOnce('https://api.cloudinary.com/v1_1/'+cloudName+'/usage',{headers:{Authorization:'Basic '+Buffer.from(cloudKey+':'+cloudSecret).toString('base64')},redirect:'error',signal:AbortSignal.timeout(60000)},fetcher,'Cloudinary'),{service:'Cloudinary'});

@@ -1,7 +1,5 @@
 name: Zakup social publishing
 on:
-  schedule:
-    - cron: '47 5 * * *'
   workflow_dispatch:
     inputs:
       mode:

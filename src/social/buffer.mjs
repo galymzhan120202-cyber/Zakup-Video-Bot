@@ -12,7 +12,7 @@ export class BufferClient {
     const readonly=/^\s*(?:query\b|\{)/.test(query)&&! /\bmutation\b/.test(query);
     const operation=async()=>{
       const response=await fetchOnce('https://api.buffer.com',{method:'POST',headers:{Authorization:'Bearer '+this.token,'Content-Type':'application/json'},body:JSON.stringify({query,variables}),redirect:'error',signal:AbortSignal.timeout(60000)},this.fetcher,'Buffer');
-      this.rateLimits=Object.fromEntries([...response.headers].filter(([k])=>/^(x-)?ratelimit[-_]/i.test(k)));
+      this.rateLimits=Object.fromEntries([...response.headers].filter(([k])=>/^x-ratelimit-(limit|remaining|reset)$/i.test(k)));
       if(!response.ok)throw await httpError(response,'Buffer');
       const result=await response.json();
       if(result.errors?.length){

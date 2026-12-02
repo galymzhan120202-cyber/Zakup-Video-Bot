@@ -1,0 +1,63 @@
+name: Zakup two daily videos
+on:
+  schedule:
+    - cron: '47 8,9,14,15 * * *'
+    - cron: '17 9,15 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: status
+        options: [status, trial, run]
+      release_tag:
+        type: string
+        description: Exact new auto-* release for a manual trial, or status filter
+permissions:
+  contents: write
+concurrency:
+  group: zakup-social-publishing
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.event_name == 'workflow_dispatch' || vars.ZAKUP_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZAKUP_STATE_KEY: ${{ secrets.ZAKUP_STATE_KEY }}
+      ZAKUP_PUBLISH_ENABLED: ${{ vars.ZAKUP_PUBLISH_ENABLED || 'false' }}
+      ZAKUP_PUBLISH_TIME: ${{ vars.ZAKUP_PUBLISH_TIME || '18:00' }}
+      YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID || 'UC71FKcCk0X_i7nfBGZ0IrJQ' }}
+      YOUTUBE_CLIENT_JSON_B64: ${{ secrets.YOUTUBE_CLIENT_JSON_B64 }}
+      YOUTUBE_TOKEN_JSON_B64: ${{ secrets.YOUTUBE_TOKEN_JSON_B64 }}
+      BUFFER_API_TOKEN: ${{ secrets.BUFFER_API_TOKEN }}
+      BUFFER_INSTAGRAM_CHANNEL_ID: ${{ vars.BUFFER_INSTAGRAM_CHANNEL_ID || '6b0fdd3f8541f09ecb198887' }}
+      BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID || '6b0fdd708541f09ecb1989c5' }}
+      BUFFER_THREADS_CHANNEL_ID: ${{ vars.BUFFER_THREADS_CHANNEL_ID }}
+      CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      DAILY_MODE: ${{ inputs.mode || 'run' }}
+      SOCIAL_RELEASE_TAG: ${{ inputs.release_tag }}
+      DAILY_TTS_REQUESTS: '8'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
+      GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Kore' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/daily-video.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-daily-${{ github.run_id }}
+          path: |
+            output/daily-publication.json
+            output/automation-report.json
+          if-no-files-found: warn
+          retention-days: 30
