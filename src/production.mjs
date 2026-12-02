@@ -9,7 +9,8 @@ export const RENDER_VERSION='zakup-auto-v4';
 export const ROTATION=[['buyer','kk'],['seller','kk'],['driver','kk'],['buyer','ru'],['seller','ru'],['driver','ru'],['buyer','kk'],['buyer','ru']];
 export const initialState=()=>({version:1,cursor:0,completed:{},pending:null,requestsByDay:{}});
 export function validateState(state){
- if(state.version!==1||!Number.isSafeInteger(state.cursor)||state.cursor<0||!state.completed||!state.requestsByDay)throw new Error('Invalid automation state; refusing to reset history');
+ if(state?.version!==1||!Number.isSafeInteger(state.cursor)||state.cursor<0||!state.completed||typeof state.completed!=='object'||Array.isArray(state.completed)||!state.requestsByDay||typeof state.requestsByDay!=='object'||Array.isArray(state.requestsByDay)||Object.values(state.requestsByDay).some(n=>!Number.isSafeInteger(n)||n<0))throw new Error('Invalid automation state; refusing to reset history');
+ if(state.pending?.retryAfter&&!Number.isFinite(Date.parse(state.pending.retryAfter)))throw new Error('Invalid retry deadline; refusing to reset history');
  return state;
 }
 export function productionKey(topic,hook,version=RENDER_VERSION){

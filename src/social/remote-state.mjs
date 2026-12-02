@@ -1,3 +1,4 @@
+import {fetchOnce,httpError,readWithRetry} from '../reliability.mjs';
 import fs from 'node:fs/promises';
 import {randomUUID,createHash} from 'node:crypto';
 import {stateKey,sealState,openState} from './crypto.mjs';
@@ -16,9 +17,10 @@ export class RemoteState{
  }
  async request(url,{method='GET',json,bytes,binary=false,missing=false}={}){
   assert(['api.github.com','uploads.github.com'].includes(new URL(url).hostname),'Invalid state endpoint');
-  let res;try{res=await this.fetcher(url,{method,headers:{Authorization:'Bearer '+this.token,Accept:binary?'application/octet-stream':'application/vnd.github+json',...(json?{'Content-Type':'application/json'}:{}),...(bytes?{'Content-Type':'application/octet-stream'}:{})},body:bytes||(json?JSON.stringify(json):undefined),signal:AbortSignal.timeout(60000)});}catch{throw new Error('Remote checkpoint unavailable; publication stopped');}
+  const operation=()=>fetchOnce(url,{method,headers:{Authorization:'Bearer '+this.token,Accept:binary?'application/octet-stream':'application/vnd.github+json',...(json?{'Content-Type':'application/json'}:{}),...(bytes?{'Content-Type':'application/octet-stream'}:{})},body:bytes||(json?JSON.stringify(json):undefined),signal:AbortSignal.timeout(60000)},this.fetcher,'GitHub social state');
+  const res=method==='GET'?await readWithRetry(operation,{service:'GitHub social state'}):await operation();
   if(missing&&res.status===404)return null;
-  assert(res.ok,'GitHub social state HTTP '+res.status);
+  if(!res.ok)throw await httpError(res,'GitHub social state');
   return res.status===204?null:binary?Buffer.from(await res.arrayBuffer()):res.json();
  }
  async list(){

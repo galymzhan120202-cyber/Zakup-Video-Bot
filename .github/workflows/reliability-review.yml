@@ -1,0 +1,27 @@
+name: Review Zakup retry and checkpoint reliability
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Fault injection tests with fake providers only
+        run: |
+          mkdir -p output
+          node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=output/reliability-tests.xml test/*.test.mjs
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-reliability-review
+          path: output/reliability-tests.xml
+          if-no-files-found: error

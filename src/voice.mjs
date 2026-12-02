@@ -1,3 +1,5 @@
+import {fetchOnce,httpError} from './reliability.mjs';
+import {voiceRuntime} from './voice-runtime.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {digest,ROOT} from './model.mjs';
@@ -17,11 +19,15 @@ export function extractAudio(result){
  return wavPCM(bytes,rate);
 }
 let lastRequestAt=0;
-export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false,beforeRequest=async()=>{},maxRequests=8,waiter=ms=>new Promise(r=>setTimeout(r,ms)),requestIntervalMs=61000}={}){
+export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false,beforeRequest,onCached,onError,maxRequests=8,cacheDir,waiter=ms=>new Promise(r=>setTimeout(r,ms)),requestIntervalMs=61000}={}){
+ const runtime=!cacheOnly&&!beforeRequest?await voiceRuntime():null;
+ beforeRequest||=runtime?.beforeRequest||(async()=>{});onCached||=runtime?.onCached||(async()=>{});onError||=runtime?.onError||(async()=>{});
+ try{
+ if(!Number.isInteger(maxRequests)||maxRequests<1||maxRequests>24)throw new Error('Invalid per-run voice request cap');
  const key=process.env.GEMINI_API_KEY;
  const model=process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-tts',voice=process.env.GEMINI_VOICE||'Kore';
  if(!/^[a-z0-9.-]+$/.test(model)||!/^[-\w]+$/.test(voice))throw new Error('Invalid TTS configuration');
- const dir=path.join(ROOT,'.cache/voice');await fs.mkdir(dir,{recursive:true});
+ const dir=cacheDir||path.join(ROOT,'.cache/voice');await fs.mkdir(dir,{recursive:true});
  const output=structuredClone(topic),parts=[];
  let requests=0;
  for(const s of output.scenes){
@@ -30,26 +36,27 @@ export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false,beforeRequ
   if(!exists){
    if(cacheOnly)throw new Error('Prepare narration first: '+topic.id);
    if(!key)throw Object.assign(new Error('Set GEMINI_API_KEY in Actions Secrets for narrated renders'),{code:'NO_KEY'});
-   if(requests>=maxRequests)throw Object.assign(new Error('Voice request cap reached'),{code:'DAILY_BUDGET'});
+   if(requests>=maxRequests)throw Object.assign(new Error('Voice request cap reached'),{code:'RUN_BUDGET'});
    const wait=Math.max(0,requestIntervalMs-(Date.now()-lastRequestAt));
    if(wait)await waiter(wait);
    await beforeRequest();
    lastRequestAt=Date.now();
    requests++;
    console.log('TTS '+topic.id+' scene '+(parts.length+1));
-   const response=await fetcher('https://generativelanguage.googleapis.com/v1beta/interactions',{
-    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(120000),
+   const response=await fetchOnce('https://generativelanguage.googleapis.com/v1beta/interactions',{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},redirect:'error',signal:AbortSignal.timeout(120000),
     body:JSON.stringify({model,input:[{type:'user_input',content:[{type:'text',text:s.narration,annotations:[{type:'speech_metadata',style:topic.language==='kk'?'Natural, clear Kazakh. Warm and measured delivery.':'Natural, clear Russian. Warm and measured delivery.'}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}})
-   });
-   if(!response.ok){
-    const body=await response.json().catch(()=>({}));
-    const error=body.error||body;
-    const details=error.details||[];
-    const quota=details.flatMap(d=>d.violations||[]).map(v=>({metric:v.quotaMetric,id:v.quotaId,limit:v.quotaValue}));
-    const retryDelay=details.find(d=>d.retryDelay)?.retryDelay;
-    throw Object.assign(new Error('Gemini TTS HTTP '+response.status+'; no retry within this run; '+JSON.stringify({code:error.code,status:error.status,message:String(error.message||'').replaceAll(key,'[REDACTED]').replace(/AIza[\w-]+/g,'[REDACTED]').slice(0,800),quota,retryDelay})),{code:response.status===429?'QUOTA':response.status>=500?'PROVIDER_UNAVAILABLE':'TTS_ERROR',status:response.status});
-   }
-   const bytes=extractAudio(await response.json());await fs.writeFile(file,bytes,{flag:'wx'});
+   },fetcher,'Gemini');
+   if(!response.ok)throw await httpError(response,'Gemini');
+   const bytes=extractAudio(await response.json()),tmp=file+'.'+process.pid+'.tmp';
+   try{
+    await fs.writeFile(tmp,bytes,{flag:'wx'});
+    const seconds=await voiceDuration(tmp),regions=speechRegions(bytes,seconds);
+    if(seconds>19.5||seconds<.3||regions.reduce((n,r)=>n+r.end-r.start,0)<.15)throw new Error('Invalid or silent narration rejected: '+topic.id);
+    await fs.rename(tmp,file);
+   }finally{await fs.unlink(tmp).catch(e=>{if(e.code!=='ENOENT')throw e;});}
+   await onCached();
+
   }
   const duration=await voiceDuration(file);
   const regions=speechRegions(await fs.readFile(file),duration);
@@ -66,4 +73,5 @@ export async function voiceTopic(topic,{fetcher=fetch,cacheOnly=false,beforeRequ
  const result=await runEncoder([...args,'-filter_complex',filters.join(';'),'-map','[out]','-c:a','pcm_s16le',audio]);
  if(result.code)throw new Error('Could not assemble narration');
  return {topic:output,narrationPath:audio};
+ }catch(error){await onError(error);throw error;}
 }

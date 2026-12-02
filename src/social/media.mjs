@@ -1,3 +1,4 @@
+import {httpError,readWithRetry} from '../reliability.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {unzipSync} from 'fflate';
@@ -19,15 +20,15 @@ export function validateKit(info,quality,production,captions,sha256){
 export async function loadRelease(config,tag){
  const headers={Accept:'application/vnd.github+json',...((process.env.GH_TOKEN||process.env.GITHUB_TOKEN)?{Authorization:'Bearer '+(process.env.GH_TOKEN||process.env.GITHUB_TOKEN)}:{})};
  const api='https://api.github.com/repos/'+config.repository;
- const response=await fetch(api+(tag?'/releases/tags/'+encodeURIComponent(tag):'/releases?per_page=100'),{headers,signal:AbortSignal.timeout(60000)});
- assert(response.ok,'Cannot read generated release: HTTP '+response.status);
+ const response=await readWithRetry(()=>fetch(api+(tag?'/releases/tags/'+encodeURIComponent(tag):'/releases?per_page=100'),{headers,signal:AbortSignal.timeout(60000)}),{service:'GitHub releases'});
+ if(!response.ok)throw await httpError(response,'GitHub releases');
  const data=await response.json();
  const eligible=r=>!r.draft&&!r.prerelease&&r.tag_name.startsWith('auto-')&&r.assets.some(a=>a.name==='video-kit.zip');
  const release=tag?data:data.filter(eligible).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];
  assert(release&&eligible(release),'No eligible auto-generated release');
  if(!tag)assert(Date.now()-Date.parse(release.published_at)<36*3600000,'Latest generated video is stale; no backlog flood');
  const asset=release.assets.find(a=>a.name==='video-kit.zip');assert(asset.size<=300*1024*1024,'Video kit too large');
- const res=await fetch(asset.browser_download_url,{signal:AbortSignal.timeout(120000)});assert(res.ok,'Video kit unavailable');
+ const res=await readWithRetry(()=>fetch(asset.browser_download_url,{signal:AbortSignal.timeout(120000)}),{service:'Video kit'});if(!res.ok)throw await httpError(res,'Video kit');
  const names=new Set(['video.mp4','quality.json','metadata.json','production.json','youtube-caption.txt','instagram-caption.txt','tiktok-caption.txt']);
  const files=unzipSync(new Uint8Array(await res.arrayBuffer()),{filter:f=>{assert(f.originalSize<=150*1024*1024,'Archive entry too large');return names.has(f.name);}});
  for(const name of names)assert(files[name],'Kit missing '+name);
@@ -43,7 +44,8 @@ export async function loadRelease(config,tag){
 }
 export async function verifyPublicMedia(url,expectedHash,{fetcher=fetch}={}){
  const parsed=new URL(url);assert(parsed.protocol==='https:'&&parsed.hostname==='res.cloudinary.com'&&!parsed.search,'Stable Cloudinary HTTPS delivery URL required');
- const response=await fetcher(url,{redirect:'error',signal:AbortSignal.timeout(120000)});
+ const response=await readWithRetry(()=>fetcher(url,{redirect:'error',signal:AbortSignal.timeout(120000)}),{service:'Public media'});
+ if(!response.ok)throw await httpError(response,'Public media');
  assert(response.ok&&response.headers.get('content-type')?.includes('video/mp4'),'Media is not publicly readable MP4');
  const {createHash}=await import('node:crypto');
  const hash=createHash('sha256');let bytes=0;

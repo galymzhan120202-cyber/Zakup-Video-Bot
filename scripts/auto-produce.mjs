@@ -1,3 +1,5 @@
+import {AutomationStore} from '../src/automation-store.mjs';
+import {createVoiceGuard,recordFailure,retryAllowed,httpError,readWithRetry} from '../src/reliability.mjs';
 import {buildDescription} from '../src/descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,7 +20,8 @@ try{state=validateState(JSON.parse(await fs.readFile(stateFile,'utf8')));}
 catch(e){if(e.code!=='ENOENT')throw e;state=initialState();}
 const report={status:'starting',createdAt:new Date().toISOString(),publishedToSocial:false,completed:[]};
 await fs.mkdir('output',{recursive:true});
-const save=()=>saveJSON(stateFile,state);
+const remote=process.env.GITHUB_ACTIONS==='true'?new AutomationStore():null;
+const save=async()=>{await saveJSON(stateFile,state);if(remote)await remote.save(state);};
 try{
  const libraryDir='prepared-content',topics=await readLibrary(libraryDir),project=await loadProject();
  const limit=Number(process.env.DAILY_TTS_REQUESTS||8);
@@ -29,21 +32,21 @@ try{
   state.pending={...state.pending,topicId:source.id,hookId:hook.id,key};
   report.topic=source.id;report.hook=hook.id;report.audience=source.audience;
   await save();
-  const existing=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{headers:{Authorization:'Bearer '+process.env.GH_TOKEN}});
+  const existing=await readWithRetry(()=>fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{headers:{Authorization:'Bearer '+process.env.GH_TOKEN},signal:AbortSignal.timeout(60000)}),{service:'GitHub release'});
   const release=existing.ok?await existing.json():null;
   if(release&&!release.draft&&release.assets.some(a=>a.name==='video.mp4')&&release.assets.some(a=>a.name==='video-kit.zip')){
    state.completed[key]={topicId:source.id,hookId:hook.id,release:release.html_url};
-   state.pending=null;state.cursor++;report.status='already-complete';report.completed.push(state.completed[key]);
+   state.pending=null;if(state.retries)delete state.retries.generate;state.cursor++;report.status='already-complete';report.completed.push(state.completed[key]);
   }else{
-   if(!existing.ok&&existing.status!==404)throw new Error('Cannot inspect existing release: HTTP '+existing.status);
-   if(state.pending.retryAfter&&Date.now()<Date.parse(state.pending.retryAfter)){
-    report.status='waiting';report.reason=state.pending.reason;report.retryAfter=state.pending.retryAfter;
+   if(!existing.ok&&existing.status!==404)throw await httpError(existing,'GitHub release');
+   if(!retryAllowed(state.retries?.generate)||state.pending.retryAfter&&Date.now()<Date.parse(state.pending.retryAfter)){
+    report.status=state.retries?.generate?.kind==='attention'?'review-required':'waiting';report.reason=state.pending.reason;report.retryAfter=state.retries?.generate?.nextAt||state.pending.retryAfter;
    }else{
     let topic=productionTopic(source,hook);
     const renderProject=await productionProject(project,topic,libraryDir);
     const renderer=makeRenderer(renderProject.theme,createTimeline(topic),{fontPath:project.fontPath,assets:renderProject.visualAssets});
     for(const s of createTimeline(topic).scenes)renderer.draw(s.startFrame+1);
-    const voiced=await voiceTopic(topic,{maxRequests:4,beforeRequest:async()=>{reserveRequest(state,{limit});await save();}});
+    const voiced=await voiceTopic(topic,{maxRequests:4,beforeRequest:createVoiceGuard({state,save,limit}),onCached:save});
     topic=voiced.topic;validateCatalog({version:1,topics:[topic]});
     await prepare();
     const out=path.resolve('output',topic.id);
@@ -67,16 +70,10 @@ try{
   }
  }
 }catch(error){
- const deferred=['QUOTA','DAILY_BUDGET','PROVIDER_UNAVAILABLE','NO_KEY'].includes(error.code);
- report.status=deferred?'waiting':'failed';report.reason=error.message;
- if(state.pending){
-  state.pending.reason=error.message;
-  if(deferred){
-   const delay=error.code==='PROVIDER_UNAVAILABLE'?30*60*1000:error.code==='DAILY_BUDGET'?Date.parse(new Date().toISOString().slice(0,10)+'T00:00:00Z')+86400000-Date.now():23*60*60*1000;
-   state.pending.retryAfter=new Date(Date.now()+delay).toISOString();report.retryAfter=state.pending.retryAfter;
-  }
- }
- if(!deferred)process.exitCode=1;
+ const retry=recordFailure(state,'generate',error);
+ report.status=retry.kind==='attention'?'review-required':'waiting';report.reason=error.message;
+ if(state.pending){state.pending.reason=error.message;state.pending.retryAfter=retry.nextAt;report.retryAfter=retry.nextAt;}
+ if(retry.kind==='attention')process.exitCode=1;
  console.error(error.message);
 }finally{
  await save();await saveJSON(reportFile,report);

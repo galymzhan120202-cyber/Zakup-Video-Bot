@@ -1,3 +1,4 @@
+import {readWithRetry,retryAfterMs} from '../reliability.mjs';
 import {buildDescription} from '../descriptions.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,12 +16,15 @@ function requireScopes(data) {
   if(SCOPES.some(scope=>!granted.has(scope)))throw new Error('YouTube upload and channel-read permissions are both required. Reconnect with youtube-auth and allow both permissions.');
 }
 export function youtubeError(message,properties={}){return Object.assign(new Error(message),{name:'YouTubeError',...properties});}
-function retryDelay(value){return value?(Number.isFinite(Number(value))?Number(value)*1000:Math.max(0,Date.parse(value)-Date.now())):0;}
+function retryDelay(value){return retryAfterMs({get:()=>value});}
 async function request(url,options={},fetchImpl=fetch) {
   // YouTube uses HTTP 308 for upload progress. Return it to the uploader without
   // following redirects; redirect:'error' would reject this valid response.
-  try {return await fetchImpl(url,{...options,redirect:'manual',signal:options.signal?AbortSignal.any([options.signal,AbortSignal.timeout(90000)]):AbortSignal.timeout(90000)});}
-  catch {options.signal?.throwIfAborted();throw youtubeError('YouTube connection interrupted. The existing upload session will be checked on retry.',{retryable:true});}
+  try {
+    const operation=()=>fetchImpl(url,{...options,redirect:'manual',signal:options.signal?AbortSignal.any([options.signal,AbortSignal.timeout(90000)]):AbortSignal.timeout(90000)});
+    return (!options.method||options.method==='GET')?await readWithRetry(operation,{service:'YouTube'}):await operation();
+  }
+  catch(error) {options.signal?.throwIfAborted();if(error.status)throw error;throw youtubeError('YouTube connection interrupted. The existing upload session will be checked on retry.',{retryable:true});}
 }
 async function responseJSON(response,label) {
   const data=await response.json().catch(()=>null);
@@ -155,7 +159,9 @@ export async function resumableUpload({file,body,record,save,token,fetchImpl=fet
       {method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':String(size)},body:JSON.stringify(body),signal},fetchImpl);
     if(!response.ok) {
       // A rejected initiation never sends any video bytes.
-      record.initiating=false;await save();await responseJSON(response,'YouTube upload initiation');
+      // A 5xx/timeout may have created a session whose Location was lost.
+      if(response.status<500&&response.status!==408)record.initiating=false;
+      await save();await responseJSON(response,'YouTube upload initiation');
     }
     record.sessionUrl=uploadURL(response.headers.get('location')||'');
     record.initiating=false;record.requestedStatus=body.status;await save();

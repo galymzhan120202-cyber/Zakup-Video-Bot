@@ -1,3 +1,4 @@
+import {guardedRun} from '../src/reliability.mjs';
 import fs from 'node:fs/promises';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
@@ -35,10 +36,13 @@ async function main(){
   assert(renewed.channelId===cfg.youtube.expectedChannelId&&renewed.refresh_token,'Renewed token channel mismatch or missing offline access');
   await fs.writeFile(cfg.youtube.tokenFile,JSON.stringify(renewed),{mode:0o600});
   const youtube=await checkConnection(cfg);
+  if(state.retries?.social?.kind==='attention')delete state.retries.social;
   await remote.save(state);
   console.log(JSON.stringify({youtube,authorizationRenewed:true}));return;
  }
- const save=()=>remote.save(state);await save();
+ const save=()=>remote.save(state);
+ const work=async()=>{
+ await save();
  const client=new BufferClient(cfg.credentials.bufferToken);
  if(mode==='check'){
   const youtube=await checkConnection(cfg);await save();
@@ -65,6 +69,11 @@ async function main(){
  const report=Object.values(state.jobs).map(j=>({sha256:j.sha256,release:j.release,test:j.smoke,publishAt:j.publishAt,youtube:j.youtube.videoId||null,processing:j.youtube.check?.processingStatus,buffer:Object.fromEntries(Object.entries(j.social).map(([p,r])=>[p,{id:r.postId||null,status:r.status}]))}));
  console.log(JSON.stringify(report,null,2));
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'## Zakup social receipts\n\n```json\n'+JSON.stringify(report,null,2)+'\n```\n');
+ };
+ if(['publish','smoke','youtube-smoke','status'].includes(mode)){
+  const result=await guardedRun({state,key:'social',save,work,review:mode==='status'});
+  if(result.waiting)console.log(JSON.stringify({status:'waiting',retry:result.retry}));
+ }else await work();
 }
 // Only deliberate, sanitized errors are emitted; fetch bodies, tokens and session URLs never enter logs.
 main().catch(error=>{console.error(error.name==='TypeError'?'Social network request failed; saved intent retained':error.message);process.exitCode=1;});

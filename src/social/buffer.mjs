@@ -1,3 +1,4 @@
+import {fetchOnce,httpError,readWithRetry,retryAfterMs} from '../reliability.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -5,16 +6,24 @@ import {createHash} from 'node:crypto';
 
 const fields='id channelId status text dueAt externalLink sentAt schedulingType';
 export class BufferClient {
-  constructor(token,fetcher=fetch){this.token=token;this.fetcher=fetcher;}
+  constructor(token,fetcher=fetch,{waiter,random}={}){Object.assign(this,{token,fetcher,waiter,random});}
   async query(query,variables={}) {
     if(!this.token)throw new Error('BUFFER_API_TOKEN is missing');
-    // Mutations are deliberately never retried: a lost response may still mean success.
-    const response=await this.fetcher('https://api.buffer.com',{method:'POST',headers:{Authorization:'Bearer '+this.token,'Content-Type':'application/json'},body:JSON.stringify({query,variables}),signal:AbortSignal.timeout(60000)});
-    if(!response.ok)throw new Error('Buffer HTTP '+response.status);
-    const result=await response.json();
-    if(result.errors?.length)throw new Error('Buffer rejected GraphQL request');
-    return result.data;
+    const readonly=/^\s*(?:query\b|\{)/.test(query)&&! /\bmutation\b/.test(query);
+    const operation=async()=>{
+      const response=await fetchOnce('https://api.buffer.com',{method:'POST',headers:{Authorization:'Bearer '+this.token,'Content-Type':'application/json'},body:JSON.stringify({query,variables}),redirect:'error',signal:AbortSignal.timeout(60000)},this.fetcher,'Buffer');
+      if(!response.ok)throw await httpError(response,'Buffer');
+      const result=await response.json();
+      if(result.errors?.length){
+        const limited=result.errors.some(e=>e.extensions?.code==='RATE_LIMIT_EXCEEDED');
+        throw Object.assign(new Error('Buffer rejected GraphQL request'),{status:limited?429:400,retryAfterMs:retryAfterMs(response.headers),retryable:limited});
+      }
+      return {status:200,data:result.data};
+    };
+    // Only read queries may repeat. A mutation result can be lost after success.
+    return (readonly?await readWithRetry(operation,{service:'Buffer',waiter:this.waiter,random:this.random}):await operation()).data;
   }
+
   async channels(){return (await this.query('{account {organizations {id name}}}')).account.organizations;}
   async channel(id){return (await this.query('query($input:ChannelInput!){channel(input:$input){id name service organizationId isDisconnected isLocked isQueuePaused}}',{input:{id}})).channel;}
   async get(id){return (await this.query(`query($input:PostInput!){post(input:$input){${fields}}}`,{input:{id}})).post;}
@@ -46,8 +55,8 @@ export async function uploadVideo(file,credentials,{fetcher=fetch,expectedHash}=
   const params={public_id:publicId,timestamp:String(Math.floor(Date.now()/1000)),overwrite:'false'};
   const body=new FormData();for(const [key,value] of Object.entries(params))body.set(key,value);
   body.set('api_key',cloudKey);body.set('signature',uploadSignature(params,cloudSecret));body.set('file',new Blob([bytes],{type:'video/mp4'}),'video.mp4');
-  const response=await fetcher('https://api.cloudinary.com/v1_1/'+cloudName+'/video/upload',{method:'POST',body,signal:AbortSignal.timeout(120000)});
-  if(!response.ok)throw new Error('Cloudinary upload HTTP '+response.status);
+  const response=await fetchOnce('https://api.cloudinary.com/v1_1/'+cloudName+'/video/upload',{method:'POST',body,redirect:'error',signal:AbortSignal.timeout(120000)},fetcher,'Cloudinary');
+  if(!response.ok)throw await httpError(response,'Cloudinary');
   const result=await response.json();
   if(result.public_id!==publicId||!result.secure_url?.startsWith('https://res.cloudinary.com/'+cloudName+'/video/upload/'))throw new Error('Unexpected Cloudinary upload receipt');
   return {url:result.secure_url,publicId,sha256,bytes:bytes.length};

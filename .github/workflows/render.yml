@@ -30,6 +30,9 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DAILY_TTS_REQUESTS: '8'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

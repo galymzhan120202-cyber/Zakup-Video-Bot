@@ -7,7 +7,7 @@ on:
         default: cement-kk
         description: Topic ID or all (up to 14 stories)
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: zakup-production
   cancel-in-progress: false
@@ -15,6 +15,9 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DAILY_TTS_REQUESTS: '8'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
