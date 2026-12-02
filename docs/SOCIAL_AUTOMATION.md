@@ -10,7 +10,7 @@ Code is implemented; live activation requires the credential setup and successfu
 | Instagram | zakup.ai | 6b0fdd3f8541f09ecb198887 | Connected in Buffer; Reel composer shows Automatic |
 | TikTok | zakupai | 6b0fdd708541f09ecb1989c5 | Connected in Buffer; composer shows Automatic |
 
-Buffer email verification was completed by the owner. Its API key creation screen is available. Google Cloud is signed in as the Zakup account; project `gen-lang-client-0961589935` has an unfinished Google Auth Platform setup. The application form is prepared as `Zakup Video Bot` with External audience and the Zakup support email. No OAuth tokens have been issued by this work yet.
+Buffer email verification was completed by the owner. `BUFFER_API_TOKEN` is now saved in Actions Secrets. The live read-only `buffer-check` passed for both pinned channels: https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46855612076 . Google Cloud is signed in as the Zakup account; project `gen-lang-client-0961589935` now has a completed Google Auth Platform configuration; YouTube Data API v3 is not yet enabled. The Desktop client form is prepared as `Zakup Video Bot Desktop` and awaits creation. No OAuth tokens have been issued by this work yet.
 
 Instagram automatic publishing requires a Professional (Business or Creator) account. The observed Automatic Reel option confirms availability in Buffer; the exact Business/Creator subtype was not inspected. Notify Me is never considered a completed integration.
 
@@ -20,7 +20,7 @@ Local client JSON: `.secrets/youtube-client.json`. Local token: `.state/youtube-
 
 Create a **Zakup-only** 32-byte random key, base64 encoded, as GitHub Actions Secret `ZAKUP_STATE_KEY`. Keep a separate recovery copy. Do not print it or reuse another project's key. Secrets: `BUFFER_API_TOKEN`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `YOUTUBE_CLIENT_JSON_B64`, `YOUTUBE_TOKEN_JSON_B64` (base64 of the two JSON files). Variables: `CLOUDINARY_CLOUD_NAME`, `ZAKUP_PUBLISH_ENABLED=false`, `ZAKUP_PUBLISH_TIME=18:00`, and optional overrides for the pinned channel IDs in `.env.example`.
 
-Buffer key: `account:read`, `posts:read`, `posts:write`; other scopes are unnecessary for this integration. The prepared key expiration is one year; replace the GitHub secret before expiration. Never include it in screenshots, chat, public commits or Actions output. Cloudinary must belong to Zakup; use standard public `video/upload` delivery, not authenticated/private/signed expiring delivery. The worker uploads under `zakup/<sha256>` with overwrite disabled and anonymously downloads the returned MP4 to verify its hash.
+Buffer key: `account:read`, `posts:read`, `posts:write`; other scopes are unnecessary for this integration. The actual created key expires January 1, 2027; replace the GitHub secret before expiration. Never include it in screenshots, chat, public commits or Actions output. Cloudinary must belong to Zakup; use standard public `video/upload` delivery, not authenticated/private/signed expiring delivery. The worker uploads under `zakup/<sha256>` with overwrite disabled and anonymously downloads the returned MP4 to verify its hash.
 
 ## Google setup and long-term OAuth
 
