@@ -54,3 +54,13 @@ test('public short-video captions remove URL clutter and preserve facts and prof
   assert.equal(payload,caption);
  }
 });
+
+import {quotaFailure} from '../src/social/limits.mjs';
+import {recordFailure,retryAllowed} from '../src/reliability.mjs';
+test('monthly API quota and provider capacity pauses resume only after their saved deadline',()=>{
+ const now=new Date('2026-12-03T08:00:00Z'),state={};
+ const retry=recordFailure(state,'social',quotaFailure('monthly allowance',2*86400000),{now});
+ assert.equal(retry.kind,'retry');assert.equal(retry.code,'ACCOUNT_LIMIT');
+ assert.equal(retryAllowed(retry,new Date('2026-12-04T08:00:00Z')),false);
+ assert.equal(retryAllowed(retry,new Date('2026-12-05T08:00:00Z')),true);
+});
