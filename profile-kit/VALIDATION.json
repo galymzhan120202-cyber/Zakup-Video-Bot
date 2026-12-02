@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "platforms": 3,
+  "languages": [
+    "kk",
+    "ru"
+  ],
+  "uniqueLinks": 10,
+  "counts": [
+    {
+      "platform": "instagram",
+      "language": "kk",
+      "characters": 101,
+      "budget": 150,
+      "profileLinks": 5
+    },
+    {
+      "platform": "instagram",
+      "language": "ru",
+      "characters": 98,
+      "budget": 150,
+      "profileLinks": 5
+    },
+    {
+      "platform": "tiktok",
+      "language": "kk",
+      "characters": 50,
+      "budget": 80,
+      "profileLinks": 1
+    },
+    {
+      "platform": "tiktok",
+      "language": "ru",
+      "characters": 57,
+      "budget": 80,
+      "profileLinks": 1
+    },
+    {
+      "platform": "youtube",
+      "language": "kk",
+      "characters": 752,
+      "budget": 1000,
+      "profileLinks": 9
+    },
+    {
+      "platform": "youtube",
+      "language": "ru",
+      "characters": 710,
+      "budget": 1000,
+      "profileLinks": 9
+    }
+  ],
+  "logo": {
+    "sha256": "7ad929d3e927fdf7a239d06d4f3e349fa8156c953d5c83c280380fbf2e4dbd6c",
+    "width": 256,
+    "height": 256,
+    "originalUnmodified": true
+  },
+  "urlValidation": "Syntax, expected destinations and canonical source consistency; HTTP evidence in LINK-CHECKS.json.",
+  "liveProfilesChanged": false
+}

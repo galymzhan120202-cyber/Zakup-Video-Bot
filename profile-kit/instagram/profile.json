@@ -1,0 +1,100 @@
+{
+  "profileUrl": "https://www.instagram.com/zakup.ai/",
+  "displayName": "Zakup AI",
+  "avatar": "https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png",
+  "website": "https://prozakup.com.kz/",
+  "localized": {
+    "kk": {
+      "description": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nСайт пен қосымшалар төменде ↓",
+      "characters": 101,
+      "editorialCharacterBudget": 150,
+      "descriptionWhenWebsiteUnavailable": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nprozakup.com.kz",
+      "profileLinks": [
+        {
+          "id": "website",
+          "title": "Zakup сайты",
+          "url": "https://prozakup.com.kz/"
+        },
+        {
+          "id": "android",
+          "title": "Android — Google Play",
+          "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+        },
+        {
+          "id": "ios",
+          "title": "iPhone — App Store",
+          "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+        },
+        {
+          "id": "tiktok",
+          "title": "TikTok",
+          "url": "https://www.tiktok.com/@zakupai"
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+        }
+      ],
+      "otherNetworks": [
+        {
+          "id": "tiktok",
+          "title": "TikTok",
+          "url": "https://www.tiktok.com/@zakupai"
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+        }
+      ]
+    },
+    "ru": {
+      "description": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nСайт и приложения — по ссылкам ниже ↓",
+      "characters": 98,
+      "editorialCharacterBudget": 150,
+      "descriptionWhenWebsiteUnavailable": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nprozakup.com.kz",
+      "profileLinks": [
+        {
+          "id": "website",
+          "title": "Сайт Zakup",
+          "url": "https://prozakup.com.kz/"
+        },
+        {
+          "id": "android",
+          "title": "Android — Google Play",
+          "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+        },
+        {
+          "id": "ios",
+          "title": "iPhone — App Store",
+          "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+        },
+        {
+          "id": "tiktok",
+          "title": "TikTok",
+          "url": "https://www.tiktok.com/@zakupai"
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+        }
+      ],
+      "otherNetworks": [
+        {
+          "id": "tiktok",
+          "title": "TikTok",
+          "url": "https://www.tiktok.com/@zakupai"
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+        }
+      ]
+    }
+  },
+  "fieldGuidance": "Биода қысқа таныстыру; нақты URL-дер Links өрісінде. Қосылу шарттары негізгі сайттағы Серіктестер бөлімінде.",
+  "applicationStatus": "prepared-not-applied"
+}

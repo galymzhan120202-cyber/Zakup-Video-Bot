@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "brand": "Zakup AI",
+  "defaultLanguage": "kk",
+  "purpose": "Profile setup assets and copy, not video captions or a profile-changing API.",
+  "sourceFiles": [
+    "config/profile-kit.json",
+    "config/channels.json",
+    "config/brand.json",
+    "content/acquisition/audiences.json",
+    "assets/brand/zakup-mark.png"
+  ],
+  "logo": {
+    "path": "profile-kit/zakup-logo.png",
+    "downloadUrl": "https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png",
+    "sourcePath": "assets/brand/zakup-mark.png",
+    "sha256": "7ad929d3e927fdf7a239d06d4f3e349fa8156c953d5c83c280380fbf2e4dbd6c",
+    "width": 256,
+    "height": 256,
+    "mimeType": "image/png",
+    "originalUnmodified": true
+  },
+  "links": [
+    {
+      "id": "website",
+      "priority": 1,
+      "title": {
+        "kk": "Zakup сайты",
+        "ru": "Сайт Zakup"
+      },
+      "url": "https://prozakup.com.kz/"
+    },
+    {
+      "id": "android",
+      "priority": 2,
+      "title": {
+        "kk": "Android — Google Play",
+        "ru": "Android — Google Play"
+      },
+      "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+    },
+    {
+      "id": "ios",
+      "priority": 3,
+      "title": {
+        "kk": "iPhone — App Store",
+        "ru": "iPhone — App Store"
+      },
+      "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+    },
+    {
+      "id": "catalog",
+      "priority": 4,
+      "title": {
+        "kk": "Материалдар каталогы",
+        "ru": "Каталог материалов"
+      },
+      "url": "https://prozakup.com.kz/catalog/"
+    },
+    {
+      "id": "registration",
+      "priority": 5,
+      "title": {
+        "kk": "Zakup-қа тіркелу",
+        "ru": "Регистрация в Zakup"
+      },
+      "url": "https://prozakup.com.kz/login/?next=/catalog/"
+    },
+    {
+      "id": "seller",
+      "priority": 6,
+      "title": {
+        "kk": "Дүкенді қосу",
+        "ru": "Подключить магазин"
+      },
+      "url": "https://prozakup.com.kz/partners/#sellers"
+    },
+    {
+      "id": "driver",
+      "priority": 7,
+      "title": {
+        "kk": "Жүргізуші болып қосылу",
+        "ru": "Подключиться водителем"
+      },
+      "url": "https://prozakup.com.kz/partners/#drivers"
+    },
+    {
+      "id": "instagram",
+      "priority": 8,
+      "title": {
+        "kk": "Instagram",
+        "ru": "Instagram"
+      },
+      "url": "https://www.instagram.com/zakup.ai/"
+    },
+    {
+      "id": "tiktok",
+      "priority": 9,
+      "title": {
+        "kk": "TikTok",
+        "ru": "TikTok"
+      },
+      "url": "https://www.tiktok.com/@zakupai"
+    },
+    {
+      "id": "youtube",
+      "priority": 10,
+      "title": {
+        "kk": "YouTube",
+        "ru": "YouTube"
+      },
+      "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+    }
+  ],
+  "profiles": {
+    "instagram": {
+      "profileUrl": "https://www.instagram.com/zakup.ai/",
+      "displayName": "Zakup AI",
+      "avatar": "https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png",
+      "website": "https://prozakup.com.kz/",
+      "localized": {
+        "kk": {
+          "description": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nСайт пен қосымшалар төменде ↓",
+          "characters": 101,
+          "editorialCharacterBudget": 150,
+          "descriptionWhenWebsiteUnavailable": "Құрылыс материалдары • жеткізу\nСатып алушы, дүкен, жүргізуші — Zakup-та\nprozakup.com.kz",
+          "profileLinks": [
+            {
+              "id": "website",
+              "title": "Zakup сайты",
+              "url": "https://prozakup.com.kz/"
+            },
+            {
+              "id": "android",
+              "title": "Android — Google Play",
+              "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+            },
+            {
+              "id": "ios",
+              "title": "iPhone — App Store",
+              "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+            },
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            },
+            {
+              "id": "youtube",
+              "title": "YouTube",
+              "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+            }
+          ],
+          "otherNetworks": [
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            },
+            {
+              "id": "youtube",
+              "title": "YouTube",
+              "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+            }
+          ]
+        },
+        "ru": {
+          "description": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nСайт и приложения — по ссылкам ниже ↓",
+          "characters": 98,
+          "editorialCharacterBudget": 150,
+          "descriptionWhenWebsiteUnavailable": "Стройматериалы • доставка\nПокупателям, магазинам и водителям\nprozakup.com.kz",
+          "profileLinks": [
+            {
+              "id": "website",
+              "title": "Сайт Zakup",
+              "url": "https://prozakup.com.kz/"
+            },
+            {
+              "id": "android",
+              "title": "Android — Google Play",
+              "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+            },
+            {
+              "id": "ios",
+              "title": "iPhone — App Store",
+              "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+            },
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            },
+            {
+              "id": "youtube",
+              "title": "YouTube",
+              "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+            }
+          ],
+          "otherNetworks": [
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            },
+            {
+              "id": "youtube",
+              "title": "YouTube",
+              "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+            }
+          ]
+        }
+      },
+      "fieldGuidance": "Биода қысқа таныстыру; нақты URL-дер Links өрісінде. Қосылу шарттары негізгі сайттағы Серіктестер бөлімінде.",
+      "applicationStatus": "prepared-not-applied"
+    },
+    "tiktok": {
+      "profileUrl": "https://www.tiktok.com/@zakupai",
+      "displayName": "Zakup AI",
+      "avatar": "https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png",
+      "website": "https://prozakup.com.kz/",
+      "localized": {
+        "kk": {
+          "description": "Құрылыс • дүкен • жүк жеткізу\nZakup-қа қосылыңыз ↓",
+          "characters": 50,
+          "editorialCharacterBudget": 80,
+          "descriptionWhenWebsiteUnavailable": "Құрылыс • дүкен • жүк жеткізу\nprozakup.com.kz",
+          "profileLinks": [
+            {
+              "id": "website",
+              "title": "Zakup сайты",
+              "url": "https://prozakup.com.kz/"
+            }
+          ],
+          "otherNetworks": [
+            {
+              "id": "instagram",
+              "title": "Instagram",
+              "url": "https://www.instagram.com/zakup.ai/"
+            },
+            {
+              "id": "youtube",
+              "title": "YouTube",
+              "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+            }
+          ]
+        },
+        "ru": {
+          "description": "Материалы • магазины • доставка\nПрисоединяйтесь к Zakup ↓",
+          "characters": 57,
+          "editorialCharacterBudget": 80,
+          "descriptionWhenWebsiteUnavailable": "Материалы • магазины • доставка\nprozakup.com.kz",
+          "profileLinks": [
+            {
+              "id": "website",
+              "title": "Сайт Zakup",
+              "url": "https://prozakup.com.kz/"
+            }
+          ],
+          "otherNetworks": [
+            {
+              "id": "instagram",
+              "title": "Instagram",
+              "url": "https://www.instagram.com/zakup.ai/"
+            },
+            {
+              "id": "youtube",
+              "title": "YouTube",
+              "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+            }
+          ]
+        }
+      },
+      "fieldGuidance": "Website өрісі қолжетімді болса негізгі сайтты орнату. Болмаса noWebsiteBio пайдалану; басылатын сілтеме бар деп айтпау. Native social fields тек интерфейсте қолжетімді болса толтырылады.",
+      "applicationStatus": "prepared-not-applied"
+    },
+    "youtube": {
+      "profileUrl": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ",
+      "displayName": "Zakup AI",
+      "avatar": "https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png",
+      "website": "https://prozakup.com.kz/",
+      "localized": {
+        "kk": {
+          "description": "Zakup AI — құрылыс материалдары мен жеткізу туралы арна.\n\nМатериалды таңдауға, ұсыныстарды салыстыруға және жеткізуді жоспарлауға арналған қысқа кеңестер.\nСатып алушылар — каталогтан материал қараңыз.\nДүкендер — Zakup-қа қосылу шарттарымен танысыңыз.\nЖүк көлігі жүргізушілері — серіктес болуға өтінім беріңіз.\n\nПайдалы видеолар үшін арнаға жазылыңыз!\n\nZakup сайты: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nДүкенді қосу: https://prozakup.com.kz/partners/#sellers\nЖүргізуші болып қосылу: https://prozakup.com.kz/partners/#drivers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
+          "characters": 752,
+          "editorialCharacterBudget": 1000,
+          "profileLinks": [
+            {
+              "id": "website",
+              "title": "Zakup сайты",
+              "url": "https://prozakup.com.kz/"
+            },
+            {
+              "id": "android",
+              "title": "Android — Google Play",
+              "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+            },
+            {
+              "id": "ios",
+              "title": "iPhone — App Store",
+              "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+            },
+            {
+              "id": "catalog",
+              "title": "Материалдар каталогы",
+              "url": "https://prozakup.com.kz/catalog/"
+            },
+            {
+              "id": "registration",
+              "title": "Zakup-қа тіркелу",
+              "url": "https://prozakup.com.kz/login/?next=/catalog/"
+            },
+            {
+              "id": "seller",
+              "title": "Дүкенді қосу",
+              "url": "https://prozakup.com.kz/partners/#sellers"
+            },
+            {
+              "id": "driver",
+              "title": "Жүргізуші болып қосылу",
+              "url": "https://prozakup.com.kz/partners/#drivers"
+            },
+            {
+              "id": "instagram",
+              "title": "Instagram",
+              "url": "https://www.instagram.com/zakup.ai/"
+            },
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            }
+          ],
+          "otherNetworks": [
+            {
+              "id": "instagram",
+              "title": "Instagram",
+              "url": "https://www.instagram.com/zakup.ai/"
+            },
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            }
+          ]
+        },
+        "ru": {
+          "description": "Zakup AI — канал о строительных материалах и доставке.\n\nКороткие советы по выбору материалов, сравнению предложений и планированию доставки.\nПокупателям — каталог материалов.\nМагазинам — условия подключения к Zakup.\nВодителям грузовых машин — заявка на сотрудничество.\n\nПодписывайтесь на полезные видео!\n\nСайт Zakup: https://prozakup.com.kz/\nAndroid — Google Play: https://play.google.com/store/apps/details?id=kz.zakup.app\niPhone — App Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nПодключить магазин: https://prozakup.com.kz/partners/#sellers\nПодключиться водителем: https://prozakup.com.kz/partners/#drivers\nInstagram: https://www.instagram.com/zakup.ai/\nTikTok: https://www.tiktok.com/@zakupai",
+          "characters": 710,
+          "editorialCharacterBudget": 1000,
+          "profileLinks": [
+            {
+              "id": "website",
+              "title": "Сайт Zakup",
+              "url": "https://prozakup.com.kz/"
+            },
+            {
+              "id": "android",
+              "title": "Android — Google Play",
+              "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+            },
+            {
+              "id": "ios",
+              "title": "iPhone — App Store",
+              "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+            },
+            {
+              "id": "catalog",
+              "title": "Каталог материалов",
+              "url": "https://prozakup.com.kz/catalog/"
+            },
+            {
+              "id": "registration",
+              "title": "Регистрация в Zakup",
+              "url": "https://prozakup.com.kz/login/?next=/catalog/"
+            },
+            {
+              "id": "seller",
+              "title": "Подключить магазин",
+              "url": "https://prozakup.com.kz/partners/#sellers"
+            },
+            {
+              "id": "driver",
+              "title": "Подключиться водителем",
+              "url": "https://prozakup.com.kz/partners/#drivers"
+            },
+            {
+              "id": "instagram",
+              "title": "Instagram",
+              "url": "https://www.instagram.com/zakup.ai/"
+            },
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            }
+          ],
+          "otherNetworks": [
+            {
+              "id": "instagram",
+              "title": "Instagram",
+              "url": "https://www.instagram.com/zakup.ai/"
+            },
+            {
+              "id": "tiktok",
+              "title": "TikTok",
+              "url": "https://www.tiktok.com/@zakupai"
+            }
+          ]
+        }
+      },
+      "fieldGuidance": "Сипаттаманы және бөлек Links тізімін толтыру; қазақша негізгі нұсқа, орысша аударма. Бірінші сілтеме — сайт.",
+      "applicationStatus": "prepared-not-applied"
+    }
+  },
+  "applicationStatus": "prepared-not-applied",
+  "automationPolicy": "Profile preparation does not enable video generation or social publishing.",
+  "docs": [
+    "https://support.google.com/youtube/answer/2657964?hl=en",
+    "https://support.tiktok.com/en/getting-started/setting-up-your-profile/linking-another-social-media-account",
+    "https://support.buffer.com/articles/connecting-your-instagram-account-to-buffer-n9Ad6veXsu"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "id": "website",
+      "priority": 1,
+      "title": {
+        "kk": "Zakup сайты",
+        "ru": "Сайт Zakup"
+      },
+      "url": "https://prozakup.com.kz/"
+    },
+    {
+      "id": "android",
+      "priority": 2,
+      "title": {
+        "kk": "Android — Google Play",
+        "ru": "Android — Google Play"
+      },
+      "url": "https://play.google.com/store/apps/details?id=kz.zakup.app"
+    },
+    {
+      "id": "ios",
+      "priority": 3,
+      "title": {
+        "kk": "iPhone — App Store",
+        "ru": "iPhone — App Store"
+      },
+      "url": "https://apps.apple.com/kz/app/zakup-kz/id6771825532"
+    },
+    {
+      "id": "catalog",
+      "priority": 4,
+      "title": {
+        "kk": "Материалдар каталогы",
+        "ru": "Каталог материалов"
+      },
+      "url": "https://prozakup.com.kz/catalog/"
+    },
+    {
+      "id": "registration",
+      "priority": 5,
+      "title": {
+        "kk": "Zakup-қа тіркелу",
+        "ru": "Регистрация в Zakup"
+      },
+      "url": "https://prozakup.com.kz/login/?next=/catalog/"
+    },
+    {
+      "id": "seller",
+      "priority": 6,
+      "title": {
+        "kk": "Дүкенді қосу",
+        "ru": "Подключить магазин"
+      },
+      "url": "https://prozakup.com.kz/partners/#sellers"
+    },
+    {
+      "id": "driver",
+      "priority": 7,
+      "title": {
+        "kk": "Жүргізуші болып қосылу",
+        "ru": "Подключиться водителем"
+      },
+      "url": "https://prozakup.com.kz/partners/#drivers"
+    },
+    {
+      "id": "instagram",
+      "priority": 8,
+      "title": {
+        "kk": "Instagram",
+        "ru": "Instagram"
+      },
+      "url": "https://www.instagram.com/zakup.ai/"
+    },
+    {
+      "id": "tiktok",
+      "priority": 9,
+      "title": {
+        "kk": "TikTok",
+        "ru": "TikTok"
+      },
+      "url": "https://www.tiktok.com/@zakupai"
+    },
+    {
+      "id": "youtube",
+      "priority": 10,
+      "title": {
+        "kk": "YouTube",
+        "ru": "YouTube"
+      },
+      "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+    }
+  ]
+}

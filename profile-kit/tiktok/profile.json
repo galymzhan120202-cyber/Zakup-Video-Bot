@@ -1,0 +1,60 @@
+{
+  "profileUrl": "https://www.tiktok.com/@zakupai",
+  "displayName": "Zakup AI",
+  "avatar": "https://raw.githubusercontent.com/galymzhan120202-cyber/Zakup-Video-Bot/main/profile-kit/zakup-logo.png",
+  "website": "https://prozakup.com.kz/",
+  "localized": {
+    "kk": {
+      "description": "Құрылыс • дүкен • жүк жеткізу\nZakup-қа қосылыңыз ↓",
+      "characters": 50,
+      "editorialCharacterBudget": 80,
+      "descriptionWhenWebsiteUnavailable": "Құрылыс • дүкен • жүк жеткізу\nprozakup.com.kz",
+      "profileLinks": [
+        {
+          "id": "website",
+          "title": "Zakup сайты",
+          "url": "https://prozakup.com.kz/"
+        }
+      ],
+      "otherNetworks": [
+        {
+          "id": "instagram",
+          "title": "Instagram",
+          "url": "https://www.instagram.com/zakup.ai/"
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+        }
+      ]
+    },
+    "ru": {
+      "description": "Материалы • магазины • доставка\nПрисоединяйтесь к Zakup ↓",
+      "characters": 57,
+      "editorialCharacterBudget": 80,
+      "descriptionWhenWebsiteUnavailable": "Материалы • магазины • доставка\nprozakup.com.kz",
+      "profileLinks": [
+        {
+          "id": "website",
+          "title": "Сайт Zakup",
+          "url": "https://prozakup.com.kz/"
+        }
+      ],
+      "otherNetworks": [
+        {
+          "id": "instagram",
+          "title": "Instagram",
+          "url": "https://www.instagram.com/zakup.ai/"
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "url": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ"
+        }
+      ]
+    }
+  },
+  "fieldGuidance": "Website өрісі қолжетімді болса негізгі сайтты орнату. Болмаса noWebsiteBio пайдалану; басылатын сілтеме бар деп айтпау. Native social fields тек интерфейсте қолжетімді болса толтырылады.",
+  "applicationStatus": "prepared-not-applied"
+}

@@ -4,6 +4,12 @@ Zakup дизайнындағы дыбысталған видеоны автом�
 
 [Жаңа автоматты жасалған дүкен ролигі](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/tag/auto-5f99f7266d265d83cf2e) — 28,43 секунд, 1080×1920, қазақша дауыс, субтитр және түзетілген қазақ қарпі.
 
+## Әлеуметтік профильдерге дайын жинақ
+
+[Логотип, сипаттамалар және барлық сілтемелер](profile-kit/README.md) · [Агентке арналған JSON](profile-kit/manifest.json) · [ZIP жүктеу](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/profile-kit-46864851949/zakup-profile-kit.zip)
+
+Instagram, TikTok және YouTube үшін қазақша/орысша био, түпнұсқа логотип, сайт пен мобильді қосымшалар, каталог, тіркелу және серіктес бағыттары дайын. Жинақ профильдерді өзі өзгертпейді; [енгізу тапсырмасы](profile-kit/APPLY-INSTRUCTIONS.md) бар.
+
 ## Дайын қор
 
 [Толық ZIP жинағы](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/download/content-library-46723630863/zakup-content-library.zip) · [Қосу стратегиясы](docs/ACQUISITION.md) · [Санақ](content/library/COUNTS.json)
