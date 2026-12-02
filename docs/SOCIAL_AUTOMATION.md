@@ -48,7 +48,10 @@ Each file SHA-256 owns one job. Target channels are pinned in that job. The work
 
 - 29 automated tests passed, including channel mismatch, interrupted upload resume, checkpoint failure before mutation, Buffer uncertainty/no retry, authenticated encryption, URL/hash verification, platform captions and timezone scheduling.
 - Actual release `auto-5f99f7266d265d83cf2e` downloaded and re-audited locally; SHA-256 `f834ff7fa0ec56b6061953789c128b4de1a04dd05eb5b632f73584df34367182`; media quality and required links passed.
-- Real OAuth refresh, private upload, Cloudinary hosting and Buffer API draft tests are pending credentials/owner confirmation; no live test success is claimed.
+- On December 2, 2026, the real OAuth forced refresh verified Zakup Ai and the pinned channel. Private video `l9tIwXwwreI` finished processing successfully. [YouTube smoke run](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46857556124).
+- Cloudinary environment `n39njq20` successfully hosted the verified MP4; the worker anonymously downloaded it and matched its hash. Credentials are stored in Actions Secrets. [Full smoke run](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46859165443).
+- Instagram `zakup.ai` draft `6b0fefac52e309830763a533` and TikTok `zakupai` draft `6b0fefaf7118f07589831061` were created. Both composers displayed Automatic, attached video previews, AI disclosure, and the correct platform-specific website/store/partner links. Instagram displayed Reel and Share to Feed.
+- Public automation remains disabled pending Google OAuth Production confirmation and renewed authorization. The Google Branding fields use the existing Zakup website/privacy/terms pages; no production website changes were made. Public scheduled delivery has not yet been tested.
 
 ## Official references
 
