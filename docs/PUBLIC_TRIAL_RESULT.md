@@ -31,4 +31,4 @@ Daily generation and publishing remain disabled; `ZAKUP_PUBLISH_ENABLED=false`. 
 
 ## Threads next
 
-The user will have ChatGPT connect the correct Threads profile to Buffer. [Copy the connection assignment](THREADS_CONNECTION_TASK_KK.md). Threads publishing has not been enabled and no Threads post has been sent.
+Threads @zakup.ai is now connected and integrated for future video jobs. A Buffer draft and all-channel preflight passed; no public Threads post has been sent. [Threads verification](THREADS.md). Daily publishing remains disabled.

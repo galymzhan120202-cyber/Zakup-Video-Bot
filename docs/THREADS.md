@@ -24,3 +24,15 @@ New video jobs include Threads when the channel variable is configured. Existing
 A Buffer draft verifies preparation and acceptance into Buffer, not a public Threads post. Final platform publishing must be tested in a separately authorized public trial.
 
 [Buffer Threads guide](https://support.buffer.com/en-us/articles/using-threads-with-buffer-HN9ZUFnVZv) · [Meta publishing permissions and media specifications](https://developers.facebook.com/documentation/threads/posts)
+
+## Verified on 2026-12-03 (Asia/Almaty)
+
+- All **80 unit tests passed**.
+- All **6,144 hook variants** across 512 templates passed the Threads caption check. Maximum caption size was **498 / 500 UTF-8 bytes**; all official site/app links were retained.
+- Buffer draft: `6b1089aa801c4f3cc4123b7d`, status **draft**, automatic scheduling mode. No public Threads post was created.
+- The sample variant passed 1080×1920 / 30 FPS, H.264/AAC and loudness checks. Video frames were copied unchanged.
+- The combined YouTube / Instagram / TikTok / Threads preflight passed with no blockers.
+- Existing published post IDs and original publication targets were preserved.
+- Daily generation and publication remain disabled.
+
+[Draft and content verification](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46971595284) · [Four-account preflight](https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/46971891057) · [Saved evidence](checks/threads-review-2026-12-03.json)

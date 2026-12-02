@@ -1,0 +1,301 @@
+{
+  "unitTests": {
+    "passed": 80,
+    "failed": 0
+  },
+  "connection": {
+    "id": "6b10860d8541f09ecb23167c",
+    "name": "zakup.ai",
+    "service": "threads",
+    "type": "profile",
+    "url": "https://www.threads.net/@zakup.ai",
+    "connected": true,
+    "locked": false,
+    "paused": false,
+    "canSchedule": true,
+    "scopes": [
+      "threads_basic",
+      "threads_content_publish",
+      "threads_manage_insights",
+      "threads_manage_replies",
+      "threads_read_replies",
+      "threads_delete",
+      "threads_location_tagging",
+      "threads_keyword_search"
+    ]
+  },
+  "content": {
+    "templates": 512,
+    "variants": 6144,
+    "maxBytes": 498,
+    "limitBytes": 500,
+    "officialSiteAndAppLinksRetained": true,
+    "samples": [
+      {
+        "id": "campaign-driver-join-ru-h01",
+        "caption": "Есть грузовая машина? Познакомьтесь с Zakup.\n\n• Возите стройматериалы на своей машине?\n\nПодпишитесь на Zakup.\n\nhttps://prozakup.com.kz/\nApp Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nGoogle Play: https://play.google.com/store/apps/details?id=kz.zakup.app\n\nСоздано с помощью ИИ.",
+        "bytes": 390
+      },
+      {
+        "id": "campaign-seller-join-kk-h01",
+        "caption": "Құрылыс дүкеніңіз бар ма? Zakup-қа қосылыңыз.\n\n• Құрылыс материалдары дүкеніңізді Zakup-қа қосып, тауарларыңызды каталогта көрсетіңіз.\n\nZakup-қа жазылыңыз.\n\nhttps://prozakup.com.kz/\nApp Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nGoogle Play: https://play.google.com/store/apps/details?id=kz.zakup.app\n\nAI көмегімен жасалған.",
+        "bytes": 472
+      },
+      {
+        "id": "category-cement-kk-h01",
+        "caption": "Цементтің маркасын тексердіңіз бе?\n\n• Маркасы мен өндірушісін қараңыз.\n\nZakup-қа жазылыңыз.\n\nhttps://prozakup.com.kz/\nApp Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nGoogle Play: https://play.google.com/store/apps/details?id=kz.zakup.app\n\nAI көмегімен жасалған.",
+        "bytes": 364
+      }
+    ]
+  },
+  "draft": {
+    "checkedAt": "2026-12-02T21:11:56.646Z",
+    "publicPostsCreated": 0,
+    "audioGenerationRequests": 0,
+    "ready": true,
+    "channelId": "6b10860d8541f09ecb23167c",
+    "draftId": "6b1089aa801c4f3cc4123b7d",
+    "status": "draft",
+    "caption": "Құрылыс дүкеніңіз бар ма? Zakup-қа қосылыңыз.\n\n• Құрылыс материалдары дүкеніңізді Zakup-қа қосып, тауарларыңызды каталогта көрсетіңіз.\n\nZakup-қа жазылыңыз.\n\nhttps://prozakup.com.kz/\nApp Store: https://apps.apple.com/kz/app/zakup-kz/id6771825532\nGoogle Play: https://play.google.com/store/apps/details?id=kz.zakup.app\n\nAI көмегімен жасалған.",
+    "captionBytes": 472,
+    "quality": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "integratedLoudness": -16.98,
+      "truePeak": -2.76,
+      "duration": 28.44,
+      "hasNarration": true,
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audioCodec": "aac",
+      "sampleRate": 48000,
+      "decodedFrames": 853,
+      "passed": true,
+      "failures": [],
+      "subtitles": "Pause-aware phrase timing; not forced word alignment",
+      "sha256": "435a6c59ef35c2d0ffc35db47d97a24afcea7cbcc03a21ffa28264334f58bb3d"
+    },
+    "existingPostsUnchanged": true,
+    "mediaURL": "https://res.cloudinary.com/n39njq20/video/upload/v1796245924/zakup/435a6c59ef35c2d0ffc35db47d97a24afcea7cbcc03a21ffa28264334f58bb3d.mp4"
+  },
+  "preflight": {
+    "checkedAt": "2026-12-02T21:13:23.189Z",
+    "publicPostsCreated": 0,
+    "providerAudioRequests": 0,
+    "checks": {
+      "history": {
+        "restored": true,
+        "smokeVerified": true,
+        "jobs": 2,
+        "retry": null
+      },
+      "youtube": {
+        "id": "UC71FKcCk0X_i7nfBGZ0IrJQ",
+        "title": "Zakup AI",
+        "offlineAccess": true,
+        "refreshVerified": true
+      },
+      "instagram": {
+        "id": "6b0fdd3f8541f09ecb198887",
+        "name": "zakup.ai",
+        "service": "instagram",
+        "type": "business",
+        "url": "https://instagram.com/zakup.ai",
+        "allowedActions": [
+          "reconnectChannel",
+          "manageIntegrations",
+          "removeChannel",
+          "backfillChannel",
+          "viewChannel",
+          "viewCapabilities",
+          "manageCapabilities",
+          "viewInsights",
+          "exportInsights",
+          "interactWithTakeaways",
+          "viewUpdates",
+          "viewPublish",
+          "readUpdates",
+          "manageUpdates",
+          "scheduleUpdates",
+          "approvePosts",
+          "managePostingSchedule",
+          "manageChannelSettings",
+          "shuffleQueue",
+          "emptyQueue",
+          "cleanQueue",
+          "deleteDrafts",
+          "viewComments",
+          "manageComments",
+          "viewDms",
+          "manageDms"
+        ],
+        "scopes": [
+          "instagram_business_basic",
+          "instagram_business_content_publish",
+          "instagram_business_manage_insights",
+          "instagram_business_manage_comments"
+        ],
+        "automatic": true
+      },
+      "collaboration": {
+        "usernames": [
+          "zakupkz_official"
+        ],
+        "connection": "instagram-login",
+        "facebookRequired": false,
+        "invitationAcceptance": "pending-until-published"
+      },
+      "tiktok": {
+        "id": "6b0fdd708541f09ecb1989c5",
+        "name": "zakupai",
+        "service": "tiktok",
+        "type": "account",
+        "url": "https://tiktok.com/@zakupai",
+        "allowedActions": [
+          "reconnectChannel",
+          "manageIntegrations",
+          "removeChannel",
+          "backfillChannel",
+          "viewChannel",
+          "viewCapabilities",
+          "manageCapabilities",
+          "viewInsights",
+          "exportInsights",
+          "interactWithTakeaways",
+          "viewUpdates",
+          "viewPublish",
+          "readUpdates",
+          "manageUpdates",
+          "scheduleUpdates",
+          "approvePosts",
+          "managePostingSchedule",
+          "manageChannelSettings",
+          "shuffleQueue",
+          "emptyQueue",
+          "cleanQueue",
+          "deleteDrafts",
+          "viewComments",
+          "manageComments",
+          "viewDms",
+          "manageDms"
+        ],
+        "scopes": [
+          "video.publish",
+          "user.info.stats",
+          "user.insights",
+          "video.list",
+          "user.info.username",
+          "video.insights",
+          "user.info.basic",
+          "comment.list",
+          "comment.list.manage"
+        ],
+        "automatic": true
+      },
+      "threads": {
+        "id": "6b10860d8541f09ecb23167c",
+        "name": "zakup.ai",
+        "service": "threads",
+        "type": "profile",
+        "url": "https://www.threads.net/@zakup.ai",
+        "allowedActions": [
+          "reconnectChannel",
+          "manageIntegrations",
+          "removeChannel",
+          "backfillChannel",
+          "viewChannel",
+          "viewCapabilities",
+          "manageCapabilities",
+          "viewInsights",
+          "exportInsights",
+          "interactWithTakeaways",
+          "viewUpdates",
+          "viewPublish",
+          "readUpdates",
+          "manageUpdates",
+          "scheduleUpdates",
+          "approvePosts",
+          "managePostingSchedule",
+          "manageChannelSettings",
+          "shuffleQueue",
+          "emptyQueue",
+          "cleanQueue",
+          "deleteDrafts",
+          "viewComments",
+          "manageComments",
+          "viewDms",
+          "manageDms"
+        ],
+        "scopes": [
+          "threads_basic",
+          "threads_content_publish",
+          "threads_manage_insights",
+          "threads_manage_replies",
+          "threads_read_replies",
+          "threads_delete",
+          "threads_location_tagging",
+          "threads_keyword_search"
+        ],
+        "automatic": true
+      },
+      "existingReceipts": [
+        {
+          "release": "auto-5f99f7266d265d83cf2e",
+          "test": true,
+          "youtube": {
+            "id": "l9tIwXwwreI",
+            "privacyStatus": "private",
+            "uploadStatus": "processed",
+            "processingStatus": "succeeded",
+            "url": "https://www.youtube.com/watch?v=l9tIwXwwreI"
+          },
+          "buffer": {
+            "instagram": {
+              "id": "6b0fefac52e309830763a533",
+              "status": "draft",
+              "url": null
+            },
+            "tiktok": {
+              "id": "6b0fefaf7118f07589831061",
+              "status": "draft",
+              "url": null
+            }
+          }
+        },
+        {
+          "release": "auto-reviewed-96a9ce12a1873cdd1e36",
+          "test": false,
+          "youtube": {
+            "id": "BSkMeMbikQ4",
+            "privacyStatus": "public",
+            "uploadStatus": "processed",
+            "processingStatus": "succeeded",
+            "url": "https://www.youtube.com/watch?v=BSkMeMbikQ4"
+          },
+          "buffer": {
+            "instagram": {
+              "id": "6b1083d2163497a811dbf6f0",
+              "status": "sent",
+              "url": "https://www.instagram.com/reel/DgddLrTBScK/"
+            },
+            "tiktok": {
+              "id": "6b1083d5163497a811dbf84b",
+              "status": "sent",
+              "url": "https://tiktok.com/@zakupai/video/7714811755494690054"
+            }
+          }
+        }
+      ],
+      "cloudinary": {
+        "reachable": true,
+        "credentialsAccepted": true
+      }
+    },
+    "blockers": [],
+    "limitations": [
+      "No public post or collaborator invitation was created by preflight. Acceptance and final network processing can only be confirmed after a post is submitted."
+    ],
+    "readyForPublicTrial": true
+  }
+}
