@@ -5,5 +5,8 @@
   "tiktok": "https://www.tiktok.com/@zakupai",
   "youtube": "https://www.youtube.com/channel/UC71FKcCk0X_i7nfBGZ0IrJQ",
   "publishingEnabled": false,
-  "instagramCollaborators": ["zakupkz_official"]
+  "instagramCollaborators": [
+    "zakupkz_official"
+  ],
+  "threads": "https://www.threads.net/@zakup.ai"
 }

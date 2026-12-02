@@ -1,0 +1,38 @@
+name: Verify Threads captions and one private Buffer draft
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zakup-social-publishing
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZAKUP_STATE_KEY: ${{ secrets.ZAKUP_STATE_KEY }}
+      BUFFER_API_TOKEN: ${{ secrets.BUFFER_API_TOKEN }}
+      BUFFER_THREADS_CHANNEL_ID: ${{ vars.BUFFER_THREADS_CHANNEL_ID }}
+      CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/build-content-library.mjs
+      - run: node scripts/check-threads-content.mjs
+      - run: node scripts/threads-draft.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zakup-threads-review
+          path: |
+            output/threads-content.json
+            output/threads-draft.json

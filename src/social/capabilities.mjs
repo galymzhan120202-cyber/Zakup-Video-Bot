@@ -15,5 +15,6 @@ export function assertAutomaticChannel(channel,{platform}={}){
   if(!scopes.some(s=>['instagram_business_content_publish','instagram_content_publish'].includes(s)))throw Object.assign(new Error('Instagram automatic publishing permission is missing; refresh the existing Buffer channel.'),{code:'INSTAGRAM_PUBLISH_PERMISSION'});
  }
  if(platform==='tiktok'&&!scopes.includes('video.publish'))throw new Error('TikTok automatic publishing permission is missing');
+ if(platform==='threads'&&!['threads_basic','threads_content_publish'].every(s=>scopes.includes(s)))throw new Error('Threads automatic publishing permission is missing');
  return channel;
 }

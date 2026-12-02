@@ -1,3 +1,6 @@
+import {buildThreadsCaption} from '../threads-caption.mjs';
+import {bufferTargetsForJob} from './targets.mjs';
+import {prepareThreadsVideo} from './threads-media.mjs';
 import {trialPublicationTime,samePublicationTime} from './trial.mjs';
 import {assertAutomaticChannel} from './capabilities.mjs';
 import {buildDescription,requireSocialLinks} from '../descriptions.mjs';
@@ -16,11 +19,11 @@ import {accessToken,verifyChannel,resumableUpload,uploadMetadata,checkVideo} fro
 import {uploadVideo,BufferClient} from './buffer.mjs';
 import {verifyPublicMedia} from './media.mjs';
 export function postInput(job,platform,channelId,url,{draft=false}={}){
- assert(['instagram','tiktok'].includes(platform),'Unsupported Buffer platform');
- const text=buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
+ assert(['instagram','tiktok','threads'].includes(platform),'Unsupported Buffer platform');
+ const text=platform==='threads'?buildThreadsCaption(job.info):buildDescription(job.info.captions[platform],{platform,language:job.info.language,strict:true});
  assert(text&&text.length<=(platform==='instagram'?2200:4000),'Invalid platform caption');
  return {channelId,text,assets:[{video:{url}}],schedulingType:'automatic',mode:'customScheduled',dueAt:new Date(Math.floor(Date.parse(job.bufferPublishAt||job.publishAt)/1000)*1000).toISOString(),saveToDraft:draft,needsApproval:false,aiAssisted:true,
- metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:{tiktok:{isAiGenerated:true}},source:'zakup'};
+ metadata:platform==='instagram'?{instagram:{type:'reel',shouldShareToFeed:true,isAiGenerated:true,collaborators:instagramCollaborators(job.instagramCollaborators)}}:platform==='tiktok'?{tiktok:{isAiGenerated:true}}:{threads:{type:'post',topic:'Zakup'}},source:'zakup'};
 }
 export async function reconcileBuffer(client,receipt){
  if(receipt.postId){
@@ -32,7 +35,7 @@ export async function reconcileBuffer(client,receipt){
  if(!matches.length)throw new Error('Buffer outcome uncertain; no new post created. Inspect channel history.');
  assert(matches[0].schedulingType==='automatic','Buffer post is not automatic');return matches[0];
 }
-export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,publishAt,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia}){
+export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,publishAt,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia,prepareThreads=prepareThreadsVideo}){
  requireSocialLinks();
  assert(!youtubeOnly||smoke,'YouTube-only mode is restricted to private smoke tests');
  assert(smoke||config.enabled,'Publishing is disabled');
@@ -43,14 +46,15 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
  // Freeze collaborators before any external mutation; receipts are never recreated on config changes.
  if(!job.instagramCollaborators){job.instagramCollaborators=instagramCollaborators();await save();}
  // Pin targets on first attempt. Configuration changes never move an in-flight job.
- job.targets||={youtube:config.youtube.expectedChannelId,...config.buffer.channels};
- assert(job.targets.youtube===config.youtube.expectedChannelId&&Object.entries(config.buffer.channels).every(([p,id])=>job.targets[p]===id),'Publication target changed; review saved receipts');
+ const targets=bufferTargetsForJob(job,config);
+ job.targets||={youtube:config.youtube.expectedChannelId,...targets};
  const channels={};
- for(const [p,id]of Object.entries(config.buffer.channels)){
+ for(const [p,id]of Object.entries(targets)){
   const channel=await client.channel(id);
   assert(channel.id===id,'Buffer channel mismatch: '+p);
   assertAutomaticChannel(channel,{platform:p,collaborators:job.instagramCollaborators});channels[p]=channel;
  }
+ if(targets.threads&&!smoke)assert(state.verifiedThreadsChannels?.[targets.threads]?.draftId,'Verify a Threads draft before enabling publication');
  const token=await accessToken(config,{forceRefresh:true});await verifyChannel(token,config.youtube.expectedChannelId);await save();
  if(!job.youtube.videoId){
   const late=Date.parse(job.publishAt)<=Date.now()+120000;
@@ -70,7 +74,13 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
   let receipt=job.social[platform];
   if(receipt){const post=await reconcileBuffer(client,receipt);Object.assign(receipt,{postId:post.id,status:post.status});await save();continue;}
   assert(smoke||Date.parse(job.bufferPublishAt||job.publishAt)>Date.now()+120000,'Publication slot missed; Buffer creation stopped');
-  const input=postInput(job,platform,channel.id,job.hostedMedia.url,{draft:smoke});
+  let media=job.hostedMedia;
+  if(platform==='threads'){
+   if(!job.threadsMedia){const variant=await prepareThreads(kit.file,job.info);job.threadsMedia=await upload(variant.file,config.credentials,{expectedHash:variant.sha256});job.threadsMedia.sourceHash=kit.sha256;await save();}
+   assert(job.threadsMedia.sourceHash===kit.sha256,'Threads media belongs to another source video');
+   await verifyMedia(job.threadsMedia.url,job.threadsMedia.sha256);media=job.threadsMedia;
+  }
+  const input=postInput(job,platform,channel.id,media.url,{draft:smoke});
   receipt=job.social[platform]={intent:true,status:'uncertain',channelId:channel.id,organizationId:channel.organizationId,text:input.text,dueAt:input.dueAt};
   await save(); // An external mutation is never attempted without a durable intent.
   const post=await client.create(input);

@@ -1,3 +1,4 @@
+import {bufferTargetsForJob} from '../src/social/targets.mjs';
 import {guardedRun} from '../src/reliability.mjs';
 import fs from 'node:fs/promises';
 import {config} from '../src/social/config.mjs';
@@ -57,11 +58,11 @@ async function main(){
   for(const job of Object.values(state.jobs)){
    if(job.youtube.videoId){job.youtube.check=await checkVideo(cfg,job.youtube.videoId);await save();}
    for(const receipt of Object.values(job.social)){const post=await reconcileBuffer(client,receipt);Object.assign(receipt,{postId:post.id,status:post.status});await save();}
-   if(job.smoke&&job.youtube.check?.processingStatus==='succeeded'&&job.youtube.check.privacyStatus==='private'&&['instagram','tiktok'].every(p=>job.social[p]?.postId&&job.social[p].status==='draft')){state.smokeVerified=true;await save();}
+   if(job.smoke&&job.youtube.check?.processingStatus==='succeeded'&&job.youtube.check.privacyStatus==='private'&&Object.keys(bufferTargetsForJob(job,cfg)).every(p=>job.social[p]?.postId&&job.social[p].status==='draft')){state.smokeVerified=true;await save();}
   }
  }else{
   const isSmoke=['smoke','youtube-smoke'].includes(mode);
-  const pending=Object.values(state.jobs).find(j=>j.smoke===isSmoke&&(!j.youtube.videoId||['instagram','tiktok'].some(p=>!j.social[p]?.postId)));
+  const pending=Object.values(state.jobs).find(j=>j.smoke===isSmoke&&(!j.youtube.videoId||Object.keys(bufferTargetsForJob(j,cfg)).some(p=>!j.social[p]?.postId)));
   const kit=await loadRelease(cfg,pending?.release||process.env.SOCIAL_RELEASE_TAG);
   if(mode==='publish'&&state.jobs[kit.sha256]?.smoke){console.log('Latest video reserved for smoke test; waiting for a new production video');return;}
   await publish({state,kit,config:cfg,save,smoke:isSmoke,youtubeOnly:mode==='youtube-smoke',client});

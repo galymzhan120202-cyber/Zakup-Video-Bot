@@ -1,3 +1,4 @@
+import {buildThreadsCaption,validateThreadsCaption} from '../threads-caption.mjs';
 import {httpError,readWithRetry} from '../reliability.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,6 +16,7 @@ export function validateKit(info,quality,production,captions,sha256){
   for(const url of Object.values(info.links||{}))assert(text.includes(url),'Caption lost an app/site link');
   assert(text.includes('https://prozakup.com.kz')&&text.includes('apps.apple.com')&&text.includes('play.google.com'),'Required Zakup links are missing');
  }
+ if(captions.threads)validateThreadsCaption(captions.threads);
  return {...info,captions};
 }
 export async function loadRelease(config,tag){
@@ -30,13 +32,14 @@ export async function loadRelease(config,tag){
  const asset=release.assets.find(a=>a.name==='video-kit.zip');assert(asset.size<=300*1024*1024,'Video kit too large');
  const res=await readWithRetry(()=>fetch(asset.browser_download_url,{signal:AbortSignal.timeout(120000)}),{service:'Video kit'});if(!res.ok)throw await httpError(res,'Video kit');
  const names=new Set(['video.mp4','quality.json','metadata.json','production.json','youtube-caption.txt','instagram-caption.txt','tiktok-caption.txt']);
- const files=unzipSync(new Uint8Array(await res.arrayBuffer()),{filter:f=>{assert(f.originalSize<=150*1024*1024,'Archive entry too large');return names.has(f.name);}});
+ const files=unzipSync(new Uint8Array(await res.arrayBuffer()),{filter:f=>{assert(f.originalSize<=150*1024*1024,'Archive entry too large');return names.has(f.name)||f.name==='threads-caption.txt';}});
  for(const name of names)assert(files[name],'Kit missing '+name);
  const dir=path.resolve('.cache/social',release.tag_name);await fs.mkdir(dir,{recursive:true});
  // Extract only the exact allowlist, never archive-supplied filesystem paths.
  for(const name of names)await fs.writeFile(path.join(dir,name),files[name]);
  const json=name=>JSON.parse(new TextDecoder().decode(files[name]));
  const captions=Object.fromEntries(['youtube','instagram','tiktok'].map(p=>[p,new TextDecoder().decode(files[p+'-caption.txt']).trim()]));
+ captions.threads=files['threads-caption.txt']?validateThreadsCaption(new TextDecoder().decode(files['threads-caption.txt']).trim()):buildThreadsCaption({...json('metadata.json'),captions});
  const file=path.join(dir,'video.mp4'),sha256=await fileDigest(file);
  const info=validateKit(json('metadata.json'),json('quality.json'),json('production.json'),captions,sha256);
  await verifyVideo(file);await auditVideo(file,info);

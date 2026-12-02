@@ -1,3 +1,4 @@
+import {bufferTargetsForJob} from '../src/social/targets.mjs';
 import {assertAutomaticChannel,instagramConnection} from '../src/social/capabilities.mjs';
 import fs from 'node:fs/promises';
 import {config} from '../src/social/config.mjs';
@@ -28,6 +29,7 @@ if(state){
   report.checks[platform]={id:c.id,name:c.name,service:c.service,type:c.type,scopes:c.scopes,allowedActions:c.allowedActions,connected:true};
   if(platform==='instagram')report.checks.collaboration={usernames:collaborators,connection:instagramConnection(c),facebookRequired:false,invitationAcceptance:'pending-until-published'};
   assertAutomaticChannel(c,{platform,collaborators});
+  if(platform==='threads')assert(state.verifiedThreadsChannels?.[id]?.draftId,'Threads connection is ready; verify a private Buffer draft next');
   return {id:c.id,name:c.name,service:c.service,type:c.type,url:c.externalLink,allowedActions:c.allowedActions,scopes:c.scopes,automatic:!c.metadata?.defaultToReminders};
  });
  await check('existingReceipts',async()=>{
@@ -39,7 +41,7 @@ if(state){
     const post=await reconcileBuffer(client,receipt);Object.assign(receipt,{postId:post.id,status:post.status});
     row.buffer[p]={id:post.id,status:post.status,url:post.externalLink};
    }
-   if(job.smoke&&job.youtube.check?.processingStatus==='succeeded'&&job.youtube.check.privacyStatus==='private'&&['instagram','tiktok'].every(p=>job.social[p]?.postId&&job.social[p].status==='draft'))state.smokeVerified=true;
+   if(job.smoke&&job.youtube.check?.processingStatus==='succeeded'&&job.youtube.check.privacyStatus==='private'&&Object.keys(bufferTargetsForJob(job,cfg)).every(p=>job.social[p]?.postId&&job.social[p].status==='draft'))state.smokeVerified=true;
    results.push(row);
   }
   await remote.save(state);report.checks.history.smokeVerified=state.smokeVerified===true;return results;
