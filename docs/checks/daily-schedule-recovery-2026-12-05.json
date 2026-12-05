@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-05",
+  "codeCommit": "6125f063a086715f4d7a8b932428cc7f8c432109",
+  "validationRun": "https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/47498457653",
+  "testsPassed": 103,
+  "productionRun": "https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/47498508138",
+  "status": "scheduled",
+  "dailyCount": {
+    "date": "2026-12-05",
+    "reservedOrPublished": 2,
+    "cap": 2
+  },
+  "hold": null,
+  "generation": {
+    "ttsRequests": 8,
+    "ttsCap": 8,
+    "pending": null,
+    "retries": {}
+  },
+  "videos": [
+    {
+      "language": "kk",
+      "slot": "2026-12-05T14:30",
+      "publishAt": "2026-12-05T09:30:00.000Z",
+      "release": "https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/tag/auto-68d81c4245758407286d",
+      "sha256": "bcb4bc57cb674d39a7c89bf6d103c0c582ce5b844e2098251b556f37cf74a5a1",
+      "youtube": {
+        "id": "WNbD3aBNV_Q",
+        "title": "Блок дайын. Желім соған арналған ба?",
+        "status": "private",
+        "processing": "processing",
+        "publishAt": "2026-12-05T09:30:00Z"
+      },
+      "buffer": {
+        "instagram": {
+          "id": "6b13c93aeaa13026b6528c42",
+          "status": "scheduled",
+          "schedulingType": "automatic",
+          "captionMatches": true,
+          "collaborators": [
+            "zakupkz_official"
+          ],
+          "error": null
+        },
+        "tiktok": {
+          "id": "6b13c93c791eaf0af266631d",
+          "status": "scheduled",
+          "schedulingType": "automatic",
+          "captionMatches": true,
+          "error": null
+        },
+        "threads": {
+          "id": "6b13c945a9e9f3efc0167364",
+          "status": "scheduled",
+          "schedulingType": "automatic",
+          "captionMatches": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "language": "ru",
+      "slot": "2026-12-05T20:30",
+      "publishAt": "2026-12-05T15:30:00.000Z",
+      "release": "https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/releases/tag/auto-3081b6f65eab046977c0",
+      "sha256": "2c4d621257d8c9541cf7ab1c7cb3dc76775c4edbe6c7172a39d3ad2c8531e667",
+      "youtube": {
+        "id": "DQpt_D7IyQI",
+        "title": "Документы для подключения магазина готовы?",
+        "status": "private",
+        "processing": "processing",
+        "publishAt": "2026-12-05T15:30:00Z"
+      },
+      "buffer": {
+        "instagram": {
+          "id": "6b13ca5f440ea3142975a1ef",
+          "status": "scheduled",
+          "schedulingType": "automatic",
+          "captionMatches": true,
+          "collaborators": [
+            "zakupkz_official"
+          ],
+          "error": null
+        },
+        "tiktok": {
+          "id": "6b13ca61791eaf0af266d87b",
+          "status": "scheduled",
+          "schedulingType": "automatic",
+          "captionMatches": true,
+          "error": null
+        },
+        "threads": {
+          "id": "6b13ca6a791eaf0af266e1e0",
+          "status": "scheduled",
+          "schedulingType": "automatic",
+          "captionMatches": true,
+          "error": null
+        }
+      }
+    }
+  ],
+  "repeatedRun": {
+    "url": "https://github.com/galymzhan120202-cyber/Zakup-Video-Bot/actions/runs/47499153444",
+    "checkedAt": "2026-12-05T08:27:11.261Z",
+    "status": "scheduled",
+    "dailyCount": {
+      "date": "2026-12-05",
+      "reservedOrPublished": 2,
+      "cap": 2
+    },
+    "slots": [
+      {
+        "slot": "2026-12-05T14:30",
+        "language": "kk",
+        "status": "scheduled",
+        "publishAt": "2026-12-05T09:30:00.000Z"
+      },
+      {
+        "slot": "2026-12-05T20:30",
+        "language": "ru",
+        "status": "scheduled",
+        "publishAt": "2026-12-05T15:30:00.000Z"
+      }
+    ],
+    "newGenerationStarted": false
+  }
+}
