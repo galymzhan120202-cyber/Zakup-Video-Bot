@@ -1,3 +1,4 @@
+import {dailyPublicationTime} from '../daily.mjs';
 import {assertDriverAdvice} from '../content-policy.mjs';
 import {buildThreadsCaption} from '../threads-caption.mjs';
 import {bufferTargetsForJob} from './targets.mjs';
@@ -36,14 +37,14 @@ export async function reconcileBuffer(client,receipt){
  if(!matches.length)throw new Error('Buffer outcome uncertain; no new post created. Inspect channel history.');
  assert(matches[0].schedulingType==='automatic','Buffer post is not automatic');return matches[0];
 }
-export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,publishAt,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia,prepareThreads=prepareThreadsVideo}){
+export async function publish({state,kit,config,save,smoke=false,youtubeOnly=false,publishAt,dailySchedule=false,client=new BufferClient(config.credentials.bufferToken),upload=uploadVideo,verifyMedia=verifyPublicMedia,prepareThreads=prepareThreadsVideo}){
  requireSocialLinks();
  assertDriverAdvice(kit.info);
  assert(!youtubeOnly||smoke,'YouTube-only mode is restricted to private smoke tests');
  assert(smoke||config.enabled,'Publishing is disabled');
  assert(smoke||state.smokeVerified===true,'Complete and verify a private/draft smoke test before enabling publication');
  let job=state.jobs[kit.sha256];
- if(!job){job=state.jobs[kit.sha256]={sha256:kit.sha256,release:kit.release,info:kit.info,smoke,publishAt:publishAt?trialPublicationTime(publishAt):publicationTime(config.publishTime),youtube:{},social:{}};await save();}
+ if(!job){job=state.jobs[kit.sha256]={sha256:kit.sha256,release:kit.release,info:kit.info,smoke,publishAt:publishAt?(dailySchedule?dailyPublicationTime(publishAt):trialPublicationTime(publishAt)):publicationTime(config.publishTime),youtube:{},social:{}};await save();}
  assert(job.smoke===smoke,'This video already belongs to a different test/live run; use a new video');
  // Freeze collaborators before any external mutation; receipts are never recreated on config changes.
  if(!job.instagramCollaborators){job.instagramCollaborators=instagramCollaborators();await save();}

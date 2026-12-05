@@ -9,6 +9,10 @@ on:
         type: choice
         default: status
         options: [status, trial, run]
+      review_preparation:
+        type: boolean
+        default: false
+        description: Retry a reviewed prepared video only when no upload or post has started
       release_tag:
         type: string
         description: Exact new auto-* release for a manual trial, or status filter
@@ -37,6 +41,7 @@ jobs:
       CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
       CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      REVIEW_PREPARATION: ${{ inputs.review_preparation || 'false' }}
       DAILY_MODE: ${{ inputs.mode || 'run' }}
       SOCIAL_RELEASE_TAG: ${{ inputs.release_tag }}
       DAILY_TTS_REQUESTS: '8'

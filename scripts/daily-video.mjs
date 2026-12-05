@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import assert from 'node:assert/strict';
-import {dailySlots,nextPublicationTime,dailyCoverage,localDay,publicationsOnDay,DAILY_LANGUAGES,assertSlotLanguage} from '../src/daily.mjs';
+import {dailySlots,nextPublicationTime,dailyCoverage,canReviewPreparation,localDay,publicationsOnDay,DAILY_LANGUAGES,assertSlotLanguage} from '../src/daily.mjs';
 import {quotaDay,guardedRun,retryAllowed} from '../src/reliability.mjs';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
@@ -55,7 +55,8 @@ async function runSlot(slot){
  if(mode==='run'&&!existingJob&&publicationsOnDay(state.jobs,localDay())>=2){result.status='daily-video-cap';return result;}
  const otherPending=Object.values(state.dailySlots).find(r=>r!==existing&&r.sha256&&state.jobs[r.sha256]&&!submitted(state.jobs[r.sha256]));
  assert.ok(!otherPending,'Another publication is incomplete; preserve its receipts and review it before creating another video');
- if(!retryAllowed(state.retries?.social)){result.status='waiting';result.retry=state.retries.social;return result;}
+ const review=canReviewPreparation({requested:process.env.REVIEW_PREPARATION==='true',eventName:process.env.GITHUB_EVENT_NAME,record:existing,job:existingJob,retry:state.retries?.social});
+ if(!retryAllowed(state.retries?.social)&&!review){result.status='waiting';result.retry=state.retries.social;return result;}
  const intendedTime=existingJob?.publishAt||(mode==='trial'?(existing?.publishAt||new Date(Date.now()+30*60000).toISOString()):nextPublicationTime(slot,{jobs:state.jobs}));
  if(!intendedTime){result.status='day-window-missed';return result;}
  const record=state.dailySlots[slot.id]||={language:slot.language,createdAt:new Date().toISOString()};
@@ -101,13 +102,13 @@ async function runSlot(slot){
    assert.ok(Date.parse(record.publishAt)>Date.now()+2*60000,'Publication window missed; saved video retained for review');
   }
   // In-flight jobs are reconciled with their original schedule; never create another job for them.
-  const job=await publish({state,kit,config:cfg,save,client,publishAt:record.publishAt});
+  const job=await publish({state,kit,config:cfg,save,client,publishAt:record.publishAt,dailySchedule:mode==='run'});
   record.submittedAt=new Date().toISOString();await save();
   result.publishAt=job.publishAt;result.release=record.release;result.instagramCollaborators=job.instagramCollaborators;
   const row=await status(record,{force:true});if(row)report.receipts.push(row);
   result.status=job.delivery?.allLive?'live':'scheduled';
  };
- const guarded=await guardedRun({state,key:'social',save,work});
+ const guarded=await guardedRun({state,key:'social',save,work,review});
  if(guarded.waiting){result.status='waiting';result.retry=guarded.retry;}
  return result;
 }

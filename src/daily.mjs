@@ -53,3 +53,12 @@ export function publicationsOnDay(jobs,day){
 export function assertSlotLanguage(slot,language){
  if(slot.language&&language!==slot.language)throw new Error('Video language does not match the daily publication slot');
 }
+
+export function dailyPublicationTime(value,now=new Date()){
+ const time=Date.parse(value),day=localDay(now);
+ if(!Number.isFinite(time)||time-+now<=120000||localDay(new Date(time))!==day||time<at(day,'08:00')||time>at(day,'23:00'))throw new Error('Daily publication must be in the future on this Almaty date before 23:00');
+ return new Date(Math.floor(time/1000)*1000).toISOString();
+}
+export function canReviewPreparation({requested=false,eventName,record,job,retry}={}){
+ return Boolean(requested&&eventName==='workflow_dispatch'&&!job&&retry?.kind==='attention'&&/^auto-/.test(record?.release||'')&&/^[a-f0-9]{64}$/.test(record?.sha256||''));
+}
