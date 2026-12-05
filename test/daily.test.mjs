@@ -1,14 +1,50 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dailySlot,generationReservation,reserveGeneration} from '../src/daily.mjs';
+import {dailySlot,dailySlots,nextPublicationTime,dailyCoverage,generationReservation,reserveGeneration} from '../src/daily.mjs';
 import {assertPostingRoom} from '../src/social/limits.mjs';
-test('two Almaty slots are independent, late and off-hours runs cannot create posts',()=>{
- assert.deepEqual(dailySlot(new Date('2026-12-03T08:47:00Z')),{id:'2026-12-03T14:30',publishAt:'2026-12-03T09:30:00.000Z',language:'kk'});
- assert.equal(dailySlot(new Date('2026-12-03T09:17:00Z')).id,'2026-12-03T14:30');
- assert.equal(dailySlot(new Date('2026-12-03T09:20:00Z')),null);
- assert.equal(dailySlot(new Date('2026-12-03T09:47:00Z')),null);
- assert.equal(dailySlot(new Date('2026-12-03T14:47:00Z')).id,'2026-12-03T20:30');
- assert.equal(dailySlot(new Date('2026-12-03T23:47:00Z')),null);
+test('both language slots can be prepared well before publication and retain their target times',()=>{
+ const now=new Date('2026-12-04T06:54:22.751Z'),slots=dailySlots(now);
+ assert.deepEqual(slots,[
+  {id:'2026-12-04T14:30',publishAt:'2026-12-04T09:30:00.000Z',language:'kk'},
+  {id:'2026-12-04T20:30',publishAt:'2026-12-04T15:30:00.000Z',language:'ru'}
+ ]);
+ for(const slot of slots)assert.equal(nextPublicationTime(slot,{now}),slot.publishAt);
+ assert.equal(dailySlot(new Date('2026-12-04T02:59:59Z')),null);
+ assert.equal(dailySlot(new Date('2026-12-04T18:04:31Z')),null);
+});
+test('the four actual December 4 wake times now reserve two videos once instead of skipping the day',()=>{
+ const state={jobs:{},dailySlots:{}};
+ for(const iso of ['2026-12-04T06:54:22.751Z','2026-12-04T06:58:37.523Z','2026-12-04T17:27:33.285Z','2026-12-04T18:04:31.051Z']){
+  const now=new Date(iso);
+  for(const slot of dailySlots(now)){
+   if(state.dailySlots[slot.id]?.submittedAt)continue;
+   assert.ok(publicationsOnDay(state.jobs,'2026-12-04')<2);
+   const publishAt=nextPublicationTime(slot,{now,jobs:state.jobs});assert.ok(publishAt);
+   state.jobs[slot.language]={publishAt,smoke:false};
+   state.dailySlots[slot.id]={sha256:slot.language,publishAt,submittedAt:iso};
+  }
+ }
+ assert.equal(Object.keys(state.jobs).length,2);
+ assert.equal(state.jobs.kk.publishAt,'2026-12-04T09:30:00.000Z');
+ assert.equal(state.jobs.ru.publishAt,'2026-12-04T15:30:00.000Z');
+ assert.ok(dailyCoverage(state,new Date('2026-12-04T18:04:31Z')).every(s=>!s.overdue&&s.status==='scheduled'));
+});
+test('late work stays in the same day, leaves preparation time and spaces queued videos by an hour',()=>{
+ const now=new Date('2026-12-04T15:10:00Z'),[kk,ru]=dailySlots(now),jobs={};
+ const first=nextPublicationTime(kk,{now,jobs});assert.equal(first,'2026-12-04T15:40:00.000Z');
+ jobs.kk={publishAt:first,smoke:false};
+ assert.equal(nextPublicationTime(ru,{now,jobs}),'2026-12-04T16:40:00.000Z');
+ const late=new Date('2026-12-04T17:27:33.285Z'),time=nextPublicationTime(kk,{now:late});
+ assert.equal(time,'2026-12-04T17:57:34.000Z');
+ assert.equal(nextPublicationTime(ru,{now:late,jobs:{kk:{publishAt:time}}}),null);
+ assert.throws(()=>nextPublicationTime(kk,{now:new Date('2026-12-05T08:00:00Z')}),/context/);
+});
+test('unfinished and missed language slots are visible while completed and manual publications keep the cap',()=>{
+ const now=new Date('2026-12-04T18:04:31Z');
+ assert.equal(dailyCoverage({jobs:{},dailySlots:{}},now).filter(s=>s.overdue).length,2);
+ const state={jobs:{x:{publishAt:'2026-12-04T09:30:00Z',delivery:{allLive:true}}},dailySlots:{'2026-12-04T14:30':{sha256:'x',submittedAt:'2026-12-04T06:55:00Z'}}};
+ assert.deepEqual(dailyCoverage(state,now).map(s=>[s.language,s.status,s.overdue]),[['kk','live',false],['ru','not-prepared',true]]);
+ assert.equal(dailySlot(new Date('2026-12-04T06:58:00Z'),{records:state.dailySlots}).language,'ru');
 });
 test('release committed before a runner dies is reused for the same slot',()=>{
  const state={completed:{}},slot='2026-12-03T14:30';
@@ -68,7 +104,7 @@ test('monthly API quota and provider capacity pauses resume only after their sav
 import {assertSlotLanguage} from '../src/daily.mjs';
 test('Kazakh and Russian are pinned to their own daily slots and verified before publication',()=>{
  for(const day of ['2026-12-04','2027-01-01','2027-07-01']){
-  const afternoon=dailySlot(new Date(day+'T08:47:00Z')),evening=dailySlot(new Date(day+'T14:47:00Z'));
+  const afternoon=dailySlot(new Date(day+'T08:47:00Z')),evening=dailySlots(new Date(day+'T14:47:00Z'))[1];
   assert.equal(afternoon.language,'kk');assert.equal(evening.language,'ru');
   assert.doesNotThrow(()=>assertSlotLanguage(afternoon,'kk'));
   assert.throws(()=>assertSlotLanguage(afternoon,'ru'),/language/);

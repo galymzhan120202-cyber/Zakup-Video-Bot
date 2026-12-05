@@ -1,8 +1,8 @@
 name: Zakup two daily videos
 on:
   schedule:
-    - cron: '47 8,9,14,15 * * *'
-    - cron: '17 9,15 * * *'
+    # UTC: check every half hour during Almaty preparation/verification hours.
+    - cron: '17,47 3-18 * * *'
   workflow_dispatch:
     inputs:
       mode:
