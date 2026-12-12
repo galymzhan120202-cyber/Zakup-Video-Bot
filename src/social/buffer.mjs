@@ -4,6 +4,8 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 
 
+// Platforms such as Threads/TikTok collapse line breaks after publication; the words must still match exactly.
+export const sameCaption=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.replace(/\s+/g,' ').trim()===b.replace(/\s+/g,' ').trim();
 const fields='id channelId status text dueAt externalLink sentAt schedulingType';
 export class BufferClient {
   constructor(token,fetcher=fetch,{waiter,random}={}){Object.assign(this,{token,fetcher,waiter,random});}
@@ -33,7 +35,7 @@ export class BufferClient {
     let after=null;const matches=[];
     for(let page=0;page<100;page++){
       const result=(await this.query(`query($input:PostsInput!,$after:String){posts(input:$input,first:100,after:$after){edges{node{${fields}}}pageInfo{hasNextPage endCursor}}}`,{input:{organizationId,filter:{channelIds:[channelId]}},after})).posts;
-      matches.push(...(result.edges||[]).map(e=>e.node).filter(p=>p.channelId===channelId&&p.text===text&&Date.parse(p.dueAt)===Date.parse(dueAt)));
+      matches.push(...(result.edges||[]).map(e=>e.node).filter(p=>p.channelId===channelId&&sameCaption(p.text,text)&&Date.parse(p.dueAt)===Date.parse(dueAt)));
       if(!result.pageInfo.hasNextPage)return matches;
       after=result.pageInfo.endCursor;
     }

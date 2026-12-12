@@ -87,3 +87,11 @@ test('publishing time is separate, uses Almaty date and avoids late slots',()=>{
  assert.equal(publicationTime('18:00',new Date('2026-12-02T13:01:00Z')),'2026-12-03T13:00:00.000Z');
  assert.throws(()=>publicationTime('25:00'));
 });
+
+test('published caption check tolerates collapsed line breaks but not changed words', async()=>{
+  const {sameCaption}=await import('../src/social/buffer.mjs');
+  const saved='Бетон қоспасы?\n\n• Бірінші.\n• Екінші.\n\n#Zakup';
+  assert.ok(sameCaption('Бетон қоспасы? • Бірінші. • Екінші. #Zakup',saved));
+  assert.ok(!sameCaption('Бетон қоспасы? • Бірінші. #Zakup',saved));
+  assert.ok(!sameCaption(undefined,saved));
+});

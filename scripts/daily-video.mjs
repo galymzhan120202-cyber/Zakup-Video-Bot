@@ -7,7 +7,7 @@ import {dailySlots,nextPublicationTime,dailyCoverage,canReviewPreparation,localD
 import {quotaDay,guardedRun,retryAllowed} from '../src/reliability.mjs';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
-import {BufferClient} from '../src/social/buffer.mjs';
+import {BufferClient,sameCaption} from '../src/social/buffer.mjs';
 import {loadRelease} from '../src/social/media.mjs';
 import {publish,reconcileBuffer} from '../src/social/publisher.mjs';
 import {bufferTargetsForJob} from '../src/social/targets.mjs';
@@ -33,7 +33,7 @@ async function status(record,{force=false}={}){
  for(const [p,r]of Object.entries(job.social)){
   const found=r.postId?{id:r.postId}:await reconcileBuffer(client,r);
   const post=await client.getDetails(found.id);
-  assert.equal(post.channelId,r.channelId);assert.equal(post.schedulingType,'automatic');assert.equal(post.text,r.text,'Published caption differs from saved text');
+  assert.equal(post.channelId,r.channelId);assert.equal(post.schedulingType,'automatic');assert.ok(sameCaption(post.text,r.text),'Published caption differs from saved text: '+JSON.stringify(post.text));
   if(p==='instagram')assert.deepEqual(post.metadata?.collaborators,job.instagramCollaborators,'Instagram collaborator metadata differs from request');
   Object.assign(r,{postId:post.id,status:post.status,externalLink:post.externalLink});
   row.buffer[p]={id:post.id,status:post.status,url:post.externalLink,schedulingType:post.schedulingType,text:post.text,captionMatches:true,metadata:post.metadata,error:post.error};
