@@ -1,8 +1,8 @@
 name: Zakup two daily videos
 on:
   schedule:
-    # UTC: check every half hour during Almaty preparation/verification hours.
-    - cron: '17,47 3-18 * * *'
+    # Every half hour, all day: GitHub drops many scheduled wakes, and each run also prepares tomorrow.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -25,7 +25,7 @@ jobs:
   daily:
     if: github.event_name == 'workflow_dispatch' || vars.ZAKUP_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 100
     env:
       GH_TOKEN: ${{ github.token }}
       ZAKUP_STATE_KEY: ${{ secrets.ZAKUP_STATE_KEY }}

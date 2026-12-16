@@ -6,17 +6,36 @@ test('both language slots can be prepared well before publication and retain the
  const now=new Date('2026-12-04T06:54:22.751Z'),slots=dailySlots(now);
  assert.deepEqual(slots,[
   {id:'2026-12-04T14:30',publishAt:'2026-12-04T09:30:00.000Z',language:'kk'},
-  {id:'2026-12-04T20:30',publishAt:'2026-12-04T15:30:00.000Z',language:'ru'}
+  {id:'2026-12-04T20:30',publishAt:'2026-12-04T15:30:00.000Z',language:'ru'},
+  {id:'2026-12-05T14:30',publishAt:'2026-12-05T09:30:00.000Z',language:'kk'},
+  {id:'2026-12-05T20:30',publishAt:'2026-12-05T15:30:00.000Z',language:'ru'}
  ]);
  for(const slot of slots)assert.equal(nextPublicationTime(slot,{now}),slot.publishAt);
- assert.equal(dailySlot(new Date('2026-12-04T02:59:59Z')),null);
- assert.equal(dailySlot(new Date('2026-12-04T18:04:31Z')),null);
+ assert.equal(dailySlot(new Date('2026-12-04T02:59:59Z')).id,'2026-12-04T14:30');
+ assert.equal(dailySlot(new Date('2026-12-04T18:04:31Z')).id,'2026-12-05T14:30');
+});
+test('a single wake on any hour schedules the next day so dropped GitHub runs do not skip videos',()=>{
+ const state={jobs:{},dailySlots:{}};
+ // December 13-15: GitHub woke the scheduler only once a day, mostly at night.
+ for(const iso of ['2026-12-13T07:33:23Z','2026-12-13T23:08:50Z','2026-12-14T19:08:32Z','2026-12-15T23:00:09Z']){
+  const now=new Date(iso);
+  for(const slot of dailySlots(now)){
+   if(state.dailySlots[slot.id]?.submittedAt||publicationsOnDay(state.jobs,slot.id.slice(0,10))>=2)continue;
+   const publishAt=nextPublicationTime(slot,{now,jobs:state.jobs});if(!publishAt)continue;
+   state.jobs[slot.id]={publishAt,smoke:false};
+   state.dailySlots[slot.id]={sha256:slot.id,publishAt,submittedAt:iso};
+  }
+ }
+ for(const day of ['2026-12-13','2026-12-14','2026-12-15','2026-12-16']){
+  assert.deepEqual([state.jobs[day+'T14:30'].publishAt,state.jobs[day+'T20:30'].publishAt],[day+'T09:30:00.000Z',day+'T15:30:00.000Z']);
+ }
+ assert.equal(dailyCoverage(state,new Date('2026-12-15T23:00:09Z'),{day:'2026-12-17'}).every(s=>s.status==='scheduled'),true);
 });
 test('the four actual December 4 wake times now reserve two videos once instead of skipping the day',()=>{
  const state={jobs:{},dailySlots:{}};
  for(const iso of ['2026-12-04T06:54:22.751Z','2026-12-04T06:58:37.523Z','2026-12-04T17:27:33.285Z','2026-12-04T18:04:31.051Z']){
   const now=new Date(iso);
-  for(const slot of dailySlots(now)){
+  for(const slot of dailySlots(now).filter(s=>s.id.startsWith('2026-12-04'))){
    if(state.dailySlots[slot.id]?.submittedAt)continue;
    assert.ok(publicationsOnDay(state.jobs,'2026-12-04')<2);
    const publishAt=nextPublicationTime(slot,{now,jobs:state.jobs});assert.ok(publishAt);
@@ -38,6 +57,7 @@ test('late work stays in the same day, leaves preparation time and spaces queued
  assert.equal(time,'2026-12-04T17:57:34.000Z');
  assert.equal(nextPublicationTime(ru,{now:late,jobs:{kk:{publishAt:time}}}),null);
  assert.throws(()=>nextPublicationTime(kk,{now:new Date('2026-12-05T08:00:00Z')}),/context/);
+ assert.throws(()=>nextPublicationTime({id:'2026-12-06T14:30',publishAt:'2026-12-06T09:30:00.000Z'},{now}),/context/);
 });
 test('unfinished and missed language slots are visible while completed and manual publications keep the cap',()=>{
  const now=new Date('2026-12-04T18:04:31Z');

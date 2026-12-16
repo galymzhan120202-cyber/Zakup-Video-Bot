@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import assert from 'node:assert/strict';
-import {dailySlots,nextPublicationTime,dailyCoverage,canReviewPreparation,localDay,publicationsOnDay,DAILY_LANGUAGES,assertSlotLanguage} from '../src/daily.mjs';
+import {dailySlots,nextPublicationTime,dailyCoverage,nextLocalDay,canReviewPreparation,localDay,publicationsOnDay,DAILY_LANGUAGES,assertSlotLanguage} from '../src/daily.mjs';
 import {quotaDay,guardedRun,retryAllowed} from '../src/reliability.mjs';
 import {config} from '../src/social/config.mjs';
 import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
@@ -52,7 +52,7 @@ async function runSlot(slot){
   if(row)report.receipts.push(row);
   result.publishAt=existingJob.publishAt;result.status=row?.allLive?'live':'scheduled';return result;
  }
- if(mode==='run'&&!existingJob&&publicationsOnDay(state.jobs,localDay())>=2){result.status='daily-video-cap';return result;}
+ if(mode==='run'&&!existingJob&&publicationsOnDay(state.jobs,slot.id.slice(0,10))>=2){result.status='daily-video-cap';return result;}
  const otherPending=Object.values(state.dailySlots).find(r=>r!==existing&&r.sha256&&state.jobs[r.sha256]&&!submitted(state.jobs[r.sha256]));
  assert.ok(!otherPending,'Another publication is incomplete; preserve its receipts and review it before creating another video');
  const review=canReviewPreparation({requested:process.env.REVIEW_PREPARATION==='true',eventName:process.env.GITHUB_EVENT_NAME,record:existing,job:existingJob,retry:state.retries?.social});
@@ -142,6 +142,7 @@ finally{
  report.dailyCount={date:day,reservedOrPublished:publicationsOnDay(state.jobs,day),cap:2};
  report.schedule={timeZone:'Asia/Almaty',times:Object.keys(DAILY_LANGUAGES),languages:DAILY_LANGUAGES};
  report.coverage=dailyCoverage(state,now);
+ report.nextDayCoverage=dailyCoverage(state,now,{day:nextLocalDay(day)});
  report.hold=state.dailyHold||null;
  const overdue=report.coverage.filter(s=>s.overdue);
  if(mode==='run'&&cfg.enabled&&overdue.length&&report.dailyCount.reservedOrPublished<2){
