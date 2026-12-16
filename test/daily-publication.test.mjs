@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dailyPublicationTime,canReviewPreparation} from '../src/daily.mjs';
 import {publish} from '../src/social/publisher.mjs';
-test('daily queues accept both intended times many hours ahead while rejecting past, next-day and overnight dates',()=>{
+test('daily queues accept today and tomorrow many hours ahead while rejecting past, later and overnight dates',()=>{
  const now=new Date('2026-12-05T06:00:00Z');
- for(const time of ['2026-12-05T09:30:00Z','2026-12-05T15:30:00Z'])assert.equal(dailyPublicationTime(time,now),new Date(time).toISOString());
- for(const time of ['bad','2026-12-05T05:00:00Z','2026-12-05T06:02:00Z','2026-12-05T18:01:00Z','2026-12-06T09:30:00Z'])assert.throws(()=>dailyPublicationTime(time,now),/Daily publication/);
+ for(const time of ['2026-12-05T09:30:00Z','2026-12-05T15:30:00Z','2026-12-06T09:30:00Z','2026-12-06T15:30:00Z'])assert.equal(dailyPublicationTime(time,now),new Date(time).toISOString());
+ for(const time of ['bad','2026-12-05T05:00:00Z','2026-12-05T06:02:00Z','2026-12-05T18:01:00Z','2026-12-06T02:00:00Z','2026-12-07T09:30:00Z'])assert.throws(()=>dailyPublicationTime(time,now),/Daily publication/);
 });
 test('real publisher uses daily scheduling for early preparation and preserves the tighter manual trial rule',async t=>{
  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-05T06:00:00Z')});
