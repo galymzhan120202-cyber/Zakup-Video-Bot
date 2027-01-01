@@ -10,7 +10,7 @@ import {RemoteState,installSecrets} from '../src/social/remote-state.mjs';
 import {BufferClient,sameCaption} from '../src/social/buffer.mjs';
 import {loadRelease} from '../src/social/media.mjs';
 import {publish,reconcileBuffer} from '../src/social/publisher.mjs';
-import {bufferTargetsForJob} from '../src/social/targets.mjs';
+import {bufferTargetsForJob,releaseMissedThreads} from '../src/social/targets.mjs';
 import {checkConnection,checkVideo,expectedVideoDescription} from '../src/social/youtube.mjs';
 import {checkPublishingLimits} from '../src/social/limits.mjs';
 const exec=promisify(execFile),cfg=config(),mode=process.env.DAILY_MODE||'run',tag=process.env.SOCIAL_RELEASE_TAG||'';
@@ -105,6 +105,7 @@ async function runSlot(slot){
   const job=await publish({state,kit,config:cfg,save,client,publishAt:record.publishAt,dailySchedule:mode==='run'});
   record.submittedAt=new Date().toISOString();await save();
   result.publishAt=job.publishAt;result.release=record.release;result.instagramCollaborators=job.instagramCollaborators;
+  if(job.skipped){result.skipped=job.skipped;console.log('::warning::Threads skipped for '+record.release+': '+job.skipped.threads.reason);}
   const row=await status(record,{force:true});if(row)report.receipts.push(row);
   result.status=job.delivery?.allLive?'live':'scheduled';
  };
@@ -120,6 +121,10 @@ async function run(){
   assert.ok(records.length,'No matching daily/trial receipt');
   for(const record of records){const row=await status(record,{force:true});if(row)report.receipts.push(row);}
   report.status=report.receipts.length&&report.receipts.every(r=>r.allLive)?'live':'pending';return;
+ }
+ if(mode==='run'){
+  const released=releaseMissedThreads(state,cfg);
+  if(released.length){await save();report.threadsSkipped=released;console.log('::warning::Threads skipped for '+released.map(r=>r.release).join(', '));}
  }
  for(const record of Object.values(state.dailySlots)){
   if(!record.sha256||state.jobs[record.sha256]?.delivery?.allLive)continue;

@@ -1,7 +1,7 @@
 import {dailyPublicationTime} from '../daily.mjs';
 import {assertDriverAdvice} from '../content-policy.mjs';
 import {buildThreadsCaption} from '../threads-caption.mjs';
-import {bufferTargetsForJob} from './targets.mjs';
+import {bufferTargetsForJob,skipThreads} from './targets.mjs';
 import {prepareThreadsVideo} from './threads-media.mjs';
 import {trialPublicationTime,samePublicationTime} from './trial.mjs';
 import {assertAutomaticChannel} from './capabilities.mjs';
@@ -79,7 +79,11 @@ export async function publish({state,kit,config,save,smoke=false,youtubeOnly=fal
   assert(smoke||Date.parse(job.bufferPublishAt||job.publishAt)>Date.now()+120000,'Publication slot missed; Buffer creation stopped');
   let media=job.hostedMedia;
   if(platform==='threads'){
-   if(!job.threadsMedia){const variant=await prepareThreads(kit.file,job.info);job.threadsMedia=await upload(variant.file,config.credentials,{expectedHash:variant.sha256});job.threadsMedia.sourceHash=kit.sha256;await save();}
+   if(!job.threadsMedia){
+    let variant;
+    // Local conversion only, before any Threads intent: safe to skip without risking a duplicate.
+    try{variant=await prepareThreads(kit.file,job.info);}catch(error){if(smoke)throw error;skipThreads(job,error.message);await save();continue;}
+    job.threadsMedia=await upload(variant.file,config.credentials,{expectedHash:variant.sha256});job.threadsMedia.sourceHash=kit.sha256;await save();}
    assert(job.threadsMedia.sourceHash===kit.sha256,'Threads media belongs to another source video');
    await verifyMedia(job.threadsMedia.url,job.threadsMedia.sha256);media=job.threadsMedia;
   }
